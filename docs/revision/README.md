@@ -24,14 +24,14 @@
 - [x] P2a 已完成（#18），T6 小修已合并（#19）。**决策：路线 A 按预注册标准未通过**，原因诊断见 [notes/P2a_decision.md](notes/P2a_decision.md)
 - [x] P2a 决策报告已按修正后的规则重新生成（#23），结论与 Claude 判定一致
 - [x] P2b-1 已完成（#28）：**预注册判定未通过**（±1 只有 2/4 个场景通过，±2 有 3/4）。可测场景中不对称很明显，长时延场景存在地板效应，见 [notes/P2b1_decision.md](notes/P2b1_decision.md)
-- [ ] **T10-run 暂停，等待作者决定**
+- [ ] **T10-run 暂停**。作者决定先请 Gemini 做方向分析，任务书见 [GEMINI_DIRECTION_BRIEF.md](GEMINI_DIRECTION_BRIEF.md)
 - [ ] **新主线（作者 2026-11-25 确认）：T10 偏向陈旧的年龄决策**，取后验上分位数，“按顺序到达”是 α=1 的特例。T10-code 已合并（#24）；T10-run 等 P2b-1 结果
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
 ## 执行 AI 当前待办（Claude 2026-12-01，优先于以下各节）
 
-P2b-1 的预注册判定未通过。按 T10 规格，**T10-run 暂停，不要开始**，等作者和 Claude 决定方向。在此之前不需要做任何新的实验。
+P2b-1 的预注册判定未通过。按 T10 规格，**T10-run 暂停，不要开始**。作者决定先由 Gemini 按 [GEMINI_DIRECTION_BRIEF.md](GEMINI_DIRECTION_BRIEF.md) 做方向分析，Claude 审核后再定下一步。在此之前，执行 AI 不需要做任何新的实验。
 
 ## 执行 AI 当前待办（Claude 2026-11-25 晚审核结论，优先于以下各节）
 
