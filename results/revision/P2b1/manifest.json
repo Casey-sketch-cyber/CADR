@@ -1,0 +1,110 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261124,
+    "unit": "training_seed_then_episode_pair"
+  },
+  "execution_receipt_sha256": "b00d772ee20873ee7b6f8c664cf55a88aa4897a49453da78e61685491d92902d",
+  "git_commit": "64c949868326e9bd89dbdd0d3e75e6e5fe854f38",
+  "gpu_driver": "580.82.07",
+  "gpu_model": "Tesla T4",
+  "manifest_sha256": "359408ac3fc19957a6e88537e55aca077de8afc33bcb16f65e1b28879bed90cc",
+  "new_episodes": 800,
+  "p2a_evidence_sha256": "0dffc0060bfd3e7a6c14708780bcd468fe4799d3f813a68f363286e89b270c38",
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "package_versions": {
+    "gymnasium": "1.3.0",
+    "h5py": "3.16.0",
+    "minari": "0.5.3",
+    "mujoco": "3.2.3",
+    "numpy": "2.3.2",
+    "python": "3.12.15",
+    "torch": "2.8.0+cu128"
+  },
+  "preflight": {
+    "episode_lengths_equal": true,
+    "episode_seeds_equal": true,
+    "episodes": 20,
+    "offset": 0,
+    "reference_summary_sha256": "99ade134ba45a901d2a7b00ed55e5210c8bd7f71bfe0ac83a833de34423faf32",
+    "returns_bitwise_equal": true,
+    "scenario": "fixed_delay_8",
+    "status": "passed",
+    "summary_sha256": "1367bc9ab4fa55e79acf6305f804a791ef2d9c5d043aa7d0a28ccf13b4282bbc",
+    "training_seed": 101
+  },
+  "reference_episodes": 200,
+  "references": [
+    {
+      "config_sha256": "ce3033f5c46636fb93647985bd69151da2d82e7e47589f96b54f02b4668ca3d6",
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "summary_sha256": "99ade134ba45a901d2a7b00ed55e5210c8bd7f71bfe0ac83a833de34423faf32",
+      "training_seed": 101
+    },
+    {
+      "config_sha256": "19b646ab0e7a87acff8b640a26e3cae06c83920aa8f6d0d8a528bb9b4deedfe9",
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "summary_sha256": "4499b016488ac55f87f5e79f6d93719724585458b904a05a32df9502abc10c1a",
+      "training_seed": 102
+    }
+  ],
+  "runs": [
+    {
+      "config_sha256": "7b6b68aabf5bfc386de863ad431751ba3433ebaeeb6a9609ec884f27179bbfa1",
+      "offset": 0,
+      "seed": 101,
+      "sha256": "1367bc9ab4fa55e79acf6305f804a791ef2d9c5d043aa7d0a28ccf13b4282bbc"
+    },
+    {
+      "config_sha256": "1cbdcb9b15e5dfb354324ee6a1e969b7751d442e545c68251f903cddc78b5b1f",
+      "offset": -2,
+      "seed": 101,
+      "sha256": "c2e05fcbbb6c052454b899822c3aa621a670a92f9faaeabed148876c4b7ec89b"
+    },
+    {
+      "config_sha256": "00f7bc53e2001982a4ff966b88b5c76ee180680b49c43e82b118503557ffb75e",
+      "offset": -1,
+      "seed": 101,
+      "sha256": "5027471cdac16e4c78749cc6178157da23856e920a5914ad8464013b222010df"
+    },
+    {
+      "config_sha256": "dbd7d7e553c24df6e9fd8d4f450629b9070822d2bbacf6e305a6d523fb85e2e0",
+      "offset": 1,
+      "seed": 101,
+      "sha256": "b41c21875ec1426be5387d949170446e00cd9a2477e393366597ed3445cd90d8"
+    },
+    {
+      "config_sha256": "dfb0bb169ce029fb6d7438bc11301e1148f1b3778d092c1ab3ffca46a8586e6f",
+      "offset": 2,
+      "seed": 101,
+      "sha256": "9faa020fe0487c0b703d527681f124142d9c6ce233956fe35cc5247a00efa170"
+    },
+    {
+      "config_sha256": "5e1224b85183e0449256ad01771a2e37e57da1e9582bc3fa01b8f67520dba759",
+      "offset": -2,
+      "seed": 102,
+      "sha256": "08e808c0c791703cb7945d438f39c92f517fbb690e88c0a267804e01d6bb1818"
+    },
+    {
+      "config_sha256": "56e289987527863ff8dda4fb6894a716f1bf41dd97ebd067eb7e8a977f682437",
+      "offset": -1,
+      "seed": 102,
+      "sha256": "e1e0871896ed6218f17b238ed8fcf87dac7cc47fc86bafeb96793bd5a95c1679"
+    },
+    {
+      "config_sha256": "3a54775a30f734554bcd9c58204ca376ed85a2b5db6cd66eae346129a3a85648",
+      "offset": 1,
+      "seed": 102,
+      "sha256": "df9539bb531c6be9501798321d2991c868098e683703609bf4da821259533915"
+    },
+    {
+      "config_sha256": "17322d7d39b0ab802033a412b5d4331300e917dc5395b15beda93da1159c4876",
+      "offset": 2,
+      "seed": 102,
+      "sha256": "932452597f3e3bddfdc780cd36c09f6017c3e43fe915f04dc5d93276fb3b5616"
+    }
+  ],
+  "schema_version": 1,
+  "source_tree_sha256": "447f8f4a6f83d54c946d493b5ba895ddadcd2b10ce7978b318be06004cddfe8d",
+  "stage": "p2b1"
+}

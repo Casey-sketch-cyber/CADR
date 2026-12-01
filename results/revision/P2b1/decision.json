@@ -1,0 +1,32 @@
+{
+  "decision_scenarios": [
+    "fixed_delay_4",
+    "fixed_delay_8",
+    "markov_switching",
+    "ood_support_shift"
+  ],
+  "descriptive_scenarios": [
+    "iid_in_support"
+  ],
+  "minimum_negative_scenarios_per_pair": 3,
+  "negative_interval_definition": "upper 95% confidence bound strictly below zero",
+  "offset_pairs": {
+    "minus1_vs_plus1": {
+      "negative_scenarios": [
+        "fixed_delay_4",
+        "markov_switching"
+      ],
+      "passes": false
+    },
+    "minus2_vs_plus2": {
+      "negative_scenarios": [
+        "fixed_delay_8",
+        "markov_switching",
+        "ood_support_shift"
+      ],
+      "passes": true
+    }
+  },
+  "p2b1_prediction_passed": false,
+  "stage": "p2b1"
+}
