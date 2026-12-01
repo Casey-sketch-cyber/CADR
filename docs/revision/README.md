@@ -24,10 +24,37 @@
 - [x] P2a 已完成（#18），T6 小修已合并（#19）。**决策：路线 A 按预注册标准未通过**，原因诊断见 [notes/P2a_decision.md](notes/P2a_decision.md)
 - [x] P2a 决策报告已按修正后的规则重新生成（#23），结论与 Claude 判定一致
 - [x] P2b-1 已完成（#28）：**预注册判定未通过**（±1 只有 2/4 个场景通过，±2 有 3/4）。可测场景中不对称很明显，长时延场景存在地板效应，见 [notes/P2b1_decision.md](notes/P2b1_decision.md)
-- [ ] **T10-run 暂停**。作者决定先请 Gemini 做方向分析，任务书见 [GEMINI_DIRECTION_BRIEF.md](GEMINI_DIRECTION_BRIEF.md)
+- [x] Gemini 方向分析（#31）已完成并经 Claude 核实：[notes/gemini_direction_analysis.md](notes/gemini_direction_analysis.md)、[notes/gemini_analysis_review.md](notes/gemini_analysis_review.md)
+- [ ] **E1–E3（Hopper 机制诊断 + 选参 + 留出检验）：已定义，待作者确认后开始**
 - [ ] **新主线（作者 2026-11-25 确认）：T10 偏向陈旧的年龄决策**，取后验上分位数，“按顺序到达”是 α=1 的特例。T10-code 已合并（#24）；T10-run 等 P2b-1 结果
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
+
+## 执行 AI 当前待办（Claude 2026-12-01 晚，待作者确认后执行；优先于以下各节）
+
+方向：采纳 Gemini 的 D+（见 `notes/gemini_analysis_review.md` §3）。以下三步只用 Hopper，全部在同一类 GPU（Tesla T4）上跑，约 5 GPU 小时。**作者确认之前不要开跑。**每一步先交实现或配置 PR，Claude 审核后再跑。
+
+### E1 机制诊断（seed 101/102，不碰 103–105）
+1. **D-M2′ 偏移补充**：在 `fixed_delay_2`、`drifting_to_long_delay` 上跑 `cadr_oracle_age_offset` 的 ±1、±2。新增配置项 `oracle_age_offset_start="first_arrival"`：第一个包到达之前不施加偏移，以去掉开局截断混杂。默认值保持原行为，加测试证明默认路径逐位不变。同时报告实际平均偏移和截断比例。
+2. **D-M4 动力学开环误差**：在干净轨迹上评估 Hopper 动力学集成 1–16 步开环预测的归一化误差，画出“步长 vs 误差”曲线。
+3. D-M3a 已由 Claude 在 CPU 上完成，不需要重跑。
+
+### E2 选参（seed 101/102，Hopper 全部 12 个场景，各 20 回合）
+- 方法 `upper_quantile`，网格 τ（`posterior_decay_time`）∈ {8, 12, 48} × α ∈ {0.75, 0.9, 0.95}，共 9 个配置。
+- 另跑 τ=12 的 `ack_map_hazard` 和 `full_hazard` 各一个，作为机制对照。
+- **选择规则（预注册，选后锁死）**：取 4 个重点场景（drifting_to_long_delay、markov_switching、ood_support_shift、ood_changepoint）上“规则 − in_order_age”配对差值均值最大的 (τ, α)。持平时先取较大的 α，再取较大的 τ。结果写进 PR，之后不再改动。
+
+### E3 留出检验（seed 103/104/105，各 20 回合，12 个场景）
+- 新跑：锁定的 `upper_quantile(τ*, α*)`，以及 `ack_map_hazard`（τ=48）。
+- 复用 P2a 中同为 T4 的 `in_order_age`、`full_hazard`、`full_legacy`、`cadr_oracle_age`、`direct`。开跑前做一次会话预检：重跑 seed 103 × `fixed_delay_8` × `in_order_age` 的 20 回合，必须与归档逐位一致。
+- **预注册假设**：
+  - **H1（主）**：`规则 − in_order_age` 在 4 个重点场景中至少 2 个的区间下界 > 0，且全部 12 个场景中没有区间上界 < 0 的场景。
+  - **H2（次）**：`规则 − full_hazard` 在 4 个重点场景中至少 3 个的区间下界 > 0。
+  - **H3（次，机制 M1）**：`ack_map_hazard − full_hazard` 合并 5 个 seed 后，在 fixed_delay_8 和 ood_support_shift 上区间下界 > 0。
+- 论文结论按实际通过的假设来写：
+  - H1 通过：新规则优于“按顺序到达”；
+  - H1 不通过但 H2 通过：新规则修复了后验平均的问题，“按顺序到达”在某些场景中仍然最好，如实说明适用边界。
+- 汇总单独开 PR，结论由 Claude 审核。E4/E5（Walker2d、HalfCheetah、StackCube）等 E3 审核后再定。
 
 ## 执行 AI 当前待办（Claude 2026-12-01，优先于以下各节）
 
