@@ -21,6 +21,8 @@ from .matched_prior import MATCHED_PRIOR_IQL_METHOD, matched_delay_priors
 from .oracle_age_eval import (
     CADR_ORACLE_AGE_METHOD,
     CADR_ORACLE_AGE_OFFSET_METHOD,
+    FIRST_ARRIVAL_OFFSET_START,
+    FirstArrivalOracleAgeOffsetCadrController,
     OracleAgeCadrController,
     OracleAgeOffsetCadrController,
     configured_oracle_age_offset,
@@ -58,6 +60,7 @@ def run(
     matched_priors = matched_delay_priors(config)
     include_oracle = include_cadr_oracle_age(config)
     oracle_age_offset = configured_oracle_age_offset(config)
+    first_arrival_offset = config.get("oracle_age_offset_start") == FIRST_ARRIVAL_OFFSET_START
     quantile_method = upper_quantile_method(config)
     if quantile_method and (include_oracle or matched_priors):
         raise ValueError("upper_quantile uses a separate config from oracle age and matched priors")
@@ -205,6 +208,8 @@ def run(
         summary["information_boundary"] = "privileged_selected_age_evaluation_only"
         summary["included_privileged_cadr_oracle_age_offset"] = True
         summary["oracle_age_offset"] = oracle_age_offset
+        if first_arrival_offset:
+            summary["oracle_age_offset_start"] = FIRST_ARRIVAL_OFFSET_START
     if fixed_horizons:
         summary["fixed_horizon_by_scenario"] = fixed_horizons
     if partial_path.is_file():
@@ -281,8 +286,10 @@ def run(
                     **evaluation_arguments,
                 )
             if oracle_age_offset is not None:
+                offset_controller = (FirstArrivalOracleAgeOffsetCadrController
+                                     if first_arrival_offset else OracleAgeOffsetCadrController)
                 scenario_results[CADR_ORACLE_AGE_OFFSET_METHOD] = evaluate_controller(
-                    controller_factory=lambda: OracleAgeOffsetCadrController(
+                    controller_factory=lambda: offset_controller(
                         oracle_age_offset=oracle_age_offset, **cadr_arguments,
                     ),
                     method=CADR_ORACLE_AGE_OFFSET_METHOD,
