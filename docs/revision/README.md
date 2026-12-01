@@ -25,14 +25,14 @@
 - [x] P2a 决策报告已按修正后的规则重新生成（#23），结论与 Claude 判定一致
 - [x] P2b-1 已完成（#28）：**预注册判定未通过**（±1 只有 2/4 个场景通过，±2 有 3/4）。可测场景中不对称很明显，长时延场景存在地板效应，见 [notes/P2b1_decision.md](notes/P2b1_decision.md)
 - [x] Gemini 方向分析（#31）已完成并经 Claude 核实：[notes/gemini_direction_analysis.md](notes/gemini_direction_analysis.md)、[notes/gemini_analysis_review.md](notes/gemini_analysis_review.md)
-- [ ] **E1–E3（Hopper 机制诊断 + 选参 + 留出检验）：已定义，待作者确认后开始**
+- [ ] **E1–E3（Hopper 机制诊断 + 选参 + 留出检验）：作者已于 2026-12-01 确认，Codex 开始执行**
 - [ ] **新主线（作者 2026-11-25 确认）：T10 偏向陈旧的年龄决策**，取后验上分位数，“按顺序到达”是 α=1 的特例。T10-code 已合并（#24）；T10-run 等 P2b-1 结果
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
-## 执行 AI 当前待办（Claude 2026-12-01 晚，待作者确认后执行；优先于以下各节）
+## 执行 AI 当前待办（Claude 2026-12-01 晚，作者已确认，立即执行；优先于以下各节）
 
-方向：采纳 Gemini 的 D+（见 `notes/gemini_analysis_review.md` §3）。以下三步只用 Hopper，全部在同一类 GPU（Tesla T4）上跑，约 5 GPU 小时。**作者确认之前不要开跑。**每一步先交实现或配置 PR，Claude 审核后再跑。
+方向：采纳 Gemini 的 D+（见 `notes/gemini_analysis_review.md` §3）。以下三步只用 Hopper，全部在同一类 GPU（Tesla T4）上跑，约 5 GPU 小时。**作者已确认（2026-12-01），可以开始。**每一步先交实现或配置 PR，Claude 审核后再跑。
 
 ### E1 机制诊断（seed 101/102，不碰 103–105）
 1. **D-M2′ 偏移补充**：在 `fixed_delay_2`、`drifting_to_long_delay` 上跑 `cadr_oracle_age_offset` 的 ±1、±2。新增配置项 `oracle_age_offset_start="first_arrival"`：第一个包到达之前不施加偏移，以去掉开局截断混杂。默认值保持原行为，加测试证明默认路径逐位不变。同时报告实际平均偏移和截断比例。
