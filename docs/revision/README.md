@@ -30,18 +30,20 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
-## 执行 AI 当前待办（Claude 2026-12-02 中午，优先于以下各节）
+## 执行 AI 当前待办（Claude 2026-12-02 下午，E2/E3 方案定稿，优先于以下各节）
 
-- [ ] **Codex 暂停 E2-a 和 E2-b。** 作者要求 E2/E3 方案先由 Gemini 与 Claude 反复讨论、达成一致后再执行。
-- [x] Gemini 第 1 轮审查（#39）已合并；Claude 第 1 轮回复与 CPU 扫描见 [notes/e2e3_discussion.md](notes/e2e3_discussion.md)。
-- [ ] **Gemini 第 2 轮**：只回应 `e2e3_discussion.md` 末尾列出的 3 个分歧（分支 `gemini/e2e3-round2`）。
-- [ ] Claude 逐条回复（`notes/e2e3_discussion.md`）；双方一致后由 Claude 写定稿 `notes/E2E3_final_plan.md`，届时再通知 Codex。
+- [x] Claude 与 Gemini 两轮讨论（#39、#40、#41）达成一致，定稿见 [notes/E2E3_final_plan.md](notes/E2E3_final_plan.md)。该定稿**取代**下面两节中关于 E2/E3 的具体条款（网格、过滤规则、E3 假设）。
+- [ ] **Codex 恢复执行**，顺序如下，每步先交 PR、经 Claude 审核后再跑：
+  1. E2-a 实现修订（分支 `codex/E2a-final-plan`）
+  2. D-M4′ 诊断实现（分支 `codex/E2-dm4prime`）
+  3. E2-b 正式选参，可与 D-M4′ 在同一 T4 会话中运行
+  4. E3 留出检验，等 (τ*, α*) 锁定后进行
 
 ## 执行 AI 当前待办（Claude 2026-12-02 审核结论，优先于以下各节）
 
 - [x] E1 实现（#34）与结果（#35）已合并。M2（偏小代价远大于偏大）在去掉开局截断后成立；动力学开环误差很小（M4 降级）。审核见 [notes/E1_review.md](notes/E1_review.md)。
 - [x] E2 实现与配置（#36）已合并。
-- [ ] **E2-a（先做，小 PR）**：按 `notes/E1_review.md` 末节，在 `aggregate_e2.py` 的选择规则前加入可行性过滤（12 个场景中任一场景“候选 − in_order_age”的 95% 配对层次 bootstrap 区间上界 < 0，即排除该组合；全部被排除时退回原规则并标注）。`selection.json` 记录过滤前后的排名和每组被排除的场景。附单元测试，并更新 `E2_execution.md`。只改汇总，不改评测配置，因此计划 SHA 应保持不变；若有变化请说明。
+- [ ] ~~E2-a（旧版，已被定稿取代）~~：按 `notes/E1_review.md` 末节，在 `aggregate_e2.py` 的选择规则前加入可行性过滤（12 个场景中任一场景“候选 − in_order_age”的 95% 配对层次 bootstrap 区间上界 < 0，即排除该组合；全部被排除时退回原规则并标注）。`selection.json` 记录过滤前后的排名和每组被排除的场景。附单元测试，并更新 `E2_execution.md`。只改汇总，不改评测配置，因此计划 SHA 应保持不变；若有变化请说明。
 - [ ] **E2-b**：E2-a 合并后，在 Colab T4 上正式运行 E2，汇总与 `selection.json` 单独开 PR，(τ*, α*) 经 Claude 审核后锁定。
 
 ## 执行 AI 当前待办（Claude 2026-12-01 晚，作者已确认，立即执行；优先于以下各节）
