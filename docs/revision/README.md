@@ -30,6 +30,12 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-02 中午，优先于以下各节）
+
+- [ ] **Codex 暂停 E2-a 和 E2-b。** 作者要求 E2/E3 方案先由 Gemini 与 Claude 反复讨论、达成一致后再执行。
+- [ ] **Gemini**：按 [GEMINI_E2E3_BRIEF.md](GEMINI_E2E3_BRIEF.md) 做第 1 轮独立审查，交 `notes/gemini_e2e3_critique.md`。
+- [ ] Claude 逐条回复（`notes/e2e3_discussion.md`）；双方一致后由 Claude 写定稿 `notes/E2E3_final_plan.md`，届时再通知 Codex。
+
 ## 执行 AI 当前待办（Claude 2026-12-02 审核结论，优先于以下各节）
 
 - [x] E1 实现（#34）与结果（#35）已合并。M2（偏小代价远大于偏大）在去掉开局截断后成立；动力学开环误差很小（M4 降级）。审核见 [notes/E1_review.md](notes/E1_review.md)。
