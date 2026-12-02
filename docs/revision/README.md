@@ -25,10 +25,17 @@
 - [x] P2a 决策报告已按修正后的规则重新生成（#23），结论与 Claude 判定一致
 - [x] P2b-1 已完成（#28）：**预注册判定未通过**（±1 只有 2/4 个场景通过，±2 有 3/4）。可测场景中不对称很明显，长时延场景存在地板效应，见 [notes/P2b1_decision.md](notes/P2b1_decision.md)
 - [x] Gemini 方向分析（#31）已完成并经 Claude 核实：[notes/gemini_direction_analysis.md](notes/gemini_direction_analysis.md)、[notes/gemini_analysis_review.md](notes/gemini_analysis_review.md)
-- [ ] **E1–E3（Hopper 机制诊断 + 选参 + 留出检验）：作者已于 2026-12-01 确认，Codex 开始执行**
+- [ ] **E1–E3（Hopper 机制诊断 + 选参 + 留出检验）：E1 已完成，E2 进行中**
 - [ ] **新主线（作者 2026-11-25 确认）：T10 偏向陈旧的年龄决策**，取后验上分位数，“按顺序到达”是 α=1 的特例。T10-code 已合并（#24）；T10-run 等 P2b-1 结果
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
+
+## 执行 AI 当前待办（Claude 2026-12-02 审核结论，优先于以下各节）
+
+- [x] E1 实现（#34）与结果（#35）已合并。M2（偏小代价远大于偏大）在去掉开局截断后成立；动力学开环误差很小（M4 降级）。审核见 [notes/E1_review.md](notes/E1_review.md)。
+- [x] E2 实现与配置（#36）已合并。
+- [ ] **E2-a（先做，小 PR）**：按 `notes/E1_review.md` 末节，在 `aggregate_e2.py` 的选择规则前加入可行性过滤（12 个场景中任一场景“候选 − in_order_age”的 95% 配对层次 bootstrap 区间上界 < 0，即排除该组合；全部被排除时退回原规则并标注）。`selection.json` 记录过滤前后的排名和每组被排除的场景。附单元测试，并更新 `E2_execution.md`。只改汇总，不改评测配置，因此计划 SHA 应保持不变；若有变化请说明。
+- [ ] **E2-b**：E2-a 合并后，在 Colab T4 上正式运行 E2，汇总与 `selection.json` 单独开 PR，(τ*, α*) 经 Claude 审核后锁定。
 
 ## 执行 AI 当前待办（Claude 2026-12-01 晚，作者已确认，立即执行；优先于以下各节）
 
