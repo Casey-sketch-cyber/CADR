@@ -2,7 +2,7 @@
   "ack_lag": 1,
   "age_decision_rule": "upper_quantile",
   "age_posterior": "hazard",
-  "age_quantile": 0.95,
+  "age_quantile": 0.6,
   "aggregation": "action_mean",
   "algorithm": "cadr",
   "checkpoint_interval": 10000,
@@ -30,12 +30,12 @@
   "log_interval": 1000,
   "max_delay": 32,
   "measure_controller_timing": true,
-  "posterior_decay_time": 48.0,
+  "posterior_decay_time": 12.0,
   "posterior_memory_steps": 128,
   "posterior_prior_strength": 2.0,
   "posterior_updates": true,
   "required_methods": [
-    "upper_quantile_a95"
+    "upper_quantile_a60"
   ],
   "risk_blend": 0.0,
   "scenarios": [
@@ -222,7 +222,7 @@
       "type": "changepoint"
     }
   ],
-  "seed": 101,
+  "seed": 102,
   "use_censoring": true,
   "use_content_conditioning": true,
   "validation_batch_size": 8192

@@ -21,18 +21,24 @@ from prepare_e2 import (
 )
 
 
-def read_results(summary: dict, config: dict, evaluation_key: str, evaluator_method: str) -> tuple[dict, dict]:
+PREFLIGHT_SCENARIO = "fixed_delay_8"
+
+
+def read_results(
+    summary: dict, config: dict, evaluation_key: str, evaluator_method: str,
+    scene_names: tuple[str, ...] = SCENARIOS,
+) -> tuple[dict, dict]:
     if (
         summary.get("deployment_parameter_updates") is not False
         or summary.get("information_boundary") != "delayed_observation_and_revealed_acks_only"
         or summary.get("evaluation_methods") != [evaluation_key]
-        or set(summary["evaluations"]) != set(SCENARIOS)
+        or set(summary["evaluations"]) != set(scene_names)
     ):
         raise ValueError("invalid E2 result scope or information boundary")
     seeds = expected_episode_seeds(config)
     scenarios = {scene["name"]: scene for scene in config["scenarios"]}
     results, returns = {}, {}
-    for name in SCENARIOS:
+    for name in scene_names:
         row = summary["evaluations"][name]
         if set(row) - {evaluation_key, "wall_seconds"}:
             raise ValueError(f"unexpected secondary E2 result in {name}")
@@ -115,6 +121,54 @@ def load_references(reference: Path) -> dict[int, dict]:
     return references
 
 
+def verify_preflight(
+    plan: dict, manifest: Path, outputs: Path, references: dict,
+    *, source_tree_sha256: str | None = None,
+) -> dict:
+    item = plan["preflight"]
+    seed = SEEDS[0]
+    reference = references[seed]
+    config, _ = load_json(relative_file(manifest.resolve().parent, item["config"]), item["config_sha256"])
+    expected_config = dict(reference["config"], scenarios=[
+        scene for scene in reference["config"]["scenarios"] if scene["name"] == PREFLIGHT_SCENARIO
+    ])
+    if (
+        item["seed"] != seed or item["scenarios"] != [PREFLIGHT_SCENARIO]
+        or item["method_id"] != REFERENCE_METHOD
+        or item["evaluation_key"] != reference["evaluation_key"] or item["evaluator_method"] != reference["evaluator_method"]
+        or config != expected_config or item["inputs"] != reference["inputs"]
+    ):
+        raise ValueError("E2 preflight config differs from the archived in-order run")
+    summary_path = relative_file(outputs.resolve(), f"preflight/{item['run_id']}/summary.json")
+    summary, summary_hash = load_json(summary_path)
+    if (
+        {key: summary["runtime"][key] for key in RUNTIME_FIELDS} != reference["runtime"]
+        or (
+            source_tree_sha256 is not None
+            and summary["local_source_provenance"]["tree_sha256"] != source_tree_sha256
+        )
+    ):
+        raise ValueError("E2 preflight runtime or source differs from the verified run")
+    results, returns = read_results(
+        summary, config, item["evaluation_key"], item["evaluator_method"], (PREFLIGHT_SCENARIO,),
+    )
+    candidate, archived = results[PREFLIGHT_SCENARIO], reference["results"][PREFLIGHT_SCENARIO]
+    matched = {
+        "episode_seeds_equal": candidate["episode_seeds"] == archived["episode_seeds"],
+        "episode_lengths_equal": candidate["episode_lengths"] == archived["episode_lengths"],
+        "returns_bitwise_equal": np.asarray(returns[PREFLIGHT_SCENARIO], dtype="<f8").tobytes()
+        == np.asarray(archived["returns"], dtype="<f8").tobytes(),
+    }
+    if not all(matched.values()):
+        failed = ", ".join(key for key, ok in matched.items() if not ok)
+        raise ValueError(f"E2 preflight does not match archived in-order episodes: {failed}")
+    return {
+        "status": "passed", "training_seed": seed, "scenario": PREFLIGHT_SCENARIO,
+        "episodes": EVAL_EPISODES, **matched,
+        "summary_sha256": summary_hash, "reference_summary_sha256": reference["summary_sha256"],
+    }
+
+
 def load_runs(plan: dict, manifest: Path, digest: str, outputs: Path, references: dict) -> tuple[dict, dict]:
     receipt, receipt_hash = load_json(outputs / "execution_receipt.json")
     identity = receipt["identity"]
@@ -129,6 +183,13 @@ def load_runs(plan: dict, manifest: Path, digest: str, outputs: Path, references
         or not re.fullmatch(r"[0-9a-f]{64}", identity["source_tree_sha256"])
     ):
         raise ValueError("incomplete E2 receipt or a mismatch with the archived runtime")
+    if receipt.get("preflight", {}).get("status") != "passed":
+        raise ValueError("E2 execution receipt has no passed preflight")
+    preflight = verify_preflight(
+        plan, manifest, outputs, references, source_tree_sha256=identity["source_tree_sha256"],
+    )
+    if receipt["preflight"] != preflight:
+        raise ValueError("E2 execution receipt disagrees with the verified preflight")
     runs, hashes = {}, []
     for item in plan["runs"]:
         run_id, seed = item["run_id"], item["seed"]
@@ -163,6 +224,7 @@ def load_runs(plan: dict, manifest: Path, digest: str, outputs: Path, references
         "git_commit": identity["git_commit"], "source_tree_sha256": identity["source_tree_sha256"],
         "gpu": baseline["gpu"], "package_versions": identity["package_versions"],
         "new_episodes": plan["new_episodes"], "reference_episodes": plan["reference_episodes"],
+        "preflight": preflight,
         "bootstrap": {"seed": BOOTSTRAP_SEED, "resamples": RESAMPLES, "unit": "training_seed_then_episode_pair"},
         "references": [
             {
@@ -176,31 +238,64 @@ def load_runs(plan: dict, manifest: Path, digest: str, outputs: Path, references
     return runs, provenance
 
 
-def exact_score(scores: dict, baseline: dict) -> Fraction:
-    # Every scene has the same number of matched episodes in each training seed.
-    # Exact arithmetic distinguishes genuinely tied scores from displayed ties.
-    total = Fraction()
-    count = 0
-    for scene in DECISION_SCENARIOS:
-        for candidate, reference in zip(scores[scene].flat, baseline[scene].flat, strict=True):
-            total += Fraction(float(candidate)) - Fraction(float(reference))
-            count += 1
-    return total / count
-
-
-def select_parameters(scores: dict, baseline: dict) -> list[dict]:
-    ranked = sorted(
-        ((exact_score(values, baseline), alpha, tau)
-         for (method, tau, alpha), values in scores.items() if method == "upper_quantile"),
-        reverse=True,
+def exact_paired_delta(samples: np.ndarray, reference: np.ndarray) -> Fraction:
+    # Both training seeds contribute the same number of prevalidated episode pairs.
+    total = sum(
+        (Fraction(float(candidate)) - Fraction(float(baseline))
+         for candidate, baseline in zip(samples.flat, reference.flat, strict=True)),
+        Fraction(),
     )
-    return [
+    return total / samples.size
+
+
+def serialized_score(score: Fraction) -> dict:
+    return {
+        "mean_paired_return_delta": float(score),
+        "score_numerator": score.numerator, "score_denominator": score.denominator,
+    }
+
+
+def select_parameters(scores: dict, baseline: dict, threshold: int = -300) -> dict:
+    candidates = []
+    for (method, tau, alpha), values in scores.items():
+        if method != "upper_quantile":
+            continue
+        deltas = {scene: exact_paired_delta(values[scene], baseline[scene]) for scene in SCENARIOS}
+        score = sum(deltas[scene] for scene in DECISION_SCENARIOS) / len(DECISION_SCENARIOS)
+        candidates.append({
+            "tau": tau, "alpha": alpha, "score": score, "worst_delta": min(deltas.values()),
+            "violations": [
+                {"scenario": scene, **serialized_score(delta)}
+                for scene, delta in deltas.items() if delta < threshold
+            ],
+        })
+
+    def priority(row: dict) -> tuple:
+        return row["score"], row["alpha"], row["tau"]
+
+    before = sorted(candidates, key=priority, reverse=True)
+    eligible = [row for row in before if not row["violations"]]
+    after = eligible or sorted(before, key=lambda row: (row["worst_delta"], *priority(row)), reverse=True)
+    after_rank = {(row["tau"], row["alpha"]): rank for rank, row in enumerate(after, start=1)}
+    ranked = [
         {
-            "rank": rank, "tau": tau, "alpha": alpha, "mean_paired_return_delta": float(score),
-            "score_numerator": score.numerator, "score_denominator": score.denominator,
+            "rank": rank, "rank_after_filter": after_rank.get((row["tau"], row["alpha"])),
+            "tau": row["tau"], "alpha": row["alpha"], **serialized_score(row["score"]),
+            "worst_scene_delta": serialized_score(row["worst_delta"]),
+            "feasible": not row["violations"], "violations": row["violations"],
         }
-        for rank, (score, alpha, tau) in enumerate(ranked, start=1)
+        for rank, row in enumerate(before, start=1)
     ]
+    chosen = after[0]
+    return {
+        "selected": {"tau": chosen["tau"], "alpha": chosen["alpha"], **serialized_score(chosen["score"])},
+        "feasible_count": len(eligible), "fallback_used": not eligible,
+        "ranked_grid": ranked,
+        "ranked_after_filter": sorted(
+            (row for row in ranked if row["rank_after_filter"] is not None),
+            key=lambda row: row["rank_after_filter"],
+        ),
+    }
 
 
 def tables_for(plan: dict, scores: dict, baseline: dict) -> tuple[list[dict], list[dict]]:
@@ -231,17 +326,27 @@ def report_text(selection: dict, provenance: dict) -> str:
         "# E2 Hopper decay and quantile selection", "",
         f"The analysis verifies {provenance['new_episodes']} newly evaluated episodes and "
         f"{provenance['reference_episodes']} archived in-order episodes on Tesla T4. "
-        "The two selection training seeds are 101 and 102.", "",
+        "The two selection training seeds are 101 and 102. The same-session in-order preflight "
+        "matches all 20 archived episodes bitwise.", "",
         f"**Selected decay τ={chosen['tau']} and quantile α={chosen['alpha']}.** "
-        "The score is the equal-weight paired raw return difference against in-order age across "
-        "the four preregistered scenarios and both seeds. Exact ties prefer larger α, then larger τ.", "",
-        "| Rank | Decay τ | Quantile α | Mean paired return difference |",
-        "| ---: | ---: | ---: | ---: |",
+        f"{selection['feasible_count']} of {len(selection['ranked_grid'])} candidates met the "
+        f"prespecified {selection['feasibility_threshold']} return-difference margin in all 12 scenarios. "
+        "Among feasible candidates, rank uses the exact mean paired difference across the four "
+        "priority scenarios, followed by larger α and larger τ for ties. "
+        "When no candidate is feasible, rank uses the best worst-scene difference before those criteria. "
+        f"Maximin fallback used **{selection['fallback_used']}**.", "",
+        "| Before filter | After filter | Decay τ | Quantile α | Priority mean | Worst-scene mean | Violations |",
+        "| ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
-    lines.extend(
-        f"| {entry['rank']} | {entry['tau']} | {entry['alpha']} | {entry['mean_paired_return_delta']:.6f} |"
-        for entry in selection["ranked_grid"]
-    )
+    for entry in selection["ranked_grid"]:
+        violations = ", ".join(
+            f"{row['scenario']} ({row['mean_paired_return_delta']:.3f})" for row in entry["violations"]
+        )
+        lines.append(
+            f"| {entry['rank']} | {entry['rank_after_filter'] or '—'} | {entry['tau']} | {entry['alpha']} "
+            f"| {entry['mean_paired_return_delta']:.6f} "
+            f"| {entry['worst_scene_delta']['mean_paired_return_delta']:.6f} | {violations or '—'} |"
+        )
     lines.extend([
         "", "The absolute and paired tables cover all 12 scenarios. The τ=12 ACK-MAP and full hazard "
         "rows are descriptive mechanism controls. The preregistered grid alone determines the locked "
@@ -262,14 +367,15 @@ def aggregate(manifest: Path, outputs: Path, reference: Path, output: Path) -> d
         for choice in choices
     }
     baseline = {scene: np.stack([references[seed]["returns"][scene] for seed in SEEDS]) for scene in SCENARIOS}
-    ranked = select_parameters(scores, baseline)
+    rule = plan["selection_rule"]
     selection = {
         "schema_version": 1, "stage": "e2", "manifest_sha256": digest,
         "execution_receipt_sha256": provenance["execution_receipt_sha256"],
         "decision_scenarios": list(DECISION_SCENARIOS), "training_seeds": list(SEEDS),
-        "tie_break": plan["selection_rule"]["tie_break"],
-        "selected": {key: value for key, value in ranked[0].items() if key != "rank"},
-        "ranked_grid": ranked,
+        "preflight": provenance["preflight"],
+        "tie_break": rule["tie_break"], "feasibility_threshold": rule["feasibility_threshold"],
+        "fallback": rule["fallback"], "fallback_tie_break": rule["fallback_tie_break"],
+        **select_parameters(scores, baseline, threshold=rule["feasibility_threshold"]),
     }
     absolute, paired = tables_for(plan, scores, baseline)
     output.mkdir(parents=True, exist_ok=True)
