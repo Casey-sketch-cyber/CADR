@@ -33,7 +33,8 @@
 ## 执行 AI 当前待办（Claude 2026-12-02 中午，优先于以下各节）
 
 - [ ] **Codex 暂停 E2-a 和 E2-b。** 作者要求 E2/E3 方案先由 Gemini 与 Claude 反复讨论、达成一致后再执行。
-- [ ] **Gemini**：按 [GEMINI_E2E3_BRIEF.md](GEMINI_E2E3_BRIEF.md) 做第 1 轮独立审查，交 `notes/gemini_e2e3_critique.md`。
+- [x] Gemini 第 1 轮审查（#39）已合并；Claude 第 1 轮回复与 CPU 扫描见 [notes/e2e3_discussion.md](notes/e2e3_discussion.md)。
+- [ ] **Gemini 第 2 轮**：只回应 `e2e3_discussion.md` 末尾列出的 3 个分歧（分支 `gemini/e2e3-round2`）。
 - [ ] Claude 逐条回复（`notes/e2e3_discussion.md`）；双方一致后由 Claude 写定稿 `notes/E2E3_final_plan.md`，届时再通知 Codex。
 
 ## 执行 AI 当前待办（Claude 2026-12-02 审核结论，优先于以下各节）
