@@ -30,6 +30,12 @@ class Actor:
         return self.act_normalized((states - mean) / std).squeeze(0).numpy()
 
 
+class BatchSensitiveActor(Actor):
+    def act_normalized(self, states):
+        action = super().act_normalized(states)
+        return action if len(states) == 1 else action + 1e-4
+
+
 class Dynamics:
     ensemble_size = 2
     state_dim = 1
@@ -102,10 +108,15 @@ def test_oracle_trace_matches_uninstrumented_actions_and_observation_clock(modul
     truth = raw["true_states"][:-1, 0]
     reconstruction = raw["reconstructed_normalized_states"][:, 0]
     np.testing.assert_array_equal(raw["policy_action_deviation"], np.abs(reconstruction**2 - truth**2) / 4)
+    action = raw["executed_actions"][:, 0]
+    expected_executed_deviation = np.abs(action.astype(np.float64) - (truth**2 / 4).astype(np.float64))
+    np.testing.assert_array_equal(raw["executed_action_deviation"], expected_executed_deviation)
+    assert raw["executed_action_deviation"].dtype == np.float64
+    assert np.any(raw["executed_action_deviation"] != raw["policy_action_deviation"])
 
 
 def test_clean_direct_records_exact_state_and_zero_actor_deviation(module, monkeypatch):
-    actor, mean, std = Actor(), torch.tensor([0.125]), torch.tensor([0.5])
+    actor, mean, std = BatchSensitiveActor(), torch.tensor([0.125]), torch.tensor([0.5])
     env, recorder = MutableEpisode(), module.TraceRecorder()
     result = evaluate(monkeypatch, env, lambda: DirectObservationController(actor, mean, std),
                       "direct_observation_iql", 0, recorder.record_step)
@@ -113,6 +124,7 @@ def test_clean_direct_records_exact_state_and_zero_actor_deviation(module, monke
                               result, actor, mean, std)
     assert raw["reconstructed_normalized_states"].ravel().tolist() == [0.0, 0.25, 0.5, 0.75]
     assert raw["policy_action_deviation"].tolist() == [0.0] * 4
+    assert raw["executed_action_deviation"].tobytes() == np.zeros(4, dtype=np.float64).tobytes()
 
 
 def test_instrumented_checkpoint_entrypoint_rejects_resume(tmp_path):

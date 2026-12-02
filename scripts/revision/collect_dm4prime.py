@@ -109,8 +109,8 @@ def frozen_condition(config: dict) -> tuple[str, str, str]:
 @torch.inference_mode()
 def policy_deviation(
     agent, true_states: np.ndarray, reconstructions: list[np.ndarray | None],
-    state_mean: torch.Tensor, state_std: torch.Tensor,
-) -> tuple[np.ndarray, np.ndarray]:
+    executed_actions: np.ndarray, state_mean: torch.Tensor, state_std: torch.Tensor,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     device = agent.device
     truth = (torch.as_tensor(true_states, dtype=torch.float32, device=device) - state_mean) / state_std
     reconstruction = truth.cpu().numpy().copy()
@@ -118,13 +118,24 @@ def policy_deviation(
         if state is not None:
             reconstruction[index] = state
     reconstruction_tensor = torch.as_tensor(reconstruction, device=device)
-    deviations = []
-    # This diagnostic is computed after all environments have closed. Neither
-    # actor evaluation can feed back into the recorded closed-loop rollout.
-    for target, estimate in zip(truth.split(4096), reconstruction_tensor.split(4096), strict=True):
-        difference = agent.act_normalized(estimate).double() - agent.act_normalized(target).double()
-        deviations.append(torch.linalg.vector_norm(difference, dim=-1).cpu().numpy())
-    return reconstruction, np.concatenate(deviations)
+    true_actions, reconstructed_actions = [], []
+    # Compare after all environments have closed. A batch of one matches the
+    # direct execution call and avoids reclassifying batched rounding as action
+    # deviation. The exact age-zero bypass has the same normalized input.
+    for index, recovered in enumerate(reconstructions):
+        target_action = agent.act_normalized(truth[index:index + 1])
+        estimate_action = (
+            target_action if recovered is None else
+            agent.act_normalized(reconstruction_tensor[index:index + 1])
+        )
+        true_actions.append(target_action)
+        reconstructed_actions.append(estimate_action)
+    true_actor = torch.cat(true_actions).double()
+    reconstructed_actor = torch.cat(reconstructed_actions).double()
+    executed = torch.as_tensor(executed_actions, device=device).double()
+    policy_delta = torch.linalg.vector_norm(reconstructed_actor - true_actor, dim=-1)
+    executed_delta = torch.linalg.vector_norm(executed - true_actor, dim=-1)
+    return reconstruction, policy_delta.cpu().numpy(), executed_delta.cpu().numpy()
 
 
 def trace_arrays(recorder: TraceRecorder, config: dict, scenario: str, method: str, result: dict,
@@ -141,12 +152,12 @@ def trace_arrays(recorder: TraceRecorder, config: dict, scenario: str, method: s
     truth = np.asarray([state for episode in episodes for state in episode.states], dtype=np.float32)
     actions = np.asarray([action for episode in episodes for action in episode.actions], dtype=np.float32)
     decisions = np.asarray([state for episode in episodes for state in episode.states[:-1]], dtype=np.float32)
-    reconstruction, deviation = policy_deviation(
+    reconstruction, deviation, executed_deviation = policy_deviation(
         agent, decisions, [state for episode in episodes for state in episode.reconstructions],
-        state_mean, state_std,
+        actions, state_mean, state_std,
     )
     returns = np.asarray(result["returns"], dtype=np.float64)
-    if not all(np.isfinite(array).all() for array in (truth, actions, reconstruction, deviation, returns)):
+    if not all(np.isfinite(array).all() for array in (truth, actions, reconstruction, deviation, executed_deviation, returns)):
         raise ValueError("nonfinite D-M4′ trace values")
     return {
         "training_seed": np.asarray(config["seed"], dtype=np.int64),
@@ -158,6 +169,7 @@ def trace_arrays(recorder: TraceRecorder, config: dict, scenario: str, method: s
         "truncated": np.asarray([e.truncated for e in episodes], dtype=bool),
         "returns": returns, "true_states": truth, "executed_actions": actions,
         "reconstructed_normalized_states": reconstruction, "policy_action_deviation": deviation,
+        "executed_action_deviation": executed_deviation,
         "state_mean": state_mean.reshape(-1).cpu().numpy(), "state_std": state_std.reshape(-1).cpu().numpy(),
     }
 

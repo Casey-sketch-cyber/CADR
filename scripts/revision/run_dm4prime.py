@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from aggregate_dm4prime import load_p2a_references
 from prepare_dm4prime import load_plan
 from prepare_e2 import load_plan as load_e2_plan
 from run_e1 import bind_runs
@@ -99,6 +100,7 @@ def collect_run(args, run, identity, episodes, env, lock_fd) -> dict:
 
 def run_dm4prime(args: argparse.Namespace) -> Path:
     plan, digest = load_plan(args.manifest, project_root=args.project_root)
+    load_p2a_references(plan, args.reference)
     identity = {
         "manifest_sha256": digest, "p2a_plan_sha256": plan["p2a_plan_sha256"],
         "source_tree_sha256": source_fingerprint(args.project_root), "gpu": gpu_fingerprint(),
@@ -159,7 +161,7 @@ def run_dm4prime(args: argparse.Namespace) -> Path:
             result = output_path(args.outputs, "summary")
             command = [str(args.python), "-B", str(args.project_root / "scripts/revision/aggregate_dm4prime.py"),
                        "--manifest", str(args.manifest), "--outputs", str(args.outputs), "--output", str(result),
-                       "--project-root", str(args.project_root), "--device", "cuda"]
+                       "--reference", str(args.reference), "--project-root", str(args.project_root), "--device", "cuda"]
             subprocess.run(command, check=True, env=env, cwd=args.project_root, pass_fds=(lock_fd,))
             status["phase"] = "complete"
         except BaseException as error:
@@ -172,10 +174,10 @@ def run_dm4prime(args: argparse.Namespace) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("manifest", "project-root", "outputs", "e2-receipt", "python"):
+    for name in ("manifest", "project-root", "outputs", "e2-receipt", "reference", "python"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args()
-    for name in ("manifest", "project_root", "outputs", "e2_receipt"):
+    for name in ("manifest", "project_root", "outputs", "e2_receipt", "reference"):
         setattr(args, name, getattr(args, name).resolve())
     args.python = args.python.absolute()
     print(run_dm4prime(args))

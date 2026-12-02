@@ -14,8 +14,8 @@ import re
 import numpy as np
 import torch
 
-from aggregate_p2b1 import GPU_FIELDS, expected_episode_seeds
-from aggregate_t6 import load_json, relative_file, write_csv, write_json
+from aggregate_p2b1 import GPU_FIELDS, RUNTIME_FIELDS, expected_episode_seeds
+from aggregate_t6 import load_json, relative_file, validate_plan as validate_p2a_plan, validate_result, write_csv, write_json
 from dt_corl_delay.dynamics import DeltaDynamicsEnsemble
 from dt_corl_delay.provenance import file_sha256, package_source_provenance, verify_package_source_unchanged
 from evaluate_e1_dynamics import DATASET, HORIZON, TRAINING_SEEDS, clean_windows, score_windows, verify_inputs
@@ -27,6 +27,7 @@ SCOPES = ("full", "early_termination_last32")
 METRIC_NAMES = (
     "reconstruction_l2_mean", "reconstruction_l2_p95",
     "policy_action_l2_mean", "policy_action_l2_p95",
+    "executed_action_l2_mean", "executed_action_l2_p95",
     "state_z_l2_mean", "state_z_l2_p95", "state_z_abs_max",
 )
 PREFLIGHT_HASHES = ("manifest_sha256", "preflight_summary_sha256", "reference_summary_sha256")
@@ -38,6 +39,7 @@ class Episode:
     actions: np.ndarray
     reconstructed: np.ndarray
     action_deviation: np.ndarray
+    executed_action_deviation: np.ndarray
     terminated: bool
     truncated: bool
 
@@ -57,7 +59,7 @@ class Episode:
         start = max(0, len(self.actions) - steps)
         return Episode(
             self.observations[start:], self.actions[start:], self.reconstructed[start:],
-            self.action_deviation[start:], self.terminated, self.truncated,
+            self.action_deviation[start:], self.executed_action_deviation[start:], self.terminated, self.truncated,
         )
 
 
@@ -106,6 +108,7 @@ def load_trace(path: Path, item: dict, config: dict, summary: dict, mean: np.nda
         "executed_actions": ((steps, action_dim), np.float32),
         "reconstructed_normalized_states": ((steps, mean.size), np.float32),
         "policy_action_deviation": ((steps,), np.float64),
+        "executed_action_deviation": ((steps,), np.float64),
         "returns": ((len(length),), np.float64),
         "terminated": ((len(length),), np.bool_),
         "truncated": ((len(length),), np.bool_),
@@ -118,10 +121,15 @@ def load_trace(path: Path, item: dict, config: dict, summary: dict, mean: np.nda
             raise ValueError(f"invalid D-M4′ {name} array for {item['run_id']}")
     if (
         np.any(trace["policy_action_deviation"] < 0)
+        or np.any(trace["executed_action_deviation"] < 0)
         or np.asarray(result["returns"], dtype="<f8").tobytes() != trace["returns"].astype("<f8").tobytes()
         or trace["state_mean"].tobytes() != mean.tobytes() or trace["state_std"].tobytes() != std.tobytes()
     ):
         raise ValueError(f"D-M4′ trace returns, normalization or deviation mismatch for {item['run_id']}")
+    if scene == "clean_delay_0" and method == "direct" and (
+        np.any(trace["policy_action_deviation"] != 0) or np.any(trace["executed_action_deviation"] != 0)
+    ):
+        raise ValueError(f"nonzero clean direct action deviation for {item['run_id']}")
 
     episodes = []
     state_start = action_start = 0
@@ -131,6 +139,7 @@ def load_trace(path: Path, item: dict, config: dict, summary: dict, mean: np.nda
             trace["true_states"][state_start:state_end], trace["executed_actions"][action_start:action_end],
             trace["reconstructed_normalized_states"][action_start:action_end],
             trace["policy_action_deviation"][action_start:action_end],
+            trace["executed_action_deviation"][action_start:action_end],
             bool(trace["terminated"][index]), bool(trace["truncated"][index]),
         ))
         state_start, action_start = state_end, action_end
@@ -139,13 +148,14 @@ def load_trace(path: Path, item: dict, config: dict, summary: dict, mean: np.nda
 
 def step_samples(episodes: list[Episode], mean: np.ndarray, std: np.ndarray) -> np.ndarray:
     if not episodes:
-        return np.empty((0, 4), dtype=np.float64)
+        return np.empty((0, 5), dtype=np.float64)
     states = np.concatenate([episode.observations[:-1] for episode in episodes])
     normalized = ((states - mean) / std).astype(np.float64)
     reconstructed = np.concatenate([episode.reconstructed for episode in episodes])
     deviations = np.concatenate([episode.action_deviation for episode in episodes])
+    executed_deviations = np.concatenate([episode.executed_action_deviation for episode in episodes])
     samples = np.column_stack((
-        np.linalg.norm(reconstructed - normalized, axis=1), deviations,
+        np.linalg.norm(reconstructed - normalized, axis=1), deviations, executed_deviations,
         np.linalg.norm(normalized, axis=1), np.max(np.abs(normalized), axis=1),
     ))
     if not np.isfinite(samples).all():
@@ -157,10 +167,10 @@ def step_metrics(samples: np.ndarray) -> dict:
     if len(samples) == 0:
         return dict.fromkeys(METRIC_NAMES)
     metrics = [
-        value for index in range(3)
+        value for index in range(4)
         for value in (float(samples[:, index].mean()), float(np.percentile(samples[:, index], 95)))
     ]
-    return dict(zip(METRIC_NAMES, (*metrics, float(samples[:, 3].max())), strict=True))
+    return dict(zip(METRIC_NAMES, (*metrics, float(samples[:, 4].max())), strict=True))
 
 
 def open_loop(
@@ -236,6 +246,79 @@ def load_models(project_root: Path, inputs: dict[str, dict], seed: int,
     return dynamics, mean, std
 
 
+def load_p2a_references(plan: dict, reference: Path) -> dict[tuple[int, str, str], dict]:
+    """Verify the archived reference files against the published worklist."""
+    root = reference.resolve()
+    inventory = root / "inventory"
+    archived_plan, _ = load_json(inventory / "manifest.json", plan["p2a_plan_sha256"])
+    batches = validate_p2a_plan(archived_plan)
+    references = {}
+    for pin in plan["references"]:
+        seed, method, key = pin["seed"], pin["method_id"], pin["evaluation_key"]
+        original = batches["hopper", seed]
+        source = next(item for item in original["runs"] if item["method_id"] == method)
+        config, config_hash = load_json(relative_file(inventory, pin["config"]), pin["config_sha256"])
+        batch = relative_file(root / "outputs", pin["batch_id"])
+        receipt, receipt_hash = load_json(batch / "batch_receipt.json", pin["receipt_sha256"])
+        identity, record = receipt["identity"], receipt["runs"][method]
+        summary, summary_hash = load_json(relative_file(batch, record["summary"]), pin["summary_sha256"])
+        runtime = {field: summary["runtime"][field] for field in RUNTIME_FIELDS}
+        if (
+            original["batch_id"] != pin["batch_id"] or original["inputs"] != pin["inputs"]
+            or source["config"] != pin["config"] or source["config_sha256"] != config_hash
+            or source["evaluation_key"] != key or record["summary_sha256"] != summary_hash
+            or receipt.get("schema_version") != 1 or receipt["phase"] != "complete" or record["phase"] != "complete"
+            or receipt["inputs"] != pin["inputs"] or receipt["run_plan"] != original["runs"]
+            or identity["batch_id"] != pin["batch_id"] or identity["task"] != "hopper"
+            or identity["training_seed"] != seed or identity["manifest_sha256"] != plan["p2a_plan_sha256"]
+            or identity["source_tree_sha256"] != pin["source_tree_sha256"]
+            or summary["local_source_provenance"]["tree_sha256"] != pin["source_tree_sha256"]
+            or any(identity["gpu"][field] != pin["gpu"][field] for field in GPU_FIELDS)
+            or identity["package_versions"] != pin["package_versions"]
+            or runtime["device"] != pin["gpu"]["name"] or runtime["torch"] != pin["package_versions"]["torch"]
+            or runtime["dynamics_rollout_dtype"] != "float32"
+            or config["seed"] != seed or config["eval_seed"] != plan["eval_seed"]
+            or config["eval_episodes"] != plan["eval_episodes"] or config["evaluation_methods"] != [key]
+            or config["required_methods"] != [pin["evaluator_method"]] or summary["evaluation_methods"] != [key]
+            or summary["deployment_parameter_updates"] is not False
+        ):
+            raise ValueError(f"invalid P2a D-M4′ reference for seed {seed}, method {method}")
+        scene_configs = {scene["name"]: scene for scene in config["scenarios"]}
+        episode_seeds = expected_episode_seeds(config)
+        for item in plan["runs"]:
+            if (item["seed"], item["method_id"]) != (seed, method):
+                continue
+            scene, = item["scenarios"]
+            result = summary["evaluations"][scene][key]
+            validate_result("hopper", scene_configs[scene], episode_seeds, pin["evaluator_method"],
+                            method == "cadr_oracle_age", result)
+            references[seed, scene, method] = {
+                "result": result, "config": dict(config, scenarios=[scene_configs[scene]]), "runtime": runtime,
+                "config_sha256": config_hash, "summary_sha256": summary_hash, "receipt_sha256": receipt_hash,
+            }
+    expected = {(item["seed"], item["scenarios"][0], item["method_id"]) for item in plan["runs"]}
+    if set(references) != expected:
+        raise ValueError("missing archived P2a references for D-M4′")
+    return references
+
+
+def verify_p2a_episode_match(candidate: dict, reference: dict, run_id: str) -> dict:
+    expected = reference["result"]
+    checks = {
+        "episode_seeds_equal": candidate["episode_seeds"] == expected["episode_seeds"],
+        "episode_lengths_equal": candidate["episode_lengths"] == expected["episode_lengths"],
+        "returns_bitwise_equal": np.asarray(candidate["returns"], dtype="<f8").tobytes()
+        == np.asarray(expected["returns"], dtype="<f8").tobytes(),
+    }
+    if not all(checks.values()):
+        fields = ", ".join(field for field, equal in checks.items() if not equal)
+        raise ValueError(f"D-M4′ does not match archived P2a episodes for {run_id}: {fields}")
+    return {
+        "episodes": expected["episodes"], **checks,
+        **{f"p2a_{key}": reference[key] for key in ("config_sha256", "summary_sha256", "receipt_sha256")},
+    }
+
+
 def validate_receipt(plan: dict, digest: str, receipt: dict, source: dict) -> dict:
     identity = receipt["identity"]
     reference = plan["references"][0]
@@ -257,7 +340,7 @@ def validate_receipt(plan: dict, digest: str, receipt: dict, source: dict) -> di
     return identity
 
 
-def collect_run(item: dict, config: dict, output_root: Path, record: dict, identity: dict,
+def collect_run(item: dict, config: dict, output_root: Path, record: dict, identity: dict, reference: dict,
                 dynamics: DeltaDynamicsEnsemble, mean: torch.Tensor, std: torch.Tensor) -> dict:
     scene, = item["scenarios"]
     key = item["evaluation_key"]
@@ -271,11 +354,12 @@ def collect_run(item: dict, config: dict, output_root: Path, record: dict, ident
         or set(summary["evaluations"][scene]) - {key, "wall_seconds"}
         or summary["deployment_parameter_updates"] is not False
         or summary["local_source_provenance"]["tree_sha256"] != identity["source_tree_sha256"]
-        or summary["runtime"]["device"] != identity["gpu"]["name"]
-        or summary["runtime"]["torch"] != identity["package_versions"]["torch"]
+        or config != reference["config"]
+        or {key: summary["runtime"][key] for key in RUNTIME_FIELDS} != reference["runtime"]
     ):
         raise ValueError(f"D-M4′ summary or trace provenance mismatch for {item['run_id']}")
     episodes, horizon = load_trace(trace, item, config, summary, mean.numpy(), std.numpy(), dynamics.action_dim)
+    bitwise = verify_p2a_episode_match(summary["evaluations"][scene][key], reference, item["run_id"])
     results = {}
     groups = trajectory_scopes(episodes, horizon)
     early_terminations = len(groups["early_termination_last32"])
@@ -291,7 +375,7 @@ def collect_run(item: dict, config: dict, output_root: Path, record: dict, ident
         "scope_results": results,
         "evidence": {
             "run_id": item["run_id"], "summary_sha256": summary_hash, "trace_sha256": trace_hash,
-            "config_sha256": item["config_sha256"], "episodes": len(episodes),
+            "config_sha256": item["config_sha256"], "episodes": len(episodes), "p2a_bitwise": bitwise,
         },
     }
 
@@ -344,16 +428,18 @@ def report_text(step_rows: list[dict], curve_rows: list[dict]) -> str:
     }
     lines = [
         "# D-M4′ Hopper deployment-state diagnostics", "",
-        "This freeze-and-evaluate diagnostic uses 120 episodes on Tesla T4. Step metrics use the true state "
-        "before each action and the corresponding oracle ensemble-mean reconstruction or clean direct input. "
-        "Action deviation evaluates the same frozen policy separately on the two states.", "",
+        "The 120 D-M4′ episodes on Tesla T4 match the archived P2a episode seeds, lengths and "
+        "raw return bits. Step metrics use the true state before each action and the corresponding oracle "
+        "ensemble-mean reconstruction or clean direct input. The reconstructed-state action deviation "
+        "compares the frozen policy evaluated at those two states. The executed-action deviation compares "
+        "the action sent to the environment with the same true-state policy action.", "",
         "Last-32 results include only episodes with a true termination before the time limit. "
         "Full-episode windows start at reset. Last-32 open-loop windows align at termination to "
         "retain the terminal target, trimming incomplete leading windows. Step metrics retain all tail decisions. "
         "Pooled step summaries concatenate decisions. Pooled curves average contributing seed curves equally. "
         "The pinned E1 medium-v0 curves use the same frozen state normalization and may overlap fitting data.", "",
-        "| Scenario | Scope | Early terminations | Steps | Recon L2 mean | Actor-action L2 mean | State z L2 p95 | H16 MSE | E1 H16 MSE |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Scenario | Scope | Early terminations | Steps | Recon L2 mean | Recon-action L2 mean | Executed-action L2 mean | State z L2 p95 | H16 MSE | E1 H16 MSE |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in step_rows:
         if row["training_seed"] == "pooled":
@@ -361,6 +447,7 @@ def report_text(step_rows: list[dict], curve_rows: list[dict]) -> str:
             lines.append(
                 f"| {row['scenario']} | {row['scope']} | {row['early_terminated_episodes']} | {row['decision_steps']} "
                 f"| {value(row['reconstruction_l2_mean'])} | {value(row['policy_action_l2_mean'])} "
+                f"| {value(row['executed_action_l2_mean'])} "
                 f"| {value(row['state_z_l2_p95'])} | {value(curve['ensemble_state_mean_mse'])} "
                 f"| {value(curve['e1_medium_v0_ensemble_state_mean_mse'])} |"
             )
@@ -372,8 +459,11 @@ def report_text(step_rows: list[dict], curve_rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def aggregate(manifest: Path, outputs: Path, project_root: Path, output: Path, device: str = "cuda") -> dict:
+def aggregate(
+    manifest: Path, outputs: Path, project_root: Path, output: Path, reference: Path, device: str = "cuda",
+) -> dict:
     plan, digest = load_plan(manifest, project_root=project_root)
+    references = load_p2a_references(plan, reference)
     receipt, receipt_hash = load_json(outputs / "execution_receipt.json")
     source = package_source_provenance()
     identity = validate_receipt(plan, digest, receipt, source)
@@ -391,7 +481,8 @@ def aggregate(manifest: Path, outputs: Path, project_root: Path, output: Path, d
             scene, = item["scenarios"]
             config, _ = load_json(relative_file(manifest.resolve().parent, item["config"]), item["config_sha256"])
             completed = collect_run(
-                item, config, outputs, receipt["run_summaries"][item["run_id"]], identity, dynamics, mean, std,
+                item, config, outputs, receipt["run_summaries"][item["run_id"]], identity,
+                references[seed, scene, item["method_id"]], dynamics, mean, std,
             )
             groups.setdefault((scene, item["method_id"]), {})[seed] = completed["scope_results"]
             evidence_runs.append(completed["evidence"])
@@ -403,6 +494,7 @@ def aggregate(manifest: Path, outputs: Path, project_root: Path, output: Path, d
     (output / "report.md").write_text(report_text(step_rows, curve_rows), encoding="utf-8")
     evidence = {
         "schema_version": 1, "stage": "dm4prime", "status": "complete", "verified_episodes": plan["new_episodes"],
+        "p2a_bitwise_verified_episodes": sum(run["p2a_bitwise"]["episodes"] for run in evidence_runs),
         "training_seeds": list(TRAINING_SEEDS), "manifest_sha256": digest, "execution_receipt_sha256": receipt_hash,
         "p2a_plan_sha256": plan["p2a_plan_sha256"], "source_tree_sha256": source["tree_sha256"],
         "git_commit": identity["git_commit"],
@@ -419,11 +511,11 @@ def aggregate(manifest: Path, outputs: Path, project_root: Path, output: Path, d
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("manifest", "outputs", "project-root", "output"):
+    for name in ("manifest", "outputs", "project-root", "output", "reference"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
-    receipt = aggregate(args.manifest, args.outputs, args.project_root, args.output, args.device)
+    receipt = aggregate(args.manifest, args.outputs, args.project_root, args.output, args.reference, args.device)
     print(json.dumps({key: receipt[key] for key in ("stage", "status", "verified_episodes")}))
 
 

@@ -4,7 +4,7 @@
 
 ## 记录与指标
 
-每个决策记录动作执行前的真实状态、实际执行的动作、执行后的真实状态、终止标志，以及按该步真实观测年龄重建的集成平均状态。记录覆盖回合最后一个动作及其对应的终止状态。对无延迟直接策略，重建输入取当步真实观测。动作偏差使用冻结 IQL 策略分别作用于重建状态和真实状态后的欧氏距离。
+每个决策记录动作执行前的真实状态、实际执行的动作、执行后的真实状态、终止标志，以及按该步真实观测年龄重建的集成平均状态。记录覆盖回合最后一个动作及其对应的终止状态。对无延迟直接策略，重建输入取当步真实观测。动作偏差并列报告两项欧氏距离，即集成平均重建状态与真实状态的策略动作差异，以及实际执行动作与真实状态策略动作的差异。两项均在回合结束后计算。无延迟直接策略的两项偏差须为零。
 
 模型预测误差沿用 E1 的 16 步完整且互不重叠的窗口以及冻结状态归一化，在同一起点按记录动作推出 1–16 步的归一化 MSE，分别报告集成均值状态和成员平均的误差。比较使用 E1 已归档的 `medium-v0` 曲线。另报告逐步重建状态的归一化欧氏误差，以及真实状态标准化后 ‖z‖ 的均值、95% 分位和单维最大 |z|。
 
@@ -12,14 +12,15 @@
 
 ## Colab 执行
 
-D-M4′ 在实现审核后使用 E2 的 Colab Tesla T4 会话。启动时核对该会话已通过 E2 的逐位预检，随后读取六份已审核的 D-M4′ 配置。
+D-M4′ 在实现审核后使用 E2 的 Colab Tesla T4 会话。启动时核对该会话已通过 E2 的逐位预检，并校验六组 D-M4′ 的 P2a 归档证据。汇总前逐回合比较评测种子、回合长度和原始回报的 float64 字节。任一组不一致即中止汇总。
 
 ```bash
 cd "$CADR_ROOT"
 "$HOPPER_PYTHON" -B scripts/revision/run_dm4prime.py \
   --manifest results/revision/E2/dm4prime/plan/manifest.json \
   --project-root "$CADR_ROOT" --outputs "$DM4_OUTPUTS" \
-  --e2-receipt "$E2_OUTPUTS/execution_receipt.json" --python "$HOPPER_PYTHON"
+  --e2-receipt "$E2_OUTPUTS/execution_receipt.json" --reference "$P2A_REFERENCE" \
+  --python "$HOPPER_PYTHON"
 ```
 
-`dm4prime_status.json` 跟踪采集和汇总。`summary/` 中的 `step_metrics.csv`、`open_loop_mse.csv`、`manifest.json` 和 `report.md` 可提交审核。轨迹、逐回合结果和执行日志私下归档。
+`P2A_REFERENCE` 指向经校验的归档，其中包含两种子下的 `direct`、`cadr_oracle_age` 与 E2 的 `in_order_age` 证据。`dm4prime_status.json` 跟踪采集和汇总。`summary/` 中的 `step_metrics.csv`、`open_loop_mse.csv`、`manifest.json` 和 `report.md` 可提交审核。轨迹、逐回合结果和执行日志私下归档。
