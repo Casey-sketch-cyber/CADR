@@ -1,0 +1,84 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261124,
+    "unit": "training_seed_then_episode_pair"
+  },
+  "component": "age_offset",
+  "execution_receipt_sha256": "9afb1ba8fa2a3031bd322430cf828c7b11275f1e584d48fd6d0caed02e4359e4",
+  "git_commit": "3f1f23509444f28c2b312b3b8b62681758b8ef57",
+  "gpu_driver": "580.82.07",
+  "gpu_memory_mib": "15360",
+  "gpu_model": "Tesla T4",
+  "manifest_sha256": "d7ecdb48603860ef72243213f77221ee5be0d97cf37d5a4877d5b9bd3d176ce0",
+  "new_episodes": 320,
+  "p2a_evidence_sha256": "0dffc0060bfd3e7a6c14708780bcd468fe4799d3f813a68f363286e89b270c38",
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "package_versions": {
+    "gymnasium": "1.3.0",
+    "h5py": "3.16.0",
+    "minari": "0.5.3",
+    "mujoco": "3.2.3",
+    "numpy": "2.3.2",
+    "python": "3.12.15",
+    "torch": "2.8.0+cu128"
+  },
+  "runs": [
+    {
+      "config_sha256": "1b5619f6369e84aa3c5dbdb6e91fbdb55aea9939f3c6fe7a93a19aa1a6913d3d",
+      "offset": -2,
+      "summary_sha256": "244a19e48e250957e92b36392d7b9768c5109cf12fd347a02021936060b20344",
+      "training_seed": 101
+    },
+    {
+      "config_sha256": "d070db793d5ba09ea0495e8a029989a924b2854c029fe9c016d504dfc62e6716",
+      "offset": -1,
+      "summary_sha256": "293bd9ee2dabfa0fdaeeb3f810400a5310c11747ab38485b96abba55a9ed3292",
+      "training_seed": 101
+    },
+    {
+      "config_sha256": "1bc967c0ad805f08ee034ee78e105547828576571f5e94bc4c1042bfa5e51474",
+      "offset": 1,
+      "summary_sha256": "31129a2f92917145691385c234f8c795f632b1a251a5e8f64c939562c3944be3",
+      "training_seed": 101
+    },
+    {
+      "config_sha256": "3c14c83c04262b0af1daa21f7336db430fa816489aa04caef3ac1dcaa2f55c7f",
+      "offset": 2,
+      "summary_sha256": "2416fa5c694a66dbd38f7e7bbd2ba15f6bd802983e045303bae88e7475482378",
+      "training_seed": 101
+    },
+    {
+      "config_sha256": "08d27b63ddf890b3e3331c9b4477ffabad762e51b8a926b08d3142be6a1d7a7e",
+      "offset": -2,
+      "summary_sha256": "124322373f7aa9fe4527edf1d909795bb2c2f99709305ced1f9fc719f2399486",
+      "training_seed": 102
+    },
+    {
+      "config_sha256": "082b41464e7978535e4fa9351696d7d1745cf048c3f8619ca8b7897ef9977d4a",
+      "offset": -1,
+      "summary_sha256": "57ab0a861e59dbeabb7ce9f543e3efecba846dcd55e1805fbffba738f26c7931",
+      "training_seed": 102
+    },
+    {
+      "config_sha256": "3f0ebce99a4492c8c6ed8b4e45e0b0069c123e3fd8c6288ff87848a195226427",
+      "offset": 1,
+      "summary_sha256": "9d75c511f8b49c4f93bde0471c58294376ff54f9812557cfba719612c0bb5eb7",
+      "training_seed": 102
+    },
+    {
+      "config_sha256": "458726ed919ea05bc038cf16bdb373fdced799c6b1e7ad1b95099e9817ddd79c",
+      "offset": 2,
+      "summary_sha256": "be6044906728fb911d431ba54846864ca4937d01fa9b85f4f00bfbbe009491b0",
+      "training_seed": 102
+    }
+  ],
+  "scenarios": [
+    "fixed_delay_2",
+    "drifting_to_long_delay"
+  ],
+  "schema_version": 1,
+  "source_tree_sha256": "3b37e64b115a201f171526d201cdfc54a74f41959b4c45246f4d5afc43d2a131",
+  "stage": "e1",
+  "status": "complete"
+}
