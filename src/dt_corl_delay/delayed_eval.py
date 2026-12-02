@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 import math
 import random
 import statistics
@@ -19,6 +20,20 @@ from .oracle_age_eval import (
     FirstArrivalOracleAgeOffsetCadrController,
     OracleAgeOffsetCadrController,
 )
+
+
+@dataclass(frozen=True)
+class EvaluatedStep:
+    """Evaluator-only snapshot of one executed transition."""
+
+    episode_seed: int
+    decision_step: int
+    horizon: int
+    observation: np.ndarray
+    action: np.ndarray
+    next_observation: np.ndarray
+    terminated: bool
+    truncated: bool
 
 
 def _cvar(values: list[float], alpha: float) -> float:
@@ -199,6 +214,7 @@ def evaluate_controller(
     environment_config: Mapping[str, Any] | None = None,
     privileged_selected_age: bool = False,
     controller_timing_device: torch.device | None = None,
+    step_observer: Callable[[EvaluatedStep], None] | None = None,
 ) -> dict[str, Any]:
     """Evaluate a frozen controller and optionally synchronize its step timer."""
     use_offset_oracle = method == CADR_ORACLE_AGE_OFFSET_METHOD
@@ -282,7 +298,17 @@ def evaluate_controller(
             if synchronize_cuda:
                 torch.cuda.synchronize(controller_timing_device)
             inference_times_ms.append((time.perf_counter_ns() - started) / 1e6)
+            if step_observer is not None:
+                true_observation = np.asarray(observation).copy()
+                executed_action = np.asarray(action).copy()
             observation, reward, terminated, truncated, info = env.step(action)
+            if step_observer is not None:
+                step_observer(EvaluatedStep(
+                    episode_seed=episode_seed, decision_step=step, horizon=horizon,
+                    observation=true_observation, action=executed_action,
+                    next_observation=np.asarray(observation).copy(),
+                    terminated=bool(terminated), truncated=bool(truncated),
+                ))
             controller.observe_transition(
                 np.asarray(action).copy(),
                 float(reward),

@@ -8,13 +8,13 @@ import json
 from pathlib import Path
 import random
 import time
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 import torch
 
 from .controllers import CadrController, DirectObservationController
-from .delayed_eval import evaluate_controller
+from .delayed_eval import EvaluatedStep, evaluate_controller
 from .dynamics import DeltaDynamicsEnsemble, Float64AgeRolloutEnsemble
 from .evaluation_methods import select_evaluation_methods
 from .matched_prior import MATCHED_PRIOR_IQL_METHOD, matched_delay_priors
@@ -55,7 +55,12 @@ def run(
     output_dir: Path,
     resume: bool = False,
     include_cadr: bool = True,
+    *,
+    step_observer: Callable[[EvaluatedStep], None] | None = None,
+    dynamics_probe: Callable[[DeltaDynamicsEnsemble], Any] | None = None,
 ) -> dict[str, Any]:
+    if resume and (step_observer is not None or dynamics_probe is not None):
+        raise ValueError("instrumented checkpoint evaluation requires a fresh run")
     config = json.loads(config_path.read_text(encoding="utf-8"))
     matched_priors = matched_delay_priors(config)
     include_oracle = include_cadr_oracle_age(config)
@@ -167,6 +172,7 @@ def run(
     if dynamics_float64:
         dynamics.double()
     dynamics.eval()
+    evaluated_dynamics = dynamics_probe(dynamics) if dynamics_probe is not None else dynamics
     state_mean = base_payload["state_mean"].to(device)
     state_std = base_payload["state_std"].to(device)
 
@@ -232,6 +238,8 @@ def run(
             "environment_config": config.get("environment"),
             "controller_timing_device": controller_timing_device,
         }
+        if step_observer is not None:
+            evaluation_arguments["step_observer"] = step_observer
         scenario_results: dict[str, Any] = {}
         if "direct" in selected_methods:
             scenario_results["direct"] = evaluate_controller(
@@ -242,7 +250,7 @@ def run(
         if "cadr" in selected_methods or CADR_ORACLE_AGE_METHOD in selected_methods or oracle_age_offset is not None:
             cadr_arguments = {
                 "agent": agent,
-                "dynamics": dynamics,
+                "dynamics": evaluated_dynamics,
                 "state_mean": state_mean,
                 "state_std": state_std,
                 "max_delay": int(config["max_delay"]),
