@@ -7,8 +7,8 @@ import argparse
 from pathlib import Path
 import subprocess
 
-from aggregate_e2 import aggregate, load_references
-from prepare_e2 import load_plan
+from aggregate_e2 import aggregate, load_references, verify_preflight
+from prepare_e2 import REFERENCE_METHOD, load_plan
 from run_e1 import bind_runs
 from run_t6_batch import (
     disable_core_dumps, evaluator_environment, gpu_fingerprint, lock_batch,
@@ -55,7 +55,10 @@ def run_method(
             )
 
     verify_snapshot(path, run, run["inputs"], tree, "hopper")
-    verify_summary(path, run, {**plan, "task": "hopper"}, tree)
+    if item["method_id"] != REFERENCE_METHOD:
+        # The grid has the complete T6 scenario set. The fixed-delay-only
+        # preflight instead receives its own paired archive verification below.
+        verify_summary(path, run, {**plan, "task": "hopper"}, tree)
     document = read_json(summary_path)
     if (
         document["information_boundary"] != "delayed_observation_and_revealed_acks_only"
@@ -96,7 +99,7 @@ def run_e2(args: argparse.Namespace) -> Path:
             ["git", "rev-parse", "HEAD"], cwd=args.project_root, text=True,
         ).strip(),
     }
-    runs = bind_runs(args, plan)
+    preflight, *runs = bind_runs(args, {**plan, "runs": [plan["preflight"], *plan["runs"]]})
     args.outputs.mkdir(parents=True, exist_ok=True)
     receipt_path = output_path(args.outputs, "execution_receipt.json")
     status_path = output_path(args.outputs, "e2_status.json")
@@ -106,13 +109,37 @@ def run_e2(args: argparse.Namespace) -> Path:
         }
         if receipt["identity"] != identity:
             raise ValueError("continuing E2 requires the same reviewed inputs and Colab session")
-        status = {"schema_version": 1, "identity": identity, "phase": "evaluating"}
+        status = {"schema_version": 1, "identity": identity, "phase": "preflight"}
         write_receipt(status_path, status)
         receipt.pop("error", None)
-        receipt["phase"] = "running"
+        previous_preflight = receipt.get("preflight")
+        receipt.pop("active_run", None)
+        receipt["phase"] = "preflight"
         write_receipt(receipt_path, receipt)
         try:
             env = evaluator_environment(args.outputs, args.project_root)
+            preflight_output = output_path(args.outputs, "preflight")
+            preflight_output.mkdir(exist_ok=True)
+            preflight_args = argparse.Namespace(**(vars(args) | {"outputs": preflight_output}))
+            preflight_plan = {"scenarios": preflight["item"]["scenarios"],
+                              "eval_episodes": plan["preflight_episodes"]}
+            preflight_receipt = {"run_summaries": {}}
+            run_method(preflight_args, preflight_plan, preflight, identity, preflight_receipt, lock_fd, env)
+            proof = verify_preflight(
+                plan, args.manifest, args.outputs, references,
+                source_tree_sha256=identity["source_tree_sha256"],
+            )
+            candidate = preflight_receipt["run_summaries"][preflight["item"]["run_id"]]
+            if (proof["status"] != "passed" or proof["returns_bitwise_equal"] is not True
+                or proof["summary_sha256"] != candidate["summary_sha256"]
+                or proof["episodes"] != candidate["episodes"]
+                or (previous_preflight is not None and proof != previous_preflight)):
+                raise ValueError("the verified E2 preflight result changed")
+            verify_runtime(identity, args.project_root)
+            receipt.update(phase="running", preflight=proof)
+            write_receipt(receipt_path, receipt)
+            status.update(phase="evaluating", verified_preflight_episodes=proof["episodes"])
+            write_receipt(status_path, status)
             for run in runs:
                 receipt["active_run"] = run["item"]["run_id"]
                 write_receipt(receipt_path, receipt)

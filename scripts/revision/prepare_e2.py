@@ -23,9 +23,12 @@ SCENARIOS = (
 )
 DECISION_SCENARIOS = ("drifting_to_long_delay", "markov_switching", "ood_support_shift", "ood_changepoint")
 TAUS = (8, 12, 48)
-ALPHAS = ((0.75, "a75"), (0.9, "a90"), (0.95, "a95"))
+ALPHAS = ((0.6, "a60"), (0.75, "a75"), (0.9, "a90"))
 CONTROLS = ("ack_map_hazard", "full_hazard")
 REFERENCE_METHOD = "in_order_age"
+PREFLIGHT_SEED = 101
+PREFLIGHT_SCENARIO = "fixed_delay_8"
+FEASIBILITY_THRESHOLD = -300
 
 
 def canonical_digest(value: dict) -> str:
@@ -78,21 +81,18 @@ def reference_descriptor(batch: dict, descriptor: dict, config: dict, public: di
     }
 
 
-def add_run(
-    runs: list[dict], configs: dict[str, dict], batch: dict, config: dict,
-    method_id: str, tau: int, alpha: float | None = None, tag: str = "",
-) -> None:
-    seed = batch["training_seed"]
+def run_descriptor(
+    batch: dict, config: dict, method_id: str, run_id: str, alpha: float | None = None,
+) -> dict:
     evaluation_key, = config["evaluation_methods"]
     evaluator_method, = config["required_methods"]
-    run_id = f"hopper_seed{seed}_{method_id}_tau{tau}{tag}"
-    runs.append({
-        "run_id": run_id, "seed": seed, "method_id": method_id, "tau": tau, "alpha": alpha,
+    return {
+        "run_id": run_id, "seed": batch["training_seed"], "method_id": method_id,
+        "tau": int(config["posterior_decay_time"]), "alpha": alpha,
         "evaluation_key": evaluation_key, "evaluator_method": evaluator_method,
         "config": f"configs/{run_id}.json", "config_sha256": canonical_digest(config),
-        "scenarios": list(SCENARIOS), "inputs": batch["inputs"],
-    })
-    configs[run_id] = config
+        "scenarios": [scene["name"] for scene in config["scenarios"]], "inputs": batch["inputs"],
+    }
 
 
 def reviewed_plan(project_root: Path) -> tuple[dict, dict[str, dict]]:
@@ -103,11 +103,19 @@ def reviewed_plan(project_root: Path) -> tuple[dict, dict[str, dict]]:
     batches = {row["training_seed"]: row for row in p2a["batches"] if row["task"] == "hopper"}
     public = {row["training_seed"]: row for row in evidence["batches"] if row["task"] == "hopper"}
     runs, configs, references = [], {}, []
+    preflight = None
     for seed in SEEDS:
         batch = batches[seed]
         template = archived_json(project_root / batch["source_config"], batch["source_config_sha256"])
         reference, descriptor = archived_method(template, batch, REFERENCE_METHOD)
         references.append(reference_descriptor(batch, descriptor, reference, public[seed]))
+        if seed == PREFLIGHT_SEED:
+            run_id = f"hopper_seed{seed}_{REFERENCE_METHOD}_preflight"
+            config = dict(reference, scenarios=[
+                scene for scene in reference["scenarios"] if scene["name"] == PREFLIGHT_SCENARIO
+            ])
+            preflight = run_descriptor(batch, config, REFERENCE_METHOD, run_id)
+            configs[run_id] = config
         hazard, _ = archived_method(template, batch, "full_hazard")
         for tau in TAUS:
             for alpha, tag in ALPHAS:
@@ -116,11 +124,17 @@ def reviewed_plan(project_root: Path) -> tuple[dict, dict[str, dict]]:
                     aggregation="action_mean", age_quantile=alpha, posterior_decay_time=float(tau),
                     required_methods=[f"upper_quantile_{tag}"],
                 )
-                add_run(runs, configs, batch, config, "upper_quantile", tau, alpha, f"_{tag}")
+                run_id = f"hopper_seed{seed}_upper_quantile_tau{tau}_{tag}"
+                runs.append(run_descriptor(batch, config, "upper_quantile", run_id, alpha))
+                configs[run_id] = config
         for method in CONTROLS:
             control, _ = archived_method(template, batch, method)
             config = dict(control, experiment_series=SERIES, posterior_decay_time=12.0)
-            add_run(runs, configs, batch, config, method, 12)
+            run_id = f"hopper_seed{seed}_{method}_tau12"
+            runs.append(run_descriptor(batch, config, method, run_id))
+            configs[run_id] = config
+    if preflight is None:
+        raise ValueError("the P2a Hopper archive lacks the reviewed E2 preflight seed")
     if any(references[0][key] != references[1][key] for key in ("gpu", "package_versions")):
         raise ValueError("published P2a Hopper references use different hardware or software")
 
@@ -131,10 +145,14 @@ def reviewed_plan(project_root: Path) -> tuple[dict, dict[str, dict]]:
         "eval_episodes": EVAL_EPISODES,
         "new_episodes": len(runs) * len(SCENARIOS) * EVAL_EPISODES,
         "reference_episodes": len(references) * len(SCENARIOS) * EVAL_EPISODES,
-        "runs": runs, "references": references,
+        "preflight_episodes": EVAL_EPISODES,
+        "runs": runs, "references": references, "preflight": preflight,
         "selection_rule": {
             "method_id": "upper_quantile", "baseline": REFERENCE_METHOD,
             "metric": "mean_paired_raw_return_delta", "tie_break": ["larger_alpha", "larger_tau"],
+            "feasibility_threshold": FEASIBILITY_THRESHOLD,
+            "fallback": "maximin_worst_scene_delta",
+            "fallback_tie_break": ["larger_decision_scene_mean", "larger_alpha", "larger_tau"],
         },
     }
     return plan, configs
@@ -142,7 +160,7 @@ def reviewed_plan(project_root: Path) -> tuple[dict, dict[str, dict]]:
 
 def prepare(project_root: Path, output: Path) -> dict:
     plan, configs = reviewed_plan(project_root)
-    for run in plan["runs"]:
+    for run in [*plan["runs"], plan["preflight"]]:
         write_config(output / run["config"], configs[run["run_id"]])
     write_config(output / "manifest.json", plan)
     return plan
@@ -153,7 +171,7 @@ def load_plan(path: Path, project_root: Path = ROOT) -> tuple[dict, str]:
     digest = canonical_digest(expected)
     plan = archived_json(path, digest)
     inventory = path.resolve().parent
-    for run in plan["runs"]:
+    for run in [*plan["runs"], plan["preflight"]]:
         config = (inventory / run["config"]).resolve()
         if not config.is_relative_to(inventory):
             raise ValueError(f"E2 config escapes the plan directory: {config}")
@@ -167,7 +185,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     plan = prepare(args.project_root.resolve(), args.output.resolve())
-    print(json.dumps({key: plan[key] for key in ("stage", "new_episodes", "reference_episodes")}))
+    print(json.dumps({key: plan[key] for key in ("stage", "new_episodes", "reference_episodes", "preflight_episodes")}))
 
 
 if __name__ == "__main__":

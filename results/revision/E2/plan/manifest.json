@@ -10,6 +10,47 @@
   "new_episodes": 5280,
   "p2a_evidence_sha256": "0dffc0060bfd3e7a6c14708780bcd468fe4799d3f813a68f363286e89b270c38",
   "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "preflight": {
+    "alpha": null,
+    "config": "configs/hopper_seed101_in_order_age_preflight.json",
+    "config_sha256": "b2d7a6d761b7348b516e37e44f3d64a042bef5441e59ba96951c7d46d6c358ae",
+    "evaluation_key": "cadr",
+    "evaluator_method": "cadr_iql_ablation_in_order_age",
+    "inputs": [
+      {
+        "bytes": 3964423,
+        "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+        "role": "policy",
+        "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+      },
+      {
+        "bytes": 4401637,
+        "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+        "role": "dynamics",
+        "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+      },
+      {
+        "bytes": 139555224,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+        "role": "dataset",
+        "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+      },
+      {
+        "bytes": 1595,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+        "role": "dataset_metadata",
+        "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+      }
+    ],
+    "method_id": "in_order_age",
+    "run_id": "hopper_seed101_in_order_age_preflight",
+    "scenarios": [
+      "fixed_delay_8"
+    ],
+    "seed": 101,
+    "tau": 48
+  },
+  "preflight_episodes": 20,
   "reference_episodes": 480,
   "references": [
     {
@@ -119,6 +160,57 @@
   ],
   "runs": [
     {
+      "alpha": 0.6,
+      "config": "configs/hopper_seed101_upper_quantile_tau8_a60.json",
+      "config_sha256": "affdbb817fe430db083c67c4157ee9f30b86be9bf28d82bca6e95475584befea",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a60",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau8_a60",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 101,
+      "tau": 8
+    },
+    {
       "alpha": 0.75,
       "config": "configs/hopper_seed101_upper_quantile_tau8_a75.json",
       "config_sha256": "f4d452e9727de649b4c81c79d7c8e93d68ab0c81637fcd3fabffdb5e6ecc0acc",
@@ -221,11 +313,11 @@
       "tau": 8
     },
     {
-      "alpha": 0.95,
-      "config": "configs/hopper_seed101_upper_quantile_tau8_a95.json",
-      "config_sha256": "a83c4a68255483edeaf8a388861ab5e81bdd898f874d7d135f48dc54b2aee9f8",
+      "alpha": 0.6,
+      "config": "configs/hopper_seed101_upper_quantile_tau12_a60.json",
+      "config_sha256": "a0d0a5c87c3e0c410fa0729cfed49a6d011779ade124889e18bd9e2d25a8fb83",
       "evaluation_key": "cadr",
-      "evaluator_method": "upper_quantile_a95",
+      "evaluator_method": "upper_quantile_a60",
       "inputs": [
         {
           "bytes": 3964423,
@@ -253,7 +345,7 @@
         }
       ],
       "method_id": "upper_quantile",
-      "run_id": "hopper_seed101_upper_quantile_tau8_a95",
+      "run_id": "hopper_seed101_upper_quantile_tau12_a60",
       "scenarios": [
         "clean_delay_0",
         "fixed_delay_1",
@@ -269,7 +361,7 @@
         "ood_changepoint"
       ],
       "seed": 101,
-      "tau": 8
+      "tau": 12
     },
     {
       "alpha": 0.75,
@@ -374,11 +466,11 @@
       "tau": 12
     },
     {
-      "alpha": 0.95,
-      "config": "configs/hopper_seed101_upper_quantile_tau12_a95.json",
-      "config_sha256": "d6e40c5b960c46881971ea78bba588265a6a1d50c41bdae6aa5e31aad0a23725",
+      "alpha": 0.6,
+      "config": "configs/hopper_seed101_upper_quantile_tau48_a60.json",
+      "config_sha256": "73f26fefb0c87fe7995e54c0827ba72b6ed312482e4f5fc744de1d85e63694f1",
       "evaluation_key": "cadr",
-      "evaluator_method": "upper_quantile_a95",
+      "evaluator_method": "upper_quantile_a60",
       "inputs": [
         {
           "bytes": 3964423,
@@ -406,7 +498,7 @@
         }
       ],
       "method_id": "upper_quantile",
-      "run_id": "hopper_seed101_upper_quantile_tau12_a95",
+      "run_id": "hopper_seed101_upper_quantile_tau48_a60",
       "scenarios": [
         "clean_delay_0",
         "fixed_delay_1",
@@ -422,7 +514,7 @@
         "ood_changepoint"
       ],
       "seed": 101,
-      "tau": 12
+      "tau": 48
     },
     {
       "alpha": 0.75,
@@ -509,57 +601,6 @@
       ],
       "method_id": "upper_quantile",
       "run_id": "hopper_seed101_upper_quantile_tau48_a90",
-      "scenarios": [
-        "clean_delay_0",
-        "fixed_delay_1",
-        "fixed_delay_2",
-        "fixed_delay_4",
-        "fixed_delay_8",
-        "fixed_delay_16",
-        "iid_in_support",
-        "markov_switching",
-        "changepoint_in_support",
-        "drifting_to_long_delay",
-        "ood_support_shift",
-        "ood_changepoint"
-      ],
-      "seed": 101,
-      "tau": 48
-    },
-    {
-      "alpha": 0.95,
-      "config": "configs/hopper_seed101_upper_quantile_tau48_a95.json",
-      "config_sha256": "40695bdb585f6ee06a20fd69b7b0bf728b1f755cc2bdd099aab14f710e8f10db",
-      "evaluation_key": "cadr",
-      "evaluator_method": "upper_quantile_a95",
-      "inputs": [
-        {
-          "bytes": 3964423,
-          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
-          "role": "policy",
-          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
-        },
-        {
-          "bytes": 4401637,
-          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
-          "role": "dynamics",
-          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
-        },
-        {
-          "bytes": 139555224,
-          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
-          "role": "dataset",
-          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
-        },
-        {
-          "bytes": 1595,
-          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
-          "role": "dataset_metadata",
-          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
-        }
-      ],
-      "method_id": "upper_quantile",
-      "run_id": "hopper_seed101_upper_quantile_tau48_a95",
       "scenarios": [
         "clean_delay_0",
         "fixed_delay_1",
@@ -680,6 +721,57 @@
       "tau": 12
     },
     {
+      "alpha": 0.6,
+      "config": "configs/hopper_seed102_upper_quantile_tau8_a60.json",
+      "config_sha256": "22c70a67e2237a3681c74d1b7ca8fcf1e4b88079ac2e72be900132cd1af8c214",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a60",
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau8_a60",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 102,
+      "tau": 8
+    },
+    {
       "alpha": 0.75,
       "config": "configs/hopper_seed102_upper_quantile_tau8_a75.json",
       "config_sha256": "4af3bfc478ad9ece8edbb14d7769fc006189bf2d2e6c5d071e28b2905e8604e9",
@@ -782,11 +874,11 @@
       "tau": 8
     },
     {
-      "alpha": 0.95,
-      "config": "configs/hopper_seed102_upper_quantile_tau8_a95.json",
-      "config_sha256": "f70ead431cc098c6b7442b0bfb74a382ab5b5a64cd574d751e34d5afb8196bd1",
+      "alpha": 0.6,
+      "config": "configs/hopper_seed102_upper_quantile_tau12_a60.json",
+      "config_sha256": "f2901bc8b4e89b1c92b185e8d3a6b892e929e20d1a20f5d1df1072542fc46578",
       "evaluation_key": "cadr",
-      "evaluator_method": "upper_quantile_a95",
+      "evaluator_method": "upper_quantile_a60",
       "inputs": [
         {
           "bytes": 3964551,
@@ -814,7 +906,7 @@
         }
       ],
       "method_id": "upper_quantile",
-      "run_id": "hopper_seed102_upper_quantile_tau8_a95",
+      "run_id": "hopper_seed102_upper_quantile_tau12_a60",
       "scenarios": [
         "clean_delay_0",
         "fixed_delay_1",
@@ -830,7 +922,7 @@
         "ood_changepoint"
       ],
       "seed": 102,
-      "tau": 8
+      "tau": 12
     },
     {
       "alpha": 0.75,
@@ -935,11 +1027,11 @@
       "tau": 12
     },
     {
-      "alpha": 0.95,
-      "config": "configs/hopper_seed102_upper_quantile_tau12_a95.json",
-      "config_sha256": "01c2e281effaaf22192733924eeee9ce58a6b741d8c9e269550226d651d21f84",
+      "alpha": 0.6,
+      "config": "configs/hopper_seed102_upper_quantile_tau48_a60.json",
+      "config_sha256": "28b9a25f7f8abfc700173cc561ca1ef05d9e3625555bb9c1f04e1c3cb03801d2",
       "evaluation_key": "cadr",
-      "evaluator_method": "upper_quantile_a95",
+      "evaluator_method": "upper_quantile_a60",
       "inputs": [
         {
           "bytes": 3964551,
@@ -967,7 +1059,7 @@
         }
       ],
       "method_id": "upper_quantile",
-      "run_id": "hopper_seed102_upper_quantile_tau12_a95",
+      "run_id": "hopper_seed102_upper_quantile_tau48_a60",
       "scenarios": [
         "clean_delay_0",
         "fixed_delay_1",
@@ -983,7 +1075,7 @@
         "ood_changepoint"
       ],
       "seed": 102,
-      "tau": 12
+      "tau": 48
     },
     {
       "alpha": 0.75,
@@ -1070,57 +1162,6 @@
       ],
       "method_id": "upper_quantile",
       "run_id": "hopper_seed102_upper_quantile_tau48_a90",
-      "scenarios": [
-        "clean_delay_0",
-        "fixed_delay_1",
-        "fixed_delay_2",
-        "fixed_delay_4",
-        "fixed_delay_8",
-        "fixed_delay_16",
-        "iid_in_support",
-        "markov_switching",
-        "changepoint_in_support",
-        "drifting_to_long_delay",
-        "ood_support_shift",
-        "ood_changepoint"
-      ],
-      "seed": 102,
-      "tau": 48
-    },
-    {
-      "alpha": 0.95,
-      "config": "configs/hopper_seed102_upper_quantile_tau48_a95.json",
-      "config_sha256": "753aeb1cc5d45dfdea02bba05dbb5c3737ba3c231470eb1596907a7185e3d5f2",
-      "evaluation_key": "cadr",
-      "evaluator_method": "upper_quantile_a95",
-      "inputs": [
-        {
-          "bytes": 3964551,
-          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
-          "role": "policy",
-          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
-        },
-        {
-          "bytes": 4401701,
-          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
-          "role": "dynamics",
-          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
-        },
-        {
-          "bytes": 139555224,
-          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
-          "role": "dataset",
-          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
-        },
-        {
-          "bytes": 1595,
-          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
-          "role": "dataset_metadata",
-          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
-        }
-      ],
-      "method_id": "upper_quantile",
-      "run_id": "hopper_seed102_upper_quantile_tau48_a95",
       "scenarios": [
         "clean_delay_0",
         "fixed_delay_1",
@@ -1258,6 +1299,13 @@
   "schema_version": 1,
   "selection_rule": {
     "baseline": "in_order_age",
+    "fallback": "maximin_worst_scene_delta",
+    "fallback_tie_break": [
+      "larger_decision_scene_mean",
+      "larger_alpha",
+      "larger_tau"
+    ],
+    "feasibility_threshold": -300,
     "method_id": "upper_quantile",
     "metric": "mean_paired_raw_return_delta",
     "tie_break": [
