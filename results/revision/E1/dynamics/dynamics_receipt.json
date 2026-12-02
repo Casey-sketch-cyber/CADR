@@ -1,0 +1,86 @@
+{
+  "data_scope": "clean benchmark trajectories, including possible training overlap",
+  "dataset_id": "mujoco/hopper/medium-v0",
+  "evaluator_sha256": "9b4f7e1fb60692b17854e6e6e65924c2d304717076f68e61070494072a747dcc",
+  "inputs": {
+    "101": {
+      "dataset": {
+        "bytes": 139555224,
+        "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+      },
+      "dataset_metadata": {
+        "bytes": 1595,
+        "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+      },
+      "dynamics": {
+        "bytes": 4401637,
+        "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+      },
+      "policy": {
+        "bytes": 3964423,
+        "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+      }
+    },
+    "102": {
+      "dataset": {
+        "bytes": 139555224,
+        "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+      },
+      "dataset_metadata": {
+        "bytes": 1595,
+        "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+      },
+      "dynamics": {
+        "bytes": 4401701,
+        "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+      },
+      "policy": {
+        "bytes": 3964551,
+        "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+      }
+    }
+  },
+  "maximum_horizon": 16,
+  "models": {
+    "101": {
+      "checkpoint_step": 50000,
+      "ensemble_size": 5
+    },
+    "102": {
+      "checkpoint_step": 50000,
+      "ensemble_size": 5
+    }
+  },
+  "normalization": "deployment state_mean and state_std from the archived IQL checkpoint for each seed",
+  "outputs": {
+    "dynamics_horizon_mse.csv": "ccfb229b050407733ee5e6f45819b5aa7f8593f29dc734e953a74b550c93e398",
+    "dynamics_horizon_mse.pdf": "0c31db3641cc89111b4ad8c4dd280146d9e03e14b246200b8aa70391d88c4f71"
+  },
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "package_source_tree_sha256": "3b37e64b115a201f171526d201cdfc54a74f41959b4c45246f4d5afc43d2a131",
+  "runtime": {
+    "cuda": "12.8",
+    "device": "Tesla T4",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "minari": "0.5.3",
+      "numpy": "2.3.2",
+      "torch": "2.8.0+cu128"
+    },
+    "python": "3.12.15"
+  },
+  "schema_version": 1,
+  "scope": {
+    "discarded_tail_transitions": 10300,
+    "episodes": 1327,
+    "episodes_with_complete_windows": 1327,
+    "windows": 61819
+  },
+  "state_clip_after_every_step": 20.0,
+  "training_seeds": [
+    101,
+    102
+  ],
+  "weighting": "equal components and windows within each seed, then equal seed means",
+  "window_selection": "within every episode, use starts 0,16,32,... with sixteen recorded actions; discard shorter tails"
+}

@@ -1,0 +1,9 @@
+scenario,privileged,training_seeds,episodes_per_seed,offset,decision_steps,offset_eligible_steps,offset_gated_off_steps,effective_offset_sum,fully_clipped_steps,mean_applied_offset,fully_clipped_fraction
+fixed_delay_2,True,101 102,20,-2,6772,6652,120,-13304,0,-2.0,0.0
+fixed_delay_2,True,101 102,20,-1,13910,13790,120,-13790,0,-1.0,0.0
+fixed_delay_2,True,101 102,20,1,34909,34789,120,34789,0,1.0,0.0
+fixed_delay_2,True,101 102,20,2,11803,11683,120,23326,0,1.9965762218608234,0.0
+drifting_to_long_delay,True,101 102,20,-2,15142,15090,52,-8486,8513,-0.5623591782637508,0.5641484426772697
+drifting_to_long_delay,True,101 102,20,-1,17941,17889,52,-8472,9417,-0.47358712057689084,0.5264128794231092
+drifting_to_long_delay,True,101 102,20,1,35084,35032,52,35032,0,1.0,0.0
+drifting_to_long_delay,True,101 102,20,2,25043,24991,52,49936,0,1.9981593373614501,0.0
