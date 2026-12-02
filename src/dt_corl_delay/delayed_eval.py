@@ -14,7 +14,11 @@ import torch
 from .channel import DelayedObservationChannel, PolicyInput
 from .controllers import DirectObservationController
 from .delay_process import build_delay_process
-from .oracle_age_eval import CADR_ORACLE_AGE_OFFSET_METHOD, OracleAgeOffsetCadrController
+from .oracle_age_eval import (
+    CADR_ORACLE_AGE_OFFSET_METHOD,
+    FirstArrivalOracleAgeOffsetCadrController,
+    OracleAgeOffsetCadrController,
+)
 
 
 def _cvar(values: list[float], alpha: float) -> float:
@@ -222,6 +226,8 @@ def evaluate_controller(
     episode_seeds: list[int] = []
     recovery_steps: list[int] = []
     offset_decisions = effective_offset_sum = fully_clipped_steps = 0
+    offset_gated_off_steps = 0
+    first_arrival_mode: bool | None = None
     horizon = _environment_horizon(env, environment_config)
 
     for episode in range(episodes):
@@ -237,6 +243,14 @@ def evaluate_controller(
         offset_controller = controller if isinstance(controller, OracleAgeOffsetCadrController) else None
         if use_offset_oracle != (offset_controller is not None):
             raise ValueError("cadr_oracle_age_offset requires its dedicated privileged controller and method label")
+        first_arrival_controller = (
+            offset_controller if isinstance(offset_controller, FirstArrivalOracleAgeOffsetCadrController) else None
+        )
+        if offset_controller is not None:
+            gated = first_arrival_controller is not None
+            if first_arrival_mode is not None and first_arrival_mode != gated:
+                raise ValueError("cannot vary the oracle offset start mode across episodes")
+            first_arrival_mode = gated
         episode_seed_setter = getattr(controller, "set_episode_seed", None)
         if episode_seed_setter is not None:
             episode_seed_setter(episode_seed)
@@ -255,6 +269,9 @@ def evaluate_controller(
                 if setter is None:
                     raise TypeError("privileged age evaluation requires an oracle controller")
                 setter(step - channel_step.selected_packet.generated_step)
+                if first_arrival_controller is not None:
+                    # The reset packet is never part of this decision's arrivals.
+                    first_arrival_controller.set_oracle_packet_arrival(bool(channel_step.delivered_packets))
             if synchronize_cuda:
                 torch.cuda.synchronize(controller_timing_device)
             started = time.perf_counter_ns()
@@ -312,9 +329,11 @@ def evaluate_controller(
             controller_diagnostics.setdefault(name, []).append(float(value))
         if offset_controller is not None:
             decision_steps, offset_sum, clipped_steps = offset_controller.age_offset_counts()
-            if decision_steps != episode_length:
+            gated_off_steps = first_arrival_controller.offset_gated_off_steps if first_arrival_controller else 0
+            if decision_steps + gated_off_steps != episode_length:
                 raise RuntimeError("offset oracle must record one age decision per executed step")
             offset_decisions += decision_steps
+            offset_gated_off_steps += gated_off_steps
             effective_offset_sum += offset_sum
             fully_clipped_steps += clipped_steps
     env.close()
@@ -344,13 +363,17 @@ def evaluate_controller(
         "inference_ms_p95": float(np.percentile(latency, 95)),
     }
     if use_offset_oracle:
-        result["age_offset_diagnostics"] = {
-            "decision_steps": offset_decisions,
+        offset_diagnostics = {
+            "decision_steps": offset_decisions + offset_gated_off_steps,
             "effective_offset_sum": effective_offset_sum,
             "fully_clipped_steps": fully_clipped_steps,
-            "mean_applied_offset": effective_offset_sum / offset_decisions,
-            "fully_clipped_fraction": fully_clipped_steps / offset_decisions,
+            "mean_applied_offset": effective_offset_sum / offset_decisions if offset_decisions else None,
+            "fully_clipped_fraction": fully_clipped_steps / offset_decisions if offset_decisions else None,
         }
+        if first_arrival_mode:
+            offset_diagnostics["offset_eligible_steps"] = offset_decisions
+            offset_diagnostics["offset_gated_off_steps"] = offset_gated_off_steps
+        result["age_offset_diagnostics"] = offset_diagnostics
     if controller_timing_device is not None:
         result["controller_timing"] = {
             "scope": "controller.act",

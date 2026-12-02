@@ -13,6 +13,8 @@ from .controllers import CadrController
 CADR_ORACLE_AGE_METHOD = "cadr_oracle_age"
 CADR_ORACLE_AGE_OFFSET_METHOD = "cadr_oracle_age_offset"
 P2B1_SERIES_PREFIX = "ablation_v2_p2b1_"
+E1_AGE_OFFSET_SERIES = "ablation_v2_e1_hopper"
+FIRST_ARRIVAL_OFFSET_START = "first_arrival"
 
 
 def include_cadr_oracle_age(config: Mapping[str, Any]) -> bool:
@@ -33,12 +35,17 @@ def _validate_oracle_age_offset(offset: object) -> int:
 
 
 def configured_oracle_age_offset(config: Mapping[str, Any]) -> int | None:
-    """Validate the separate, evaluator-only P2b-1 method request."""
+    """Validate the dedicated, evaluator-only offset method request."""
     if "oracle_age_offset" not in config:
+        if "oracle_age_offset_start" in config:
+            raise ValueError("oracle_age_offset_start requires oracle_age_offset")
         return None
     offset = _validate_oracle_age_offset(config["oracle_age_offset"])
     series = config.get("experiment_series")
-    if not isinstance(series, str) or not series.startswith(P2B1_SERIES_PREFIX) or series == P2B1_SERIES_PREFIX:
+    if "oracle_age_offset_start" in config:
+        if config["oracle_age_offset_start"] != FIRST_ARRIVAL_OFFSET_START or series != E1_AGE_OFFSET_SERIES:
+            raise ValueError("oracle_age_offset_start='first_arrival' requires the dedicated E1 offset series")
+    elif not isinstance(series, str) or not series.startswith(P2B1_SERIES_PREFIX) or series == P2B1_SERIES_PREFIX:
         raise ValueError(f"oracle_age_offset requires a dedicated {P2B1_SERIES_PREFIX}* series")
     if config.get("evaluation_methods") != [CADR_ORACLE_AGE_OFFSET_METHOD]:
         raise ValueError("oracle_age_offset requires evaluation_methods=['cadr_oracle_age_offset']")
@@ -98,6 +105,9 @@ class OracleAgeOffsetCadrController(OracleAgeCadrController):
 
     def _selected_age_for_decision(self, decision_step: int) -> int:
         true_age = super()._selected_age_for_decision(decision_step)
+        return self._apply_offset(true_age, decision_step)
+
+    def _apply_offset(self, true_age: int, decision_step: int) -> int:
         selected_age = min(min(decision_step, self.max_delay), max(0, true_age + self.oracle_age_offset))
         if selected_age > len(self._actions):
             raise ValueError("offset oracle age exceeds the executed action history")
@@ -108,5 +118,31 @@ class OracleAgeOffsetCadrController(OracleAgeCadrController):
         return selected_age
 
     def age_offset_counts(self) -> tuple[int, int, int]:
-        """Return per-episode decision, effective offset, and full clipping totals."""
+        """Return eligible decision, effective offset, and full clipping totals."""
         return self._offset_decisions, self._effective_offset_sum, self._fully_clipped_steps
+
+
+class FirstArrivalOracleAgeOffsetCadrController(OracleAgeOffsetCadrController):
+    """Begin the privileged age offset at the first actual packet arrival."""
+
+    def reset(self, initial_observation: np.ndarray) -> None:
+        super().reset(initial_observation)
+        self._packet_arrival: bool | None = None
+        self._first_arrival_seen = False
+        self.offset_gated_off_steps = 0
+
+    def set_oracle_packet_arrival(self, arrived: bool) -> None:
+        """Receive the current decision's arrival indicator from the evaluator."""
+        if type(arrived) is not bool or self._packet_arrival is not None:
+            raise ValueError("the evaluator must supply one packet arrival Boolean per decision")
+        self._packet_arrival = arrived
+
+    def _apply_offset(self, true_age: int, decision_step: int) -> int:
+        if self._packet_arrival is None:
+            raise RuntimeError("the evaluator must supply packet arrival for every decision")
+        self._first_arrival_seen = self._first_arrival_seen or self._packet_arrival
+        self._packet_arrival = None
+        if self._first_arrival_seen:
+            return super()._apply_offset(true_age, decision_step)
+        self.offset_gated_off_steps += 1
+        return true_age
