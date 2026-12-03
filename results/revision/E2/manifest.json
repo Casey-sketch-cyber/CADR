@@ -1,0 +1,259 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261124,
+    "unit": "training_seed_then_episode_pair"
+  },
+  "execution_receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+  "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+  "gpu": {
+    "driver_version": "580.82.07",
+    "memory.total": "15360",
+    "name": "Tesla T4"
+  },
+  "manifest_sha256": "3bc591166eaabfc7d84ff7da0d41c82846facfd4ef9ff6ed44e7eb108f3eff2a",
+  "new_episodes": 5280,
+  "p2a_evidence_sha256": "0dffc0060bfd3e7a6c14708780bcd468fe4799d3f813a68f363286e89b270c38",
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "package_versions": {
+    "gymnasium": "1.3.0",
+    "h5py": "3.16.0",
+    "minari": "0.5.3",
+    "mujoco": "3.2.3",
+    "numpy": "2.3.2",
+    "python": "3.12.15",
+    "torch": "2.8.0+cu128"
+  },
+  "preflight": {
+    "episode_lengths_equal": true,
+    "episode_seeds_equal": true,
+    "episodes": 20,
+    "reference_summary_sha256": "c7aaa0bd4999206398bcc2a47c64224c39f1ddfe8c83cdcd5b970d517ec1ab71",
+    "returns_bitwise_equal": true,
+    "scenario": "fixed_delay_8",
+    "status": "passed",
+    "summary_sha256": "f4c57835ad03a77a7ef10ef8a7250703f134d96b7712bbe26dad769c29cb246a",
+    "training_seed": 101
+  },
+  "reference_episodes": 480,
+  "references": [
+    {
+      "config_sha256": "a2c7810f0eaf595ede3e8db9789261848819e91afffaf7fd992b0a2b5e134369",
+      "method_id": "in_order_age",
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "summary_sha256": "c7aaa0bd4999206398bcc2a47c64224c39f1ddfe8c83cdcd5b970d517ec1ab71",
+      "training_seed": 101
+    },
+    {
+      "config_sha256": "6664fc91d8a77dd3b661e3c0e7aa0f7f8d655cd0cc2a9b83ab8a5e33a8ffbbc9",
+      "method_id": "in_order_age",
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "summary_sha256": "0ad77f5706d0bea419579462ebdb2c585842e3230baff2f1249b83c4568b0eb3",
+      "training_seed": 102
+    }
+  ],
+  "runs": [
+    {
+      "alpha": 0.6,
+      "config_sha256": "affdbb817fe430db083c67c4157ee9f30b86be9bf28d82bca6e95475584befea",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau8_a60",
+      "summary_sha256": "79e96cd12cdccbf6cd7b0d8d3815fa4c6f9853a22ae9de32c6ae768e98103264",
+      "tau": 8,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.75,
+      "config_sha256": "f4d452e9727de649b4c81c79d7c8e93d68ab0c81637fcd3fabffdb5e6ecc0acc",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau8_a75",
+      "summary_sha256": "143768e957a63f102ff05eb1a5ade9dfd9a9009a82308ee43c602b0fabb75d68",
+      "tau": 8,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.9,
+      "config_sha256": "5211439a3600df04ab42475aa2cdbda856f34452b64a0738bccf75580e463ca4",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau8_a90",
+      "summary_sha256": "18a0f3246100d812c1419d353f2b82e529f67e9eed1dabd34d6618fe45b96eb4",
+      "tau": 8,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.6,
+      "config_sha256": "a0d0a5c87c3e0c410fa0729cfed49a6d011779ade124889e18bd9e2d25a8fb83",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau12_a60",
+      "summary_sha256": "d61d088b32f5c120939ff343a3efdb700c9ce3380b116bac78c0f7a724903ec1",
+      "tau": 12,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.75,
+      "config_sha256": "0d62b1283d9167d1c809b01cc5513f887111d4968690354bb9802a2cf12ab1f5",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau12_a75",
+      "summary_sha256": "024716847634882cba8f59b046e14dd4ff327ac62cf8e78b2083c30e09f583b8",
+      "tau": 12,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.9,
+      "config_sha256": "dd1120dd6b1b5961ca43351741b033f4cbfe298426b643616463c7259b5c0501",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau12_a90",
+      "summary_sha256": "0c3e916c327825bfac53f7b5b2ae1438b6d077b43c008907a839c99970842e94",
+      "tau": 12,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.6,
+      "config_sha256": "73f26fefb0c87fe7995e54c0827ba72b6ed312482e4f5fc744de1d85e63694f1",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau48_a60",
+      "summary_sha256": "b69cfc9cd80435b6be7b07d8c1add6647d53bbae90dc00c4194eac5aa0c69671",
+      "tau": 48,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.75,
+      "config_sha256": "1e898209efcc5af226676af1216850e08e8e6ac382ef9e75e84a7aa33693e669",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau48_a75",
+      "summary_sha256": "38bbbe6771743d14b66837c678b7de38b82fdb0980920fd7e4747efce96c4d8d",
+      "tau": 48,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.9,
+      "config_sha256": "bb682ed998817071ce1e155d1cc5758c96ae4b8e011953d9ecbd4891781e5a27",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile_tau48_a90",
+      "summary_sha256": "6dbf31598b8b8f745d436468e4e83f6f42b6367e235bb86e26b5427bf99b4d25",
+      "tau": 48,
+      "training_seed": 101
+    },
+    {
+      "alpha": null,
+      "config_sha256": "8df19df9ae8731a76f1efce42d8db4097aa69d93074f4e2793c3c7b17d988da1",
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed101_ack_map_hazard_tau12",
+      "summary_sha256": "a5f49a1850a900b67bc51d10a4e3ba4ed451abddee21b8f9500265461871d530",
+      "tau": 12,
+      "training_seed": 101
+    },
+    {
+      "alpha": null,
+      "config_sha256": "074631c11cf69808cad64496c2533507e43eea79fcda19e5f257a99b207a04da",
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed101_full_hazard_tau12",
+      "summary_sha256": "aac0ea4159e8793b90984acfd1b0896f436981dd7dbcdd5a6eb559dbb4266839",
+      "tau": 12,
+      "training_seed": 101
+    },
+    {
+      "alpha": 0.6,
+      "config_sha256": "22c70a67e2237a3681c74d1b7ca8fcf1e4b88079ac2e72be900132cd1af8c214",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau8_a60",
+      "summary_sha256": "eeb24b0759c71cae7c7d986b205acda6d6686ada101b2e01ed06163434ca9d92",
+      "tau": 8,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.75,
+      "config_sha256": "4af3bfc478ad9ece8edbb14d7769fc006189bf2d2e6c5d071e28b2905e8604e9",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau8_a75",
+      "summary_sha256": "f48cf0127dd00c18cd1cee1e8cd14b87f1868148ad98d1555b35c9af584ded93",
+      "tau": 8,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.9,
+      "config_sha256": "e9bbae0fa9450d4e1f9b5b48d94b3f71c967af0b514d4c7d517d80e8765cbcbc",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau8_a90",
+      "summary_sha256": "ab7104709831aad8cea9a3ddd61e8bc6d237f04df1cab5b34eba05cb2003bcdb",
+      "tau": 8,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.6,
+      "config_sha256": "f2901bc8b4e89b1c92b185e8d3a6b892e929e20d1a20f5d1df1072542fc46578",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau12_a60",
+      "summary_sha256": "2ed4aacf08ef3c49b980de2cfd56fd0ffae365dea5355ba6645bf1e48592310b",
+      "tau": 12,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.75,
+      "config_sha256": "d928b3816385a5eae35da36ea88ced05c41d3c3ff4117884c6e5aeb52e662f3f",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau12_a75",
+      "summary_sha256": "d18458f35a719a3f7dba4d18e2be9631285a2dc7486707c6d5e9b53488dc8512",
+      "tau": 12,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.9,
+      "config_sha256": "51fecf867d32055a062ef888e401f9380f5dd6bab2f02ac530451ca3b4f21299",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau12_a90",
+      "summary_sha256": "807a9c555698296d739f6788bfb1b85949938d763a03e41a767bfc2644854ac2",
+      "tau": 12,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.6,
+      "config_sha256": "28b9a25f7f8abfc700173cc561ca1ef05d9e3625555bb9c1f04e1c3cb03801d2",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau48_a60",
+      "summary_sha256": "770dfe05559a0c281f597fbfaa557a6c7d2e0617a6eb9d2a020f1a728a95d392",
+      "tau": 48,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.75,
+      "config_sha256": "1fce884abadebb280190d73d265ca1005dbc5fe9cf51accd1ee4135e9a1e05cb",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau48_a75",
+      "summary_sha256": "cf49c3f76cc58fa217b33408faf05e9ac59f80b75fb380ed25578587a688b7a0",
+      "tau": 48,
+      "training_seed": 102
+    },
+    {
+      "alpha": 0.9,
+      "config_sha256": "e9cfc1e5e687bed453eb6bff3c7d57ddc09a7d67077835fef2b3a37c2e5fef42",
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile_tau48_a90",
+      "summary_sha256": "d74344986e41b44d80f897aa21628047c8641317756f9c52368399ea13c4d0da",
+      "tau": 48,
+      "training_seed": 102
+    },
+    {
+      "alpha": null,
+      "config_sha256": "b84f818bd5d5acdcec8fc22d9f4bee7a3982a9e7262e90509402c97baa388d32",
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed102_ack_map_hazard_tau12",
+      "summary_sha256": "faeb979614f4f83b28bee74072a94d2b7c6170400bcafdb450f4b4bdc3c1dc07",
+      "tau": 12,
+      "training_seed": 102
+    },
+    {
+      "alpha": null,
+      "config_sha256": "e7d6d4724e41ce96965893654d909ff60efdf95ed485dfe079438bfa41bd4576",
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed102_full_hazard_tau12",
+      "summary_sha256": "5d739ea06856d6e2f6bf3009a373bf134b6992dd50559c5c69f911ea88e1d5e6",
+      "tau": 12,
+      "training_seed": 102
+    }
+  ],
+  "schema_version": 1,
+  "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+  "stage": "e2",
+  "status": "complete"
+}
