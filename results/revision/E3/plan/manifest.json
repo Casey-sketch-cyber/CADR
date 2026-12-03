@@ -1,0 +1,2602 @@
+{
+  "decision_scenarios": [
+    "drifting_to_long_delay",
+    "markov_switching",
+    "ood_support_shift",
+    "ood_changepoint"
+  ],
+  "e2_evidence_sha256": "96fdca0a99c94a4d59adec6a3b4e2d8076fa480db3e5c97cf889c80862ed060d",
+  "e2_plan_sha256": "3bc591166eaabfc7d84ff7da0d41c82846facfd4ef9ff6ed44e7eb108f3eff2a",
+  "e2_reference_episodes": 1440,
+  "e2_references": [
+    {
+      "alpha": 0.9,
+      "archive_config": "CADR/results/revision/E2/plan/configs/hopper_seed101_upper_quantile_tau12_a90.json",
+      "config": "results/revision/E2/plan/configs/hopper_seed101_upper_quantile_tau12_a90.json",
+      "config_sha256": "dd1120dd6b1b5961ca43351741b033f4cbfe298426b643616463c7259b5c0501",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt": "E2-run/execution_receipt.json",
+      "receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+      "run_id": "hopper_seed101_upper_quantile_tau12_a90",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 101,
+      "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+      "summary": "E2-run/hopper_seed101_upper_quantile_tau12_a90/summary.json",
+      "summary_sha256": "0c3e916c327825bfac53f7b5b2ae1438b6d077b43c008907a839c99970842e94",
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "archive_config": "CADR/results/revision/E2/plan/configs/hopper_seed101_ack_map_hazard_tau12.json",
+      "config": "results/revision/E2/plan/configs/hopper_seed101_ack_map_hazard_tau12.json",
+      "config_sha256": "8df19df9ae8731a76f1efce42d8db4097aa69d93074f4e2793c3c7b17d988da1",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt": "E2-run/execution_receipt.json",
+      "receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+      "run_id": "hopper_seed101_ack_map_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 101,
+      "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+      "summary": "E2-run/hopper_seed101_ack_map_hazard_tau12/summary.json",
+      "summary_sha256": "a5f49a1850a900b67bc51d10a4e3ba4ed451abddee21b8f9500265461871d530",
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "archive_config": "CADR/results/revision/E2/plan/configs/hopper_seed101_full_hazard_tau12.json",
+      "config": "results/revision/E2/plan/configs/hopper_seed101_full_hazard_tau12.json",
+      "config_sha256": "074631c11cf69808cad64496c2533507e43eea79fcda19e5f257a99b207a04da",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt": "E2-run/execution_receipt.json",
+      "receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+      "run_id": "hopper_seed101_full_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 101,
+      "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+      "summary": "E2-run/hopper_seed101_full_hazard_tau12/summary.json",
+      "summary_sha256": "aac0ea4159e8793b90984acfd1b0896f436981dd7dbcdd5a6eb559dbb4266839",
+      "tau": 12
+    },
+    {
+      "alpha": 0.9,
+      "archive_config": "CADR/results/revision/E2/plan/configs/hopper_seed102_upper_quantile_tau12_a90.json",
+      "config": "results/revision/E2/plan/configs/hopper_seed102_upper_quantile_tau12_a90.json",
+      "config_sha256": "51fecf867d32055a062ef888e401f9380f5dd6bab2f02ac530451ca3b4f21299",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt": "E2-run/execution_receipt.json",
+      "receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+      "run_id": "hopper_seed102_upper_quantile_tau12_a90",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 102,
+      "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+      "summary": "E2-run/hopper_seed102_upper_quantile_tau12_a90/summary.json",
+      "summary_sha256": "807a9c555698296d739f6788bfb1b85949938d763a03e41a767bfc2644854ac2",
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "archive_config": "CADR/results/revision/E2/plan/configs/hopper_seed102_ack_map_hazard_tau12.json",
+      "config": "results/revision/E2/plan/configs/hopper_seed102_ack_map_hazard_tau12.json",
+      "config_sha256": "b84f818bd5d5acdcec8fc22d9f4bee7a3982a9e7262e90509402c97baa388d32",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt": "E2-run/execution_receipt.json",
+      "receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+      "run_id": "hopper_seed102_ack_map_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 102,
+      "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+      "summary": "E2-run/hopper_seed102_ack_map_hazard_tau12/summary.json",
+      "summary_sha256": "faeb979614f4f83b28bee74072a94d2b7c6170400bcafdb450f4b4bdc3c1dc07",
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "archive_config": "CADR/results/revision/E2/plan/configs/hopper_seed102_full_hazard_tau12.json",
+      "config": "results/revision/E2/plan/configs/hopper_seed102_full_hazard_tau12.json",
+      "config_sha256": "e7d6d4724e41ce96965893654d909ff60efdf95ed485dfe079438bfa41bd4576",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt": "E2-run/execution_receipt.json",
+      "receipt_sha256": "3aa2575c14b5c36471b265c72da7d79471fea8bb45eabeeb6a1d22bd684650d2",
+      "run_id": "hopper_seed102_full_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 102,
+      "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+      "summary": "E2-run/hopper_seed102_full_hazard_tau12/summary.json",
+      "summary_sha256": "5d739ea06856d6e2f6bf3009a373bf134b6992dd50559c5c69f911ea88e1d5e6",
+      "tau": 12
+    }
+  ],
+  "eval_episodes": 20,
+  "eval_seed": 31000001,
+  "h3_scenarios": [
+    "fixed_delay_8",
+    "ood_support_shift"
+  ],
+  "holdout_seeds": [
+    103,
+    104,
+    105
+  ],
+  "new_episodes": 2880,
+  "p2a_evidence_sha256": "0dffc0060bfd3e7a6c14708780bcd468fe4799d3f813a68f363286e89b270c38",
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "p2a_reference_episodes": 6480,
+  "preflight": {
+    "alpha": null,
+    "config": "configs/hopper_seed103_in_order_age_preflight.json",
+    "config_sha256": "31748d3eedc1da46810962ba97650eac0b8bbb536648b4043262c4305ac1dce5",
+    "evaluation_key": "cadr",
+    "evaluator_method": "cadr_iql_ablation_in_order_age",
+    "inputs": [
+      {
+        "bytes": 3964487,
+        "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+        "role": "policy",
+        "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+      },
+      {
+        "bytes": 4401637,
+        "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+        "role": "dynamics",
+        "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+      },
+      {
+        "bytes": 139555224,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+        "role": "dataset",
+        "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+      },
+      {
+        "bytes": 1595,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+        "role": "dataset_metadata",
+        "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+      }
+    ],
+    "method_id": "in_order_age",
+    "run_id": "hopper_seed103_in_order_age_preflight",
+    "scenarios": [
+      "fixed_delay_8"
+    ],
+    "seed": 103,
+    "tau": 48
+  },
+  "preflight_episodes": 20,
+  "reference_episodes": 7920,
+  "references": [
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed101",
+      "config": "configs/revision/T6/hopper/seed101/in_order_age.json",
+      "config_sha256": "a2c7810f0eaf595ede3e8db9789261848819e91afffaf7fd992b0a2b5e134369",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "seed": 101,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "c7aaa0bd4999206398bcc2a47c64224c39f1ddfe8c83cdcd5b970d517ec1ab71",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed101",
+      "config": "configs/revision/T6/hopper/seed101/full_hazard.json",
+      "config_sha256": "a899dde998b34f1cc13539a897285ee6fff4a8c1ced41c4d9affe533fc131a9f",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "seed": 101,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "cf28b6e69a85e427fbb20447990f25328409376da2b4c308bf41d008c2495de0",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed101",
+      "config": "configs/revision/T6/hopper/seed101/full_legacy.json",
+      "config_sha256": "1becd5d223140dd53f4ea814b328f16e3072c00c0b4dca54302659148e767ff8",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_legacy",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "seed": 101,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "7c9cc9c7f520d9039f84199a4feb9c602a942f11f0ab55aca53b1f4128227c4c",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed101",
+      "config": "configs/revision/T6/hopper/seed101/cadr_oracle_age.json",
+      "config_sha256": "ce3033f5c46636fb93647985bd69151da2d82e7e47589f96b54f02b4668ca3d6",
+      "evaluation_key": "cadr_oracle_age",
+      "evaluator_method": "cadr_oracle_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "cadr_oracle_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "seed": 101,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "99ade134ba45a901d2a7b00ed55e5210c8bd7f71bfe0ac83a833de34423faf32",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed101",
+      "config": "configs/revision/T6/hopper/seed101/direct.json",
+      "config_sha256": "a47c98be2dc354a820645a4d0044da8d3880a0943495963a3fbd75321121bc90",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "seed": 101,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "5633d2a561b12fc392113599fbb6c25e91c6157c2c5d02d9f8403f0066e72c18",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed101",
+      "config": "configs/revision/T6/hopper/seed101/ack_map_hazard.json",
+      "config_sha256": "50a30260273795d504f75c026658860d374a2645d5e23f4727f9d125ed613a4e",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+      "seed": 101,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "2fc99ac9e5917533481f16efcb3e1a7d987d5903ea7f94ac93e4438fffe44453",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed102",
+      "config": "configs/revision/T6/hopper/seed102/in_order_age.json",
+      "config_sha256": "6664fc91d8a77dd3b661e3c0e7aa0f7f8d655cd0cc2a9b83ab8a5e33a8ffbbc9",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "seed": 102,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "0ad77f5706d0bea419579462ebdb2c585842e3230baff2f1249b83c4568b0eb3",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed102",
+      "config": "configs/revision/T6/hopper/seed102/full_hazard.json",
+      "config_sha256": "9368ae88e133de54235d83005aac9d8096610a2314ffeea9c7d2bb56510d04c4",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "seed": 102,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "d2df632827e9370dd536b7927414bf6001db43c1238841c76f29dd87f5686c3d",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed102",
+      "config": "configs/revision/T6/hopper/seed102/full_legacy.json",
+      "config_sha256": "762e8f909ec26146d64f757cf306971f9fb89d82f2e503ba9232bf01a7a68d51",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_legacy",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "seed": 102,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "ee95569bfa56fce9ae69d4528c94f3a8052704b7ac7a6399fd47bcc56380add9",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed102",
+      "config": "configs/revision/T6/hopper/seed102/cadr_oracle_age.json",
+      "config_sha256": "19b646ab0e7a87acff8b640a26e3cae06c83920aa8f6d0d8a528bb9b4deedfe9",
+      "evaluation_key": "cadr_oracle_age",
+      "evaluator_method": "cadr_oracle_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "cadr_oracle_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "seed": 102,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "4499b016488ac55f87f5e79f6d93719724585458b904a05a32df9502abc10c1a",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed102",
+      "config": "configs/revision/T6/hopper/seed102/direct.json",
+      "config_sha256": "92acde511b0c2579951fa8ea2f1d7a24bbc780b4541702f2a32f7f3fcc676125",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "seed": 102,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "f05a12265ee231aebd6e6afee759d10b3d28e9500b6f9e643818ecf2e003ea4e",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed102",
+      "config": "configs/revision/T6/hopper/seed102/ack_map_hazard.json",
+      "config_sha256": "7ce3220099b7a854f61d6a4dee9c15825d5057a54068accf309a8c859d480ee8",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+      "seed": 102,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "15fecf708b2ed40475d7dce2da08001f55923eb7bf9a89f2d9b4c8ffacf26ece",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed103",
+      "config": "configs/revision/T6/hopper/seed103/in_order_age.json",
+      "config_sha256": "12ddce78780e4f3d06c7f596f317a88de0271c91eb4c02d531f42bfc2157584a",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "a0f04ea2847b8f44e26adaeffb3e585249a9ff0b95f77001e562723e4d491260",
+      "seed": 103,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "6d4944c5ee8361a91d5a6683138347f50b2f2de8dec7252ba7b9bc5676f053f5",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed103",
+      "config": "configs/revision/T6/hopper/seed103/full_hazard.json",
+      "config_sha256": "ab7b4813db35aa07efd8a2207ea03cfb66882252ab32834e95266ece63e05db6",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "a0f04ea2847b8f44e26adaeffb3e585249a9ff0b95f77001e562723e4d491260",
+      "seed": 103,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "73461c33933f6be8a8f2490214f90926ec8df9a998e1e8d159bc2810781c5117",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed103",
+      "config": "configs/revision/T6/hopper/seed103/full_legacy.json",
+      "config_sha256": "785754f55712ca3102903bc7a24358c203b8127a1c6e13ed07748424be19cda4",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_legacy",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "a0f04ea2847b8f44e26adaeffb3e585249a9ff0b95f77001e562723e4d491260",
+      "seed": 103,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "697ccb26ebe102fa8d840fc2c6c62f763e070793a87bad48954eeac5d27eb34d",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed103",
+      "config": "configs/revision/T6/hopper/seed103/cadr_oracle_age.json",
+      "config_sha256": "f0bbca06e14069f165635e54adaa1693e36f4cde60976d758f02efdf740ecf73",
+      "evaluation_key": "cadr_oracle_age",
+      "evaluator_method": "cadr_oracle_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "cadr_oracle_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "a0f04ea2847b8f44e26adaeffb3e585249a9ff0b95f77001e562723e4d491260",
+      "seed": 103,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "6c27acac135e2c76358bab3906f3f15efcee9d818a5597c73a3caf4bb8e5d3c1",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed103",
+      "config": "configs/revision/T6/hopper/seed103/direct.json",
+      "config_sha256": "a80e52eb4bf3e5828a68c33feb9eb8bd5ba1b14897e680a2c18e8558d85a3f20",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "a0f04ea2847b8f44e26adaeffb3e585249a9ff0b95f77001e562723e4d491260",
+      "seed": 103,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "6c5fd8e001b86e323cf6ca456fc0396b29e321857a7bb22b1d477b38cb61d527",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed104",
+      "config": "configs/revision/T6/hopper/seed104/in_order_age.json",
+      "config_sha256": "02c6ef75e5a38d01068625a684ec723e07bccce44f0811190af86691cbe0c0ee",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "4cad7a24ce5fc5324530c702a11779c3a4e6105a3a87c9ab4b0147714a9ce8b1",
+      "seed": 104,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "5c8b50b5ddf1398e7f9ef3328af5aa1cd10445c1f4686b99b573da5494685c18",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed104",
+      "config": "configs/revision/T6/hopper/seed104/full_hazard.json",
+      "config_sha256": "0973d4b812c5ef2bd21476dfa828bc6cfd183150dcb11cb5208125f8488cb646",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "4cad7a24ce5fc5324530c702a11779c3a4e6105a3a87c9ab4b0147714a9ce8b1",
+      "seed": 104,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "386c5ebb842b9856f489e6622dd5749a9e1db7c4678095f07c9749635f5cd685",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed104",
+      "config": "configs/revision/T6/hopper/seed104/full_legacy.json",
+      "config_sha256": "726ba852e3e70ab4140827dfb491ae076e0fddc87563da6c09f3b786b0d663bb",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_legacy",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "4cad7a24ce5fc5324530c702a11779c3a4e6105a3a87c9ab4b0147714a9ce8b1",
+      "seed": 104,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "eb191c46a7e786244ec325784a655cfcf150e5738e3edb08524f4d879d25354d",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed104",
+      "config": "configs/revision/T6/hopper/seed104/cadr_oracle_age.json",
+      "config_sha256": "3b234e9d244731d04c41be306560a9849b9952a7b44cefdd24d1af646b2af28e",
+      "evaluation_key": "cadr_oracle_age",
+      "evaluator_method": "cadr_oracle_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "cadr_oracle_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "4cad7a24ce5fc5324530c702a11779c3a4e6105a3a87c9ab4b0147714a9ce8b1",
+      "seed": 104,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "e002c0744a85633819d158885363f8976810a85e2d4c8a7362f96226a9be07d2",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed104",
+      "config": "configs/revision/T6/hopper/seed104/direct.json",
+      "config_sha256": "51317c73c57775bf70ad1a97aa25e5a945de1ebb4e1895a3f6fe37ec51cd3a5a",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "4cad7a24ce5fc5324530c702a11779c3a4e6105a3a87c9ab4b0147714a9ce8b1",
+      "seed": 104,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "826e4bdd8740b69c01c0db75a2cdea67c12d44b8be8df2a8b40e4ac4f52cebc6",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed105",
+      "config": "configs/revision/T6/hopper/seed105/in_order_age.json",
+      "config_sha256": "e5f9c203db768e3d767892e2faec1eb9c9ad9c7356093ad6d462111da4f3fde1",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "449daeb2a728b21e4bc09f8b4db167e977192e4839eacb2f56965b55832042c5",
+      "seed": 105,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "8aef066be2ba3e8026ce4d3e766616d357a597861a3f7165f9939c7760a8122b",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed105",
+      "config": "configs/revision/T6/hopper/seed105/full_hazard.json",
+      "config_sha256": "f7a2848b1d7a8ec09177aac2a9081fe6df610d2319a0a862e317bcf1008f1552",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "449daeb2a728b21e4bc09f8b4db167e977192e4839eacb2f56965b55832042c5",
+      "seed": 105,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "1a5736be2fb9fa298df9128384b2da3754f974a30b3ecbb3d04cc25ca309993f",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed105",
+      "config": "configs/revision/T6/hopper/seed105/full_legacy.json",
+      "config_sha256": "1d33f21ef0cd6f425afe05305b186727c15189c476ef6275de6629b941accb13",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_legacy",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "449daeb2a728b21e4bc09f8b4db167e977192e4839eacb2f56965b55832042c5",
+      "seed": 105,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "3bc6d728f27bde248f6a793b947a79ecd4b994724a5610d0769a8da048b93ba2",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed105",
+      "config": "configs/revision/T6/hopper/seed105/cadr_oracle_age.json",
+      "config_sha256": "5965a359b01860f13fa40480a7fa968832192513a4f81569a2c83a70e7d3840c",
+      "evaluation_key": "cadr_oracle_age",
+      "evaluator_method": "cadr_oracle_age",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "cadr_oracle_age",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "449daeb2a728b21e4bc09f8b4db167e977192e4839eacb2f56965b55832042c5",
+      "seed": 105,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "42869fb5c0963b6411dcb2d61f50b39ec93b7cc643b2f4ff9585794aced42f93",
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "batch_id": "hopper_seed105",
+      "config": "configs/revision/T6/hopper/seed105/direct.json",
+      "config_sha256": "9bc3c1f7ca2ce392ecec53683057169bd7ed4970dd304a47ccd20663c8183561",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "gpu": {
+        "driver_version": "580.82.07",
+        "memory.total": "15360",
+        "name": "Tesla T4"
+      },
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "package_versions": {
+        "gymnasium": "1.3.0",
+        "h5py": "3.16.0",
+        "minari": "0.5.3",
+        "mujoco": "3.2.3",
+        "numpy": "2.3.2",
+        "python": "3.12.15",
+        "torch": "2.8.0+cu128"
+      },
+      "receipt_sha256": "449daeb2a728b21e4bc09f8b4db167e977192e4839eacb2f56965b55832042c5",
+      "seed": 105,
+      "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+      "summary_sha256": "6b6dba80e935690f8cbfb1403b2853031061623b1386e11488827db4c5657ad5",
+      "tau": 48
+    }
+  ],
+  "runs": [
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed103_upper_quantile_tau12_a90.json",
+      "config_sha256": "9fcd79d5152c24f3f05d47c33714d4dc16d38124a2ee26b991d792c1ebc5f1db",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed103_upper_quantile_tau12_a90",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 103,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed103_ack_map_hazard_tau48.json",
+      "config_sha256": "4751335ea5f7d59e5102b62d5fcc5bc0ace913a3c49cff2a6db1be68de72ae2f",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed103_ack_map_hazard_tau48",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 103,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed103_full_hazard_tau12.json",
+      "config_sha256": "1c090ca53b77a4a23ba141ca1e3a5e9f4bbe5b50d62dcb7824582bc78219cf73",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed103_full_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 103,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed103_ack_map_hazard_tau12.json",
+      "config_sha256": "0de19aba6bb51adbb56f6c9b41fe4c1806f1a28cb6a1a08c97da0e636b68b919",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed103_ack_map_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 103,
+      "tau": 12
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed104_upper_quantile_tau12_a90.json",
+      "config_sha256": "81f941c8772ec9183b7e58e3445714d9b669630fb6f93f8818cb6afeada712e7",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed104_upper_quantile_tau12_a90",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 104,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed104_ack_map_hazard_tau48.json",
+      "config_sha256": "592f3595f07e9c98d2985122e3da8bc48c093a30f34246caad2f336e2971b4af",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed104_ack_map_hazard_tau48",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 104,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed104_full_hazard_tau12.json",
+      "config_sha256": "a9bad3bf639f4e71b5ea205f92945e894f9811cbf0d8ea84d3d736e45b62ce91",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed104_full_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 104,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed104_ack_map_hazard_tau12.json",
+      "config_sha256": "a27e46649fd33225d07742e45d9e493b42e029df73743083577115cf8a23a2f2",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed104_ack_map_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 104,
+      "tau": 12
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed105_upper_quantile_tau12_a90.json",
+      "config_sha256": "73c0573aa0144a3867760d066ad665ae8ca64ea4b8d0ee286b9d47e638325095",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed105_upper_quantile_tau12_a90",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 105,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed105_ack_map_hazard_tau48.json",
+      "config_sha256": "58dca6cb60c59136545104d66b34b9a7be9d6953eb8f8f8170d56a1b5cf44836",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed105_ack_map_hazard_tau48",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 105,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed105_full_hazard_tau12.json",
+      "config_sha256": "262a3c836ab7a04f97dd606ac2169c62827c528c35426012da786078468240fe",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed105_full_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 105,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed105_ack_map_hazard_tau12.json",
+      "config_sha256": "d4fbdf8b9593a49cd9313f8c988d5bb90cd76f05953c769f2fc976fe0b44d34a",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "ack_map_hazard",
+      "run_id": "hopper_seed105_ack_map_hazard_tau12",
+      "scenarios": [
+        "clean_delay_0",
+        "fixed_delay_1",
+        "fixed_delay_2",
+        "fixed_delay_4",
+        "fixed_delay_8",
+        "fixed_delay_16",
+        "iid_in_support",
+        "markov_switching",
+        "changepoint_in_support",
+        "drifting_to_long_delay",
+        "ood_support_shift",
+        "ood_changepoint"
+      ],
+      "seed": 105,
+      "tau": 12
+    }
+  ],
+  "scenarios": [
+    "clean_delay_0",
+    "fixed_delay_1",
+    "fixed_delay_2",
+    "fixed_delay_4",
+    "fixed_delay_8",
+    "fixed_delay_16",
+    "iid_in_support",
+    "markov_switching",
+    "changepoint_in_support",
+    "drifting_to_long_delay",
+    "ood_support_shift",
+    "ood_changepoint"
+  ],
+  "schema_version": 1,
+  "selection": {
+    "alpha": 0.9,
+    "path": "results/revision/E2/selection.json",
+    "sha256": "d896fbb9e14d1865358d94f6a052d31050d09e8ffe9ee51cfd813d8588c052be",
+    "tau": 12
+  },
+  "selection_seeds": [
+    101,
+    102
+  ],
+  "stage": "e3"
+}
