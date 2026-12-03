@@ -1,0 +1,143 @@
+{
+  "e1_dynamics": {
+    "csv_sha256": "ccfb229b050407733ee5e6f45819b5aa7f8593f29dc734e953a74b550c93e398",
+    "dataset_id": "mujoco/hopper/medium-v0",
+    "receipt_sha256": "4f19e83ba787a21aedbb486c70b4941511ae9e0a00471c4ab68c6725a4a18b72"
+  },
+  "e2_preflight": {
+    "manifest_sha256": "3bc591166eaabfc7d84ff7da0d41c82846facfd4ef9ff6ed44e7eb108f3eff2a",
+    "preflight_summary_sha256": "f4c57835ad03a77a7ef10ef8a7250703f134d96b7712bbe26dad769c29cb246a",
+    "reference_summary_sha256": "c7aaa0bd4999206398bcc2a47c64224c39f1ddfe8c83cdcd5b970d517ec1ab71"
+  },
+  "execution_receipt_sha256": "e27c82f2d480490c7f8105ba307da24c030faf5c134b592fcfbdcc8bb222f370",
+  "git_commit": "075acbf85dadecead1e29ba44ca53b9326ef46e0",
+  "gpu": {
+    "driver_version": "580.82.07",
+    "memory.total": "15360",
+    "name": "Tesla T4"
+  },
+  "manifest_sha256": "c9cfeb42765a9ed9504c1d2411e35e940c97855c3c712cab5861d1565499e599",
+  "outputs": {
+    "open_loop_mse.csv": "561005b7cd90e7ff8cb610f600f97e563b28b55d97e7d060f3dfb37c34a4be41",
+    "report.md": "2373de0b7e911d566d66576dfcb02e70c30469342c99816bf410425697b77266",
+    "step_metrics.csv": "c3ac342bbd49ebfa8ec863479b7e37e29cd1116ab425739d889b1709ecd4c5bf"
+  },
+  "p2a_bitwise_verified_episodes": 120,
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "package_versions": {
+    "gymnasium": "1.3.0",
+    "h5py": "3.16.0",
+    "minari": "0.5.3",
+    "mujoco": "3.2.3",
+    "numpy": "2.3.2",
+    "python": "3.12.15",
+    "torch": "2.8.0+cu128"
+  },
+  "runs": [
+    {
+      "config_sha256": "6f9dde497af31f3e4645d5d61a7c5b7cccfd81af3832665229d9cce9c7b7c4fa",
+      "episodes": 20,
+      "p2a_bitwise": {
+        "episode_lengths_equal": true,
+        "episode_seeds_equal": true,
+        "episodes": 20,
+        "p2a_config_sha256": "a47c98be2dc354a820645a4d0044da8d3880a0943495963a3fbd75321121bc90",
+        "p2a_receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+        "p2a_summary_sha256": "5633d2a561b12fc392113599fbb6c25e91c6157c2c5d02d9f8403f0066e72c18",
+        "returns_bitwise_equal": true
+      },
+      "run_id": "hopper_seed101_clean_delay_0_direct",
+      "summary_sha256": "1aa514cc0d1f0b8ac57953dee5bb85fac3baf7251b30b442350b2f1d69cc17c7",
+      "trace_sha256": "8972b7271e75c4d7e60ff7b2f4cd5dd41b6207ac92f6e4697badd6dc4c820a21"
+    },
+    {
+      "config_sha256": "a25990ab1751024c7fb7d86d64f9c43ce26cc6a006671473eb5e2e21e8ba308d",
+      "episodes": 20,
+      "p2a_bitwise": {
+        "episode_lengths_equal": true,
+        "episode_seeds_equal": true,
+        "episodes": 20,
+        "p2a_config_sha256": "ce3033f5c46636fb93647985bd69151da2d82e7e47589f96b54f02b4668ca3d6",
+        "p2a_receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+        "p2a_summary_sha256": "99ade134ba45a901d2a7b00ed55e5210c8bd7f71bfe0ac83a833de34423faf32",
+        "returns_bitwise_equal": true
+      },
+      "run_id": "hopper_seed101_fixed_delay_8_cadr_oracle_age",
+      "summary_sha256": "4412ea1dc5f1b97761460811dddd62ede26a98802633bccc0e61e99cffb315ba",
+      "trace_sha256": "b2810755012442dc9b5ea3c1d25e3c7e1f4d3815e2a60b23fb76a76bb97f4f64"
+    },
+    {
+      "config_sha256": "e8f12a4be9b052e5648a86c522e14342b8fb3cab81697171ffd2d35520316e0f",
+      "episodes": 20,
+      "p2a_bitwise": {
+        "episode_lengths_equal": true,
+        "episode_seeds_equal": true,
+        "episodes": 20,
+        "p2a_config_sha256": "ce3033f5c46636fb93647985bd69151da2d82e7e47589f96b54f02b4668ca3d6",
+        "p2a_receipt_sha256": "57843cf16a16241ba662828f5b6cab349f8c9b53ae1873ff9b90e2d46f4e5538",
+        "p2a_summary_sha256": "99ade134ba45a901d2a7b00ed55e5210c8bd7f71bfe0ac83a833de34423faf32",
+        "returns_bitwise_equal": true
+      },
+      "run_id": "hopper_seed101_fixed_delay_16_cadr_oracle_age",
+      "summary_sha256": "06b9b17d5f5d7ffbf020b0db5b9f6ee1fe0b2e04bad9ee9bdf8fade3e133d09e",
+      "trace_sha256": "87fc5d5a01268b5bed1c3438cbd49f044db380dfe5b0f296d78feb6658337d4f"
+    },
+    {
+      "config_sha256": "04eb4b81ac46fccfa4295d62d60234466d10646dda6be89b78ecf852d97f730f",
+      "episodes": 20,
+      "p2a_bitwise": {
+        "episode_lengths_equal": true,
+        "episode_seeds_equal": true,
+        "episodes": 20,
+        "p2a_config_sha256": "92acde511b0c2579951fa8ea2f1d7a24bbc780b4541702f2a32f7f3fcc676125",
+        "p2a_receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+        "p2a_summary_sha256": "f05a12265ee231aebd6e6afee759d10b3d28e9500b6f9e643818ecf2e003ea4e",
+        "returns_bitwise_equal": true
+      },
+      "run_id": "hopper_seed102_clean_delay_0_direct",
+      "summary_sha256": "1841d13a99a2c5de96a2eec80a3240f01a308deffd706009724fc274195bbec8",
+      "trace_sha256": "f6670a519d0e0da58b756910fb563ad8fbb87d362fbe753efe7f27c398b20643"
+    },
+    {
+      "config_sha256": "3f9b7dfcf36b149f6ec675cc581d60820092c5c2c3d5c76672683a2135c1d01e",
+      "episodes": 20,
+      "p2a_bitwise": {
+        "episode_lengths_equal": true,
+        "episode_seeds_equal": true,
+        "episodes": 20,
+        "p2a_config_sha256": "19b646ab0e7a87acff8b640a26e3cae06c83920aa8f6d0d8a528bb9b4deedfe9",
+        "p2a_receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+        "p2a_summary_sha256": "4499b016488ac55f87f5e79f6d93719724585458b904a05a32df9502abc10c1a",
+        "returns_bitwise_equal": true
+      },
+      "run_id": "hopper_seed102_fixed_delay_8_cadr_oracle_age",
+      "summary_sha256": "4cb3680d36531cd63c5aedb9296d1924a6ee7d2f937764ece3c7b81e7c088cfb",
+      "trace_sha256": "af3f1f086a710857217cc6a69a9c9a064f9ccdcb5c924249fa874804685aeae8"
+    },
+    {
+      "config_sha256": "fc31686b723afe1b120d00f6511f8080096065f3617c3a9cdef3d098d139136a",
+      "episodes": 20,
+      "p2a_bitwise": {
+        "episode_lengths_equal": true,
+        "episode_seeds_equal": true,
+        "episodes": 20,
+        "p2a_config_sha256": "19b646ab0e7a87acff8b640a26e3cae06c83920aa8f6d0d8a528bb9b4deedfe9",
+        "p2a_receipt_sha256": "6c71b1bda9f83aa4c1b246279abf4c9a224d57e2c2cc91546e1c0270f6c600c0",
+        "p2a_summary_sha256": "4499b016488ac55f87f5e79f6d93719724585458b904a05a32df9502abc10c1a",
+        "returns_bitwise_equal": true
+      },
+      "run_id": "hopper_seed102_fixed_delay_16_cadr_oracle_age",
+      "summary_sha256": "ab6f5410f7ff8635cd24d098bc780acb5a3cfc182637e4d8d784c320a8e54d8c",
+      "trace_sha256": "5d4ebcc7049d018d8debe666567650ccbb456c06503d6dde343747ab682accf5"
+    }
+  ],
+  "schema_version": 1,
+  "source_tree_sha256": "938737a29db3c9da0bf8c3f4b0ae0441e09003b2edb171f48adb8cd53366cc1b",
+  "stage": "dm4prime",
+  "status": "complete",
+  "training_seeds": [
+    101,
+    102
+  ],
+  "verified_episodes": 120
+}
