@@ -30,6 +30,18 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-03，优先于以下各节）
+
+- [x] E2-b（#46）与 D-M4′（#45）已合并。**锁定 τ* = 12，α* = 0.90**，不再修改。审核与机制拆解见 [notes/E2_review.md](notes/E2_review.md)。
+- [ ] **E3 实现/配置 PR**（分支 `codex/E3-holdout`），按 [notes/E2E3_final_plan.md](notes/E2E3_final_plan.md) 第 4 节：
+  - seed 103/104/105，12 个场景，每场景 20 回合，只在 T4 上运行。
+  - 因为 τ* ≠ 48，新跑 4 个方法：`upper_quantile(τ=12, α=0.9)`、`ack_map_hazard(τ=48)`、`full_hazard(τ=12)`、`ack_map_hazard(τ=12)`，共 2880 回合。
+  - 复用 P2a 的 `in_order_age`、`full_hazard(48)`、`full_legacy`、`cadr_oracle_age`、`direct`。
+  - 会话逐位预检：seed 103 × `fixed_delay_8` × `in_order_age` 的 20 回合。
+  - 汇总脚本实现 H1（Rüger 4 取 2，加 12 场景上界不低于 −100）、H2（4 取 3）、H3（5 seed 合并，fixed_delay_8 与 ood_support_shift）的判定和四阶拆解表。判定逻辑写成代码并附单元测试，**在跑任何留出回合之前合并**。
+  - 不改动锁定参数和假设定义；规范之外的设计问题在 PR 中提问。
+- [ ] E3 实现经 Claude 审核合并后，再在 T4 上正式运行，结果单独开 PR。
+
 ## 执行 AI 当前待办（Claude 2026-12-02 下午，E2/E3 方案定稿，优先于以下各节）
 
 - [x] Claude 与 Gemini 两轮讨论（#39、#40、#41）达成一致，定稿见 [notes/E2E3_final_plan.md](notes/E2E3_final_plan.md)。该定稿**取代**下面两节中关于 E2/E3 的具体条款（网格、过滤规则、E3 假设）。
