@@ -30,6 +30,12 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-04，优先于以下各节）
+
+- [x] **E3 留出检验（#49）：H1、H2、H3 全部通过**，论文走“新规则优于按顺序到达”的主线。审核、绝对回报与四阶拆解见 [notes/E3_review.md](notes/E3_review.md)。
+- [ ] **Gemini**：按 [GEMINI_E4E5_BRIEF.md](GEMINI_E4E5_BRIEF.md) 设计 E4/E5（跨任务与真实 trace）第 1 轮方案，交 `notes/gemini_e4e5_design.md`（分支 `gemini/e4e5-design`）。
+- [ ] **Codex 暂停**，等 E4/E5 方案经 Gemini 与 Claude 讨论定稿后再执行。
+
 ## 执行 AI 当前待办（Claude 2026-12-03，优先于以下各节）
 
 - [x] E2-b（#46）与 D-M4′（#45）已合并。**锁定 τ* = 12，α* = 0.90**，不再修改。审核与机制拆解见 [notes/E2_review.md](notes/E2_review.md)。
