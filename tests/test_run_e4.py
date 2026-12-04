@@ -2,11 +2,49 @@
 
 from argparse import Namespace
 from contextlib import nullcontext
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
 
 import run_e4
+
+
+@pytest.fixture
+def frozen_input(tmp_path):
+    payload = b"frozen input"
+    path = tmp_path / "asset"
+    path.write_bytes(payload)
+    return path, {"path": path.name, "sha256": sha256(payload).hexdigest(), "role": "dataset_metadata"}
+
+
+def test_metadata_is_verified_with_or_without_a_recorded_size(tmp_path, frozen_input):
+    path, pin = frozen_input
+    rows = [{"run_id": "digest_only", "inputs": [pin]},
+            {"run_id": "digest_and_size", "inputs": [dict(pin, bytes=path.stat().st_size)]}]
+    expected = {"dataset_metadata": [(path, pin["sha256"])]}
+    assert run_e4.bind_inputs(tmp_path, rows) == {"digest_only": expected, "digest_and_size": expected}
+    rows[1]["inputs"][0]["bytes"] += 1
+    with pytest.raises(ValueError, match="size mismatch"):
+        run_e4.bind_inputs(tmp_path, rows)
+
+
+@pytest.mark.parametrize(("override", "error"), [
+    ({"sha256": "0" * 64}, "SHA-256 mismatch"),
+    ({"bytes": 0}, "size mismatch"),
+    ({"bytes": None}, "invalid frozen input size"),
+])
+def test_metadata_rejects_wrong_hash_or_declared_size(tmp_path, frozen_input, override, error):
+    _, pin = frozen_input
+    with pytest.raises(ValueError, match=error):
+        run_e4.bind_inputs(tmp_path, [{"run_id": "run", "inputs": [pin | override]}])
+
+
+@pytest.mark.parametrize("role", ["policy", "dynamics", "dataset"])
+def test_frozen_model_and_data_require_a_recorded_size(tmp_path, frozen_input, role):
+    _, pin = frozen_input
+    with pytest.raises(ValueError, match=f"missing frozen input size for {role}"):
+        run_e4.bind_inputs(tmp_path, [{"run_id": "run", "inputs": [dict(pin, role=role)]}])
 
 
 def outcome(returns):
