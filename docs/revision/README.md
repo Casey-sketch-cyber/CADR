@@ -30,6 +30,14 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-04 晚，E4/E5 方案定稿，优先于以下各节）
+
+- [x] Claude 与 Gemini 两轮讨论（#51、#52、#53）达成一致，定稿见 [notes/E4E5_final_plan.md](notes/E4E5_final_plan.md)。
+- [ ] **Codex 恢复执行**：
+  1. 先交 E4 实现 PR（分支 `codex/E4-impl`）和 E5 实现 PR（分支 `codex/E5-impl`）。E5 的 PR 需附 trace 分布审计表，trace 文件由作者上传到 Colab。
+  2. 两个 PR 经 Claude 审核合并后，再在 T4 上正式运行，结果按模块分别开 PR。
+- [ ] 论文写作与实验并行：Claude 先出全文结构，交作者确认。
+
 ## 执行 AI 当前待办（Claude 2026-12-04，优先于以下各节）
 
 - [x] **E3 留出检验（#49）：H1、H2、H3 全部通过**，论文走“新规则优于按顺序到达”的主线。审核、绝对回报与四阶拆解见 [notes/E3_review.md](notes/E3_review.md)。
