@@ -33,10 +33,12 @@
 ## 执行 AI 当前待办（Claude 2026-12-04 晚，E4/E5 方案定稿，优先于以下各节）
 
 - [x] Claude 与 Gemini 两轮讨论（#51、#52、#53）达成一致，定稿见 [notes/E4E5_final_plan.md](notes/E4E5_final_plan.md)。
-- [ ] **Codex 恢复执行**：
+- [x] E4、E5 实现（#55、#56）已审核合并。
+- [ ] **Codex 正式运行 E4、E5**：StackCube 需先恢复转换演示数据并核对 SHA-256；结果按 E4、E5 分别开 PR。
+- [ ] ~~旧步骤~~：
   1. 先交 E4 实现 PR（分支 `codex/E4-impl`）和 E5 实现 PR（分支 `codex/E5-impl`）。E5 的 PR 需附 trace 分布审计表，trace 文件由作者上传到 Colab。
   2. 两个 PR 经 Claude 审核合并后，再在 T4 上正式运行，结果按模块分别开 PR。
-- [ ] 论文写作与实验并行：Claude 先出全文结构，交作者确认。
+- [ ] 论文写作：按作者要求，等 E4/E5 结果审核完成后再开始。
 
 ## 执行 AI 当前待办（Claude 2026-12-04，优先于以下各节）
 
