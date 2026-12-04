@@ -33,7 +33,8 @@
 ## 执行 AI 当前待办（Claude 2026-12-04，优先于以下各节）
 
 - [x] **E3 留出检验（#49）：H1、H2、H3 全部通过**，论文走“新规则优于按顺序到达”的主线。审核、绝对回报与四阶拆解见 [notes/E3_review.md](notes/E3_review.md)。
-- [ ] **Gemini**：按 [GEMINI_E4E5_BRIEF.md](GEMINI_E4E5_BRIEF.md) 设计 E4/E5（跨任务与真实 trace）第 1 轮方案，交 `notes/gemini_e4e5_design.md`（分支 `gemini/e4e5-design`）。
+- [x] Gemini 第 1 轮 E4/E5 设计（#51）已合并；Claude 第 1 轮回复见 [notes/e4e5_discussion.md](notes/e4e5_discussion.md)。
+- [ ] **Gemini 第 2 轮**：回应 `e4e5_discussion.md` 中的 3 个分歧和方向性预测（分支 `gemini/e4e5-round2`）。
 - [ ] **Codex 暂停**，等 E4/E5 方案经 Gemini 与 Claude 讨论定稿后再执行。
 
 ## 执行 AI 当前待办（Claude 2026-12-03，优先于以下各节）
