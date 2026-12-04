@@ -1,0 +1,93 @@
+{
+  "ack_lag": 1,
+  "age_decision_rule": "in_order_age",
+  "age_posterior": "hazard",
+  "cvar_alpha": 0.2,
+  "dataset_id": "mujoco/hopper/medium-v0",
+  "device": "cuda",
+  "diagnostic_float64_dynamics": false,
+  "entropy_gate_threshold": 1.4,
+  "eval_episodes": 20,
+  "eval_seed": 52000009,
+  "evaluation_methods": [
+    "cadr"
+  ],
+  "experiment_series": "ablation_v2_e5_hopper_real_network",
+  "include_cadr_oracle_age": false,
+  "include_oracle_upper_bound": false,
+  "max_delay": 32,
+  "measure_controller_timing": false,
+  "posterior_decay_time": 48.0,
+  "posterior_memory_steps": 128,
+  "posterior_prior_strength": 2.0,
+  "posterior_updates": true,
+  "required_methods": [
+    "cadr_iql_ablation_in_order_age"
+  ],
+  "risk_blend": 0.0,
+  "scenarios": [
+    {
+      "delay_column": "delay_steps_x1",
+      "name": "wifi_gateway_native",
+      "path": "wifi/wlan_gateway_50ms.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x4",
+      "name": "wifi_gateway_x4",
+      "path": "wifi/wlan_gateway_50ms.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x1",
+      "name": "wifi_internet_native",
+      "path": "wifi/wlan_bound_google_v4_50ms.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x4",
+      "name": "wifi_internet_x4",
+      "path": "wifi/wlan_bound_google_v4_50ms.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x1",
+      "name": "5g_tmobile_native",
+      "path": "5g/pam2025_50ms/tmobile/d2/tmobile_day_1_d2_rtt.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x4",
+      "name": "5g_tmobile_x4",
+      "path": "5g/pam2025_50ms/tmobile/d2/tmobile_day_1_d2_rtt.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x1",
+      "name": "5g_atnt_native",
+      "path": "5g/pam2025_50ms/atnt/d3/atnt_day_2_d3_rtt.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x4",
+      "name": "5g_atnt_x4",
+      "path": "5g/pam2025_50ms/atnt/d3/atnt_day_2_d3_rtt.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x1",
+      "name": "5g_verizon_native",
+      "path": "5g/pam2025_50ms/verizon/d3/verizon_day_3_d3_rtt.csv",
+      "type": "trace"
+    },
+    {
+      "delay_column": "delay_steps_x4",
+      "name": "5g_verizon_x4",
+      "path": "5g/pam2025_50ms/verizon/d3/verizon_day_3_d3_rtt.csv",
+      "type": "trace"
+    }
+  ],
+  "seed": 101,
+  "use_censoring": true,
+  "use_content_conditioning": true
+}
