@@ -53,15 +53,22 @@ def bind_inputs(project_root: Path, items: list[dict]) -> dict:
         roles = {}
         for pin in item["inputs"]:
             path = relative_file(project_root, pin["path"])
-            identity = pin["sha256"], pin["bytes"]
+            role = pin["role"]
+            declared_size = pin.get("bytes")
+            if "bytes" in pin:
+                if type(declared_size) is not int or declared_size < 0:
+                    raise ValueError(f"invalid frozen input size for {role}: {path}")
+            elif role != "dataset_metadata":
+                raise ValueError(f"missing frozen input size for {role}: {path}")
             if path not in verified:
                 require_hash(path, pin["sha256"])
-                if path.stat().st_size != pin["bytes"]:
-                    raise ValueError(f"frozen input size mismatch: {path}")
-                verified[path] = identity
-            if verified[path] != identity or pin["role"] in roles:
+                verified[path] = pin["sha256"], path.stat().st_size
+            digest, actual_size = verified[path]
+            if digest != pin["sha256"] or role in roles:
                 raise ValueError(f"conflicting E4 asset descriptor for {pin['path']}")
-            roles[pin["role"]] = [(path, pin["sha256"])]
+            if declared_size is not None and declared_size != actual_size:
+                raise ValueError(f"frozen input size mismatch: {path}")
+            roles[role] = [(path, digest)]
         by_run[item["run_id"]] = roles
     return by_run
 
