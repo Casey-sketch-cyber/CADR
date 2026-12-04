@@ -1,0 +1,74 @@
+{
+  "H1": {
+    "family_level": 0.05,
+    "harm_margin": -100.0,
+    "harm_scenes": [],
+    "passed": true,
+    "positive_priority_scenes": [
+      "drifting_to_long_delay",
+      "ood_changepoint"
+    ],
+    "priority_scenes": [
+      "drifting_to_long_delay",
+      "markov_switching",
+      "ood_support_shift",
+      "ood_changepoint"
+    ],
+    "required_positive_count": 2,
+    "role": "confirmatory",
+    "rule": "R\u00fcger four-take-two with one-sided level 0.025 and a harm check across all 12 scenarios",
+    "training_seeds": [
+      103,
+      104,
+      105
+    ]
+  },
+  "H2": {
+    "level": 0.05,
+    "passed": true,
+    "positive_priority_scenes": [
+      "markov_switching",
+      "ood_support_shift",
+      "ood_changepoint"
+    ],
+    "priority_scenes": [
+      "drifting_to_long_delay",
+      "markov_switching",
+      "ood_support_shift",
+      "ood_changepoint"
+    ],
+    "required_positive_count": 3,
+    "role": "prespecified_secondary",
+    "training_seeds": [
+      103,
+      104,
+      105
+    ]
+  },
+  "H3": {
+    "level": 0.05,
+    "passed": true,
+    "positive_priority_scenes": [
+      "fixed_delay_8",
+      "ood_support_shift"
+    ],
+    "priority_scenes": [
+      "fixed_delay_8",
+      "ood_support_shift"
+    ],
+    "required_positive_count": 2,
+    "role": "prespecified_secondary",
+    "selection_seeds": [
+      101,
+      102
+    ],
+    "training_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ]
+  },
+  "interpretation_branch": "confirmatory_support_vs_in_order"
+}
