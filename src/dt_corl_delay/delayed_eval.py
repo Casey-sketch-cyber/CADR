@@ -215,6 +215,7 @@ def evaluate_controller(
     privileged_selected_age: bool = False,
     controller_timing_device: torch.device | None = None,
     step_observer: Callable[[EvaluatedStep], None] | None = None,
+    record_success_steps: bool = False,
 ) -> dict[str, Any]:
     """Evaluate a frozen controller and optionally synchronize its step timer."""
     use_offset_oracle = method == CADR_ORACLE_AGE_OFFSET_METHOD
@@ -239,6 +240,7 @@ def evaluate_controller(
     episode_successes_at_end: list[float] = []
     episode_success_occupancies: list[float] = []
     episode_post_change_success_occupancies: list[float] = []
+    episode_success_steps: list[list[bool]] = []
     episode_seeds: list[int] = []
     recovery_steps: list[int] = []
     offset_decisions = effective_offset_sum = fully_clipped_steps = 0
@@ -343,6 +345,11 @@ def evaluate_controller(
             episode_success_samples,
             scenario,
         )
+        if record_success_steps:
+            if len(episode_success_samples) != episode_length:
+                env.close()
+                raise ValueError("the environment did not report success on every executed step")
+            episode_success_steps.append([value for _, value in episode_success_samples])
         if success_summary is not None:
             episode_successes.append(success_summary["once"])
             episode_successes_at_end.append(success_summary["at_end"])
@@ -436,6 +443,8 @@ def evaluate_controller(
         result["post_change_success_occupancies"] = (
             episode_post_change_success_occupancies
         )
+    if record_success_steps:
+        result["episode_success_steps"] = episode_success_steps
     if recovery_steps:
         result["recovery_steps"] = recovery_steps
         result["mean_recovery_steps"] = statistics.fmean(recovery_steps)
