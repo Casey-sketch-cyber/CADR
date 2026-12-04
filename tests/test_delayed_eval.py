@@ -44,7 +44,7 @@ class EnvironmentHorizonTest(unittest.TestCase):
 
 
 class ControllerTimingTest(unittest.TestCase):
-    def _evaluate(self, controller_timing_device: torch.device | None):
+    def _evaluate(self, controller_timing_device: torch.device | None, *, record_success_steps=False):
         events: list[str] = []
         observation = np.zeros(1)
 
@@ -52,9 +52,12 @@ class ControllerTimingTest(unittest.TestCase):
             events.append("act")
             return observation.copy()
 
+        success = iter((False, True))
+
         def step(_action):
             events.append("env.step")
-            return observation, 1.0, False, False, {}
+            info = {"success": next(success)} if record_success_steps else {}
+            return observation, 1.0, False, False, info
 
         environment = SimpleNamespace(
             spec=SimpleNamespace(max_episode_steps=2),
@@ -98,11 +101,18 @@ class ControllerTimingTest(unittest.TestCase):
                 cvar_alpha=0.2,
                 method="test",
                 controller_timing_device=controller_timing_device,
+                record_success_steps=record_success_steps,
             )
         self.assertEqual(summary["returns"], [2.0])
         self.assertEqual(summary["inference_ms_p50"], 2.0)
         self.assertAlmostEqual(summary["inference_ms_p95"], 2.9)
         return summary, events, cuda_sync
+
+    def test_opt_in_step_success_keeps_ordered_flags_and_occupancy(self) -> None:
+        result, _, _ = self._evaluate(None, record_success_steps=True)
+        self.assertEqual(result["episode_success_steps"], [[False, True]])
+        self.assertEqual(result["success_occupancies"], [0.5])
+        self.assertEqual(result["successes_at_end"], [1.0])
 
     def test_cuda_timing_brackets_controller_and_excludes_environment(self) -> None:
         device = torch.device("cuda:1")

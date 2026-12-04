@@ -220,6 +220,7 @@ def run(
             "cvar_alpha": float(config["cvar_alpha"]),
             "environment_config": config["environment"],
             "controller_timing_device": controller_timing_device,
+            "record_success_steps": config.get("record_success_steps", False),
         }
         if "direct" in selected_methods and "direct" not in scenario_evaluations:
             scenario_evaluations["direct"] = evaluate_controller(
