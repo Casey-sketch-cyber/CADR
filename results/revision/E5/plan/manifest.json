@@ -1,0 +1,1267 @@
+{
+  "audit": "results/revision/E5/trace_distribution.csv",
+  "control_period_ms": 50.0,
+  "eval_episodes": 20,
+  "eval_seed": 52000009,
+  "hardware_preflight": {
+    "alpha": null,
+    "config": "configs/hopper_seed103_in_order_age_hardware_preflight.json",
+    "config_sha256": "31748d3eedc1da46810962ba97650eac0b8bbb536648b4043262c4305ac1dce5",
+    "evaluation_key": "cadr",
+    "evaluator_method": "cadr_iql_ablation_in_order_age",
+    "inputs": [
+      {
+        "bytes": 3964487,
+        "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+        "role": "policy",
+        "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+      },
+      {
+        "bytes": 4401637,
+        "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+        "role": "dynamics",
+        "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+      },
+      {
+        "bytes": 139555224,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+        "role": "dataset",
+        "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+      },
+      {
+        "bytes": 1595,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+        "role": "dataset_metadata",
+        "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+      }
+    ],
+    "method_id": "in_order_age",
+    "run_id": "hopper_seed103_in_order_age_hardware_preflight",
+    "scenarios": [
+      "fixed_delay_8"
+    ],
+    "seed": 103,
+    "tau": 48
+  },
+  "hardware_preflight_episodes": 20,
+  "hardware_reference": {
+    "alpha": null,
+    "batch_id": "hopper_seed103",
+    "config": "configs/revision/T6/hopper/seed103/in_order_age.json",
+    "config_sha256": "12ddce78780e4f3d06c7f596f317a88de0271c91eb4c02d531f42bfc2157584a",
+    "evaluation_key": "cadr",
+    "evaluator_method": "cadr_iql_ablation_in_order_age",
+    "gpu": {
+      "driver_version": "580.82.07",
+      "memory.total": "15360",
+      "name": "Tesla T4"
+    },
+    "inputs": [
+      {
+        "bytes": 3964487,
+        "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+        "role": "policy",
+        "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+      },
+      {
+        "bytes": 4401637,
+        "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+        "role": "dynamics",
+        "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+      },
+      {
+        "bytes": 139555224,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+        "role": "dataset",
+        "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+      },
+      {
+        "bytes": 1595,
+        "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+        "role": "dataset_metadata",
+        "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+      }
+    ],
+    "method_id": "in_order_age",
+    "package_versions": {
+      "gymnasium": "1.3.0",
+      "h5py": "3.16.0",
+      "minari": "0.5.3",
+      "mujoco": "3.2.3",
+      "numpy": "2.3.2",
+      "python": "3.12.15",
+      "torch": "2.8.0+cu128"
+    },
+    "receipt_sha256": "a0f04ea2847b8f44e26adaeffb3e585249a9ff0b95f77001e562723e4d491260",
+    "seed": 103,
+    "source_tree_sha256": "f4e863acdf98395ea352e98745e9ca28e29f20a21e1750b2dcc4ca4d8e3fa7ec",
+    "summary_sha256": "6d4944c5ee8361a91d5a6683138347f50b2f2de8dec7252ba7b9bc5676f053f5",
+    "tau": 48
+  },
+  "max_delay": 32,
+  "new_episodes": 4000,
+  "one_way_factor": 0.5,
+  "p2a_evidence_sha256": "0dffc0060bfd3e7a6c14708780bcd468fe4799d3f813a68f363286e89b270c38",
+  "p2a_plan_sha256": "2b990129936cff5a052bbbb7d8ed52f8ff9285ed9609c9a7d27440a832d355b2",
+  "runs": [
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed101_direct.json",
+      "config_sha256": "bde2bab64a94090edfb1619e38bb40973736ad7d992364f8ec7411dde85a09c6",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "run_id": "hopper_seed101_direct",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 101,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed101_full_hazard.json",
+      "config_sha256": "658cf2189aca87ead95fdfbaf7d7076d59367071c25acd39bccaf0634b38a288",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed101_full_hazard",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 101,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed101_in_order_age.json",
+      "config_sha256": "64255d749b2798e60809d2e7411b5df73c0d65699eb706141e3f58b258080d61",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed101_in_order_age",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 101,
+      "tau": 48
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed101_upper_quantile.json",
+      "config_sha256": "a6ed3efb135b61eedec2d99c0f240c8c69d949d37222fbdca8d54b263cf24349",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed101_upper_quantile",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 101,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed102_direct.json",
+      "config_sha256": "ac03d85a83279fa345a74321fc7fe1fe93d4cfbb706ec125795b28a356e0636d",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "run_id": "hopper_seed102_direct",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 102,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed102_full_hazard.json",
+      "config_sha256": "bedf2722319a49355868d9454a13e5859ab7735afca06d589b92da7887e17d1d",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed102_full_hazard",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 102,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed102_in_order_age.json",
+      "config_sha256": "d5a154ebd62a7e4ec8ad6fbee7db9062265b481dda7a499d32d3a75cf8fb5f94",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed102_in_order_age",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 102,
+      "tau": 48
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed102_upper_quantile.json",
+      "config_sha256": "160d6b98dcf63731965ce335a79ca8359daaa3795a9276586fb2b3a31eee6cfd",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964551,
+          "path": "runs/formal_v1_iql_hopper_seed102/checkpoint.pt",
+          "role": "policy",
+          "sha256": "89ef96b0258b508a9246a84805895720188b034738789bf89ab0ed3082a22853"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed102/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "75b2d4de00a5511f82c0bfaf5ea8afe0f15d6f01f34d70ff75c9abf045da56d0"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed102_upper_quantile",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 102,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed103_direct.json",
+      "config_sha256": "8e5751d41e8d032fd50417a539cb6c662d05ee314853b13611813a64635af850",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "run_id": "hopper_seed103_direct",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 103,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed103_full_hazard.json",
+      "config_sha256": "a6bf9f3176cefe9b8ce85fa7495796dfee16cd233bfd4f7a8393150baad9e212",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed103_full_hazard",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 103,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed103_in_order_age.json",
+      "config_sha256": "df88e35c56f0c6b40a49d1029047438281eeed5a9e234832b9cd27454ac8774a",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed103_in_order_age",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 103,
+      "tau": 48
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed103_upper_quantile.json",
+      "config_sha256": "dc31f49588d3e834bd901de0054172251e9b14f8b119b14624acd0b87b103440",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed103/checkpoint.pt",
+          "role": "policy",
+          "sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed103/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "6f3eb810f2d5a4be7d86565c14260902b1d6ecf49939f9e2a711d7b7ba1cbe50"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed103_upper_quantile",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 103,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed104_direct.json",
+      "config_sha256": "91f757c7984640dcbc7b6cf87e4455dbd07df1548f850917c34c478e30fe4bd6",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "run_id": "hopper_seed104_direct",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 104,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed104_full_hazard.json",
+      "config_sha256": "16810da9e0364c0e2e4ec0602ed44db96a0c743818b06bdd91a3dbb9b5e3bb83",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed104_full_hazard",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 104,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed104_in_order_age.json",
+      "config_sha256": "d5c8ce095d75002b90e25ebea43db62eb1e09b38aa0d50b3fd5b3e71b29f31db",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed104_in_order_age",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 104,
+      "tau": 48
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed104_upper_quantile.json",
+      "config_sha256": "8c3f0362394a77a08aaa2ff437c8cdc1dc937e164b86023cd25a6630aa453c75",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed104/checkpoint.pt",
+          "role": "policy",
+          "sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed"
+        },
+        {
+          "bytes": 4401573,
+          "path": "runs/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed104_upper_quantile",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 104,
+      "tau": 12
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed105_direct.json",
+      "config_sha256": "21223e9580afaae6de88001a38f9f2dc58b77dea9c3eb5080f3eeafe5c9fb4d7",
+      "evaluation_key": "direct",
+      "evaluator_method": "direct_observation_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "direct",
+      "run_id": "hopper_seed105_direct",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 105,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed105_full_hazard.json",
+      "config_sha256": "d45221bf287287459dccc7a88c10ee3642e0daf8766178e8cf1358df7cbe785e",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "full_hazard",
+      "run_id": "hopper_seed105_full_hazard",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 105,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed105_in_order_age.json",
+      "config_sha256": "7f248947ba2819fef2d5b6517cf46e871bab0ce85ea5ca3b7aa8dfdc2287a6a0",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed105_in_order_age",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 105,
+      "tau": 48
+    },
+    {
+      "alpha": 0.9,
+      "config": "configs/hopper_seed105_upper_quantile.json",
+      "config_sha256": "3e034b29465eb8834b52d729b15dfb6b3190ceac5ec4cad5871cae84b7db7d88",
+      "evaluation_key": "cadr",
+      "evaluator_method": "upper_quantile_a90",
+      "inputs": [
+        {
+          "bytes": 3964487,
+          "path": "runs/formal_v1_iql_hopper_seed105/checkpoint.pt",
+          "role": "policy",
+          "sha256": "f6352bfff8671b018793c3d6b1b618f529347cbc30b317805e3c2a0ff44995a3"
+        },
+        {
+          "bytes": 4401701,
+          "path": "runs/formal_v1_cadr_hopper_seed105/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "89ccd3b69978b69e2e1bc95878618a8ff728caf3c3ac9ee8c1596ce205c32b90"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "upper_quantile",
+      "run_id": "hopper_seed105_upper_quantile",
+      "scenarios": [
+        "wifi_gateway_native",
+        "wifi_gateway_x4",
+        "wifi_internet_native",
+        "wifi_internet_x4",
+        "5g_tmobile_native",
+        "5g_tmobile_x4",
+        "5g_atnt_native",
+        "5g_atnt_x4",
+        "5g_verizon_native",
+        "5g_verizon_x4"
+      ],
+      "seed": 105,
+      "tau": 12
+    }
+  ],
+  "scenarios": [
+    "wifi_gateway_native",
+    "wifi_gateway_x4",
+    "wifi_internet_native",
+    "wifi_internet_x4",
+    "5g_tmobile_native",
+    "5g_tmobile_x4",
+    "5g_atnt_native",
+    "5g_atnt_x4",
+    "5g_verizon_native",
+    "5g_verizon_x4"
+  ],
+  "schema_version": 1,
+  "selection": {
+    "alpha": 0.9,
+    "path": "results/revision/E2/selection.json",
+    "sha256": "d896fbb9e14d1865358d94f6a052d31050d09e8ffe9ee51cfd813d8588c052be",
+    "tau": 12
+  },
+  "source_configs": [
+    {
+      "config": "configs/generated_formal_v1_hopper_real_network_seed101.json",
+      "config_sha256": "c4839f0afaa3c239a4561171108f23f649bb07691336f96826c3a13df6df32d0",
+      "seed": 101
+    },
+    {
+      "config": "configs/generated_formal_v1_hopper_real_network_seed102.json",
+      "config_sha256": "aeff608c85a57d6e684ca9fc9e52318f6fae2edaee0770469f61533a74c954d2",
+      "seed": 102
+    },
+    {
+      "config": "configs/generated_formal_v1_hopper_real_network_seed103.json",
+      "config_sha256": "2a4b91a0259f48cfcc34fc20855dc59fa2f0bb3395f562c099be668bce026e5b",
+      "seed": 103
+    },
+    {
+      "config": "configs/generated_formal_v1_hopper_real_network_seed104.json",
+      "config_sha256": "8b5622822af0a926e13657dee3bd008b4758a8fce6e6217f9c665152616585a3",
+      "seed": 104
+    },
+    {
+      "config": "configs/generated_formal_v1_hopper_real_network_seed105.json",
+      "config_sha256": "66121a939386096b4093a762a7bdd04813ddabb2ae1ef3247a85903e68857b07",
+      "seed": 105
+    }
+  ],
+  "stage": "e5",
+  "task": "hopper",
+  "task_preflight_episodes_each": 2,
+  "task_preflights": [
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed101_in_order_age_trace_preflight_1.json",
+      "config_sha256": "37936882ecf1ed0a7c5b22a98d2b14f9a7ea6c79db8d70ff78692ff38ce72c6d",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed101_in_order_age_trace_preflight_1",
+      "scenarios": [
+        "wifi_gateway_native"
+      ],
+      "seed": 101,
+      "tau": 48
+    },
+    {
+      "alpha": null,
+      "config": "configs/hopper_seed101_in_order_age_trace_preflight_2.json",
+      "config_sha256": "37936882ecf1ed0a7c5b22a98d2b14f9a7ea6c79db8d70ff78692ff38ce72c6d",
+      "evaluation_key": "cadr",
+      "evaluator_method": "cadr_iql_ablation_in_order_age",
+      "inputs": [
+        {
+          "bytes": 3964423,
+          "path": "runs/formal_v1_iql_hopper_seed101/checkpoint.pt",
+          "role": "policy",
+          "sha256": "8a5be78f2b5a3e8aa004608b74356b609f17a5eb7e7816ed0d4ece477528b8c3"
+        },
+        {
+          "bytes": 4401637,
+          "path": "runs/formal_v1_cadr_hopper_seed101/dynamics_checkpoint.pt",
+          "role": "dynamics",
+          "sha256": "1e6fe10e259d162d93be9e1fb1220beff830455a1d73d25530e41e67c67513e8"
+        },
+        {
+          "bytes": 139555224,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/main_data.hdf5",
+          "role": "dataset",
+          "sha256": "17c1b07d01ce461bb9b2866ad0356c542678b66b886b5ed6c066733a75c52c84"
+        },
+        {
+          "bytes": 1595,
+          "path": "datasets/minari/mujoco/hopper/medium-v0/data/metadata.json",
+          "role": "dataset_metadata",
+          "sha256": "28a2dc4dfa9d152be726b7726eec5c817fa3be984f1b60393cad215625a600b6"
+        }
+      ],
+      "method_id": "in_order_age",
+      "run_id": "hopper_seed101_in_order_age_trace_preflight_2",
+      "scenarios": [
+        "wifi_gateway_native"
+      ],
+      "seed": 101,
+      "tau": 48
+    }
+  ],
+  "trace_scales": {
+    "native": 1,
+    "x4": 4
+  },
+  "traces": [
+    {
+      "bytes": 85540,
+      "path": "data/processed/wifi/wlan_gateway_50ms.csv",
+      "sha256": "44698f23ff88961e89686a2781266932d55b68fe99bfb574b3ad8cdaeaf3e6b5",
+      "trace_id": "wifi_gateway",
+      "trace_path": "wifi/wlan_gateway_50ms.csv"
+    },
+    {
+      "bytes": 36300,
+      "path": "data/processed/wifi/wlan_bound_google_v4_50ms.csv",
+      "sha256": "f8c7eb36e6fb10d7282291dde438d23be66b1c5a7086b7c2422cc8237bade54f",
+      "trace_id": "wifi_internet",
+      "trace_path": "wifi/wlan_bound_google_v4_50ms.csv"
+    },
+    {
+      "bytes": 138889,
+      "path": "data/processed/5g/pam2025_50ms/tmobile/d2/tmobile_day_1_d2_rtt.csv",
+      "sha256": "638d0bb86c8d1b99525e64e3b258d0c21308e1d32ce36d41032d7d9f78bfa906",
+      "trace_id": "5g_tmobile",
+      "trace_path": "5g/pam2025_50ms/tmobile/d2/tmobile_day_1_d2_rtt.csv"
+    },
+    {
+      "bytes": 242235,
+      "path": "data/processed/5g/pam2025_50ms/atnt/d3/atnt_day_2_d3_rtt.csv",
+      "sha256": "c06d09b6252500f81a44e08fab4ac036859acfcc96a48c24b5728d0e5c67090a",
+      "trace_id": "5g_atnt",
+      "trace_path": "5g/pam2025_50ms/atnt/d3/atnt_day_2_d3_rtt.csv"
+    },
+    {
+      "bytes": 174607,
+      "path": "data/processed/5g/pam2025_50ms/verizon/d3/verizon_day_3_d3_rtt.csv",
+      "sha256": "0941df3fe160b06a0abfa43d0a95f3ae6a6b36a766e7caf666b7b02e717cb492",
+      "trace_id": "5g_verizon",
+      "trace_path": "5g/pam2025_50ms/verizon/d3/verizon_day_3_d3_rtt.csv"
+    }
+  ],
+  "training_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ]
+}
