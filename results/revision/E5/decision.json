@@ -1,0 +1,20 @@
+{
+  "confidence_level": 0.95,
+  "passed": true,
+  "role": "independent_external_validation",
+  "upper_quantile_vs_direct_positive_both_scales": {
+    "passed": true,
+    "scales": {
+      "native": true,
+      "x4": true
+    }
+  },
+  "upper_quantile_vs_full_hazard_tau48_positive_x4": {
+    "passed": true
+  },
+  "upper_quantile_vs_in_order_no_harm": {
+    "harm_margin_raw_return": -100.0,
+    "harm_scenarios": [],
+    "passed": true
+  }
+}
