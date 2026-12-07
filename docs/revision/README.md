@@ -34,7 +34,8 @@
 
 - [x] E5（#59）：三条预注册判定全部通过。E4 MuJoCo 部分（#60）：Walker2d 安全持平，未达到显著提升门槛；HalfCheetah 方向性预测成立，但触发 F2。审核见 [notes/E4E5_interim_review.md](notes/E4E5_interim_review.md)。
 - [ ] **StackCube 阻塞**：原始演示 HDF5 无法恢复。**Codex 暂停 StackCube**，等方案定稿。
-- [ ] **Gemini**：按 [GEMINI_E4_STACKCUBE_BRIEF.md](GEMINI_E4_STACKCUBE_BRIEF.md) 分析 StackCube 等价性检验、E4-H1 的报告方式、写法补定、论文故事调整和补充实验（分支 `gemini/e4-stackcube-analysis`）。
+- [x] Gemini 第 1 轮分析（#63）已合并；Claude 第 1 轮回复见 [notes/e4_stackcube_discussion.md](notes/e4_stackcube_discussion.md)。
+- [ ] **Gemini 第 2 轮**：回应 3 个分歧和 E6 补充细节（分支 `gemini/e4-stackcube-round2`）。定稿后由 Claude 写 `notes/E6_final_plan.md`，再交 Codex。
 
 ## 执行 AI 当前待办（Claude 2026-12-04 晚，E4/E5 方案定稿，优先于以下各节）
 
