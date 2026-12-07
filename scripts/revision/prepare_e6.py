@@ -40,7 +40,7 @@ V1_TEMPLATES_SHA256 = "21031c44d79ed0fa9c43eed987f6fb3c4bd5d4f29c2e8bd4274ccba64
 CALIBRATION_PLAN_SHA256 = "79076635a18c854aac5b9f949f70f2309b9d70353af7ba0cacd45a1a8bcd29ca"
 CALIBRATION_LOCK_FILE = Path("results/revision/E6/calibration/review_lock.json")
 # This pin is set only in the Claude-reviewed calibration result PR.
-CALIBRATION_LOCK_SHA256 = None
+CALIBRATION_LOCK_SHA256 = "7852d2c275329ff3e07bd1673eb605e58b7b1c3b87eee518c302878fe390650d"
 
 
 def alpha_values(selected: dict) -> dict:

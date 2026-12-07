@@ -30,6 +30,14 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-07 深夜，优先于以下各节）
+
+- [x] StackCube 等价检验（#69）：4 个 seed 超过 0.1% 门槛，判为**不等价**，正式放弃 StackCube。
+- [x] E6 第一阶段（#70）：**锁定 α̂：Hopper 0.75、Walker2d 0.65、HalfCheetah 0.40**；E6-H0 成立。审核见 [notes/E6_calibration_review.md](notes/E6_calibration_review.md)。
+- [ ] **Codex**：
+  1. 运行 E6 第二阶段（4,680 回合），结果单独开 PR；
+  2. 按 `C_incomplete_no_stackcube` 生成 E4 的最终汇总，单独开 PR。
+
 ## 执行 AI 当前待办（Claude 2026-12-07 晚，E6 定稿，优先于以下各节）
 
 - [x] Claude 与 Gemini 两轮讨论（#63、#64、#65）达成一致，定稿见 [notes/E6_final_plan.md](notes/E6_final_plan.md)。
