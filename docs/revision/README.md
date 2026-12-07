@@ -30,6 +30,12 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-07，优先于以下各节）
+
+- [x] E5（#59）：三条预注册判定全部通过。E4 MuJoCo 部分（#60）：Walker2d 安全持平，未达到显著提升门槛；HalfCheetah 方向性预测成立，但触发 F2。审核见 [notes/E4E5_interim_review.md](notes/E4E5_interim_review.md)。
+- [ ] **StackCube 阻塞**：原始演示 HDF5 无法恢复。**Codex 暂停 StackCube**，等方案定稿。
+- [ ] **Gemini**：按 [GEMINI_E4_STACKCUBE_BRIEF.md](GEMINI_E4_STACKCUBE_BRIEF.md) 分析 StackCube 等价性检验、E4-H1 的报告方式、写法补定、论文故事调整和补充实验（分支 `gemini/e4-stackcube-analysis`）。
+
 ## 执行 AI 当前待办（Claude 2026-12-04 晚，E4/E5 方案定稿，优先于以下各节）
 
 - [x] Claude 与 Gemini 两轮讨论（#51、#52、#53）达成一致，定稿见 [notes/E4E5_final_plan.md](notes/E4E5_final_plan.md)。
