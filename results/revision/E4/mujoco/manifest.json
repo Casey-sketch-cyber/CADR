@@ -1,0 +1,105 @@
+{
+  "bootstrap": {
+    "interval_levels": [
+      0.95,
+      0.975
+    ],
+    "resamples": 10000,
+    "seed": 20261124
+  },
+  "evidence": {
+    "colab_archive_sha256": "ed9c7d1ed7b2ae1a59a4bfc2cd929251bef40dd652512ffa678aa5c91aaa170d",
+    "execution_receipt_sha256": "6d5957de037f60d7224e61a434810c6013a61595b1da60d67fe8cd816f9d5d0c",
+    "git_commit": "55db333bb356a9f7f36329ddedd53050229795fd",
+    "gpu": {
+      "driver_version": "580.82.07",
+      "memory.total": "15360",
+      "name": "Tesla T4"
+    },
+    "hardware_preflight": {
+      "episodes": 20,
+      "field_equal": {
+        "episode_lengths": true,
+        "episode_seeds": true,
+        "returns": true
+      },
+      "reference_summary_sha256": "6d4944c5ee8361a91d5a6683138347f50b2f2de8dec7252ba7b9bc5676f053f5",
+      "status": "passed",
+      "summary_sha256": "3dde0b598b1832d3444b41b06969a0af7a28b4d651d1bd31ad3a8f30b7af0144"
+    },
+    "hopper_reference_file_sha256": {
+      "absolute.csv": "59a57326d4c330def0f10c2543bd6ee5a87a26fcbe7d00ac3642879b3909c89a",
+      "paired.csv": "340fcb3d855a23b97d23f245419b859e80f45f3587bfb4ccd1cb41d74901000b"
+    },
+    "manifest_sha256": "d8becd22b0af2e42919b99a50f118569ee8f15dd36ae39548b72965c4299c058",
+    "no_delay_bitwise_pairs_verified": 10,
+    "package_versions": {
+      "gymnasium": "1.3.0",
+      "h5py": "3.16.0",
+      "minari": "0.5.3",
+      "mujoco": "3.2.3",
+      "numpy": "2.3.2",
+      "python": "3.12.15",
+      "torch": "2.8.0+cu128"
+    },
+    "source_tree_sha256": "50b4dab958c559b1b5f3ce6abeca767ba5258156c5c4745b4da8fde78b32074c",
+    "task_preflights": {
+      "halfcheetah": {
+        "episodes_per_trial": 2,
+        "field_equal": {
+          "episode_lengths": true,
+          "episode_seeds": true,
+          "returns": true
+        },
+        "scenario": "drifting_to_long_delay",
+        "status": "passed",
+        "trial_summary_sha256": {
+          "halfcheetah_seed101_in_order_age_task_preflight_repeat_1": "034c1fdfc93a7470f4ba8182caee5c151a20ccab068b120c14b2f428f220800b",
+          "halfcheetah_seed101_in_order_age_task_preflight_repeat_2": "706b2b756c436fd44671cf815c6076ca2385d0ae478a4ad6eeb155a507fa3172"
+        }
+      },
+      "walker2d": {
+        "episodes_per_trial": 2,
+        "field_equal": {
+          "episode_lengths": true,
+          "episode_seeds": true,
+          "returns": true
+        },
+        "scenario": "fixed_delay_8",
+        "status": "passed",
+        "trial_summary_sha256": {
+          "walker2d_seed101_in_order_age_task_preflight_repeat_1": "caca18a8ae336bc68bd624d2f56cb0b6d17c67b3d27ac090be71f04c43b2a851",
+          "walker2d_seed101_in_order_age_task_preflight_repeat_2": "c58a02c142a35efe88973633c2de4d6a7cdaec2bb45d1c6e7188d142feb70196"
+        }
+      }
+    }
+  },
+  "files": {
+    "absolute.csv": "257357b20ead9ffeb9ca763e734c8b8f3f32ae254f89b0a9868c0f76d534e3e3",
+    "paired.csv": "a45802bdd84ccc6c60ff546dbe453a896566fc4f1ec3846e2f5b4f56b5fdc945",
+    "pooled.csv": "b6924c70383a6a3ec45a34af1ee90265f2b69bcf0a09870a7829b5cb4bc8a653",
+    "report.md": "af125b995ffaa3cc160258ab40a197868254c435c576565bfb35255c95085129",
+    "timing.csv": "4109fa65dc1cb1cb41dead6ba2f38c846c66a284ee20c193a9f35263fd3d26d4"
+  },
+  "formal_episodes": {
+    "completed": 6500,
+    "full_e4_planned": 7600,
+    "stackcube_completed": 0
+  },
+  "full_e4_decision": null,
+  "full_e4_status": "awaiting_stackcube",
+  "schema_version": 1,
+  "scope": "mujoco_iql",
+  "stage": "e4",
+  "status": "mujoco_complete",
+  "tasks": {
+    "halfcheetah": {
+      "formal_configurations": 35,
+      "formal_episodes": 2500
+    },
+    "walker2d": {
+      "formal_configurations": 35,
+      "formal_episodes": 4000
+    }
+  }
+}

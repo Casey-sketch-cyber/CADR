@@ -1,0 +1,5 @@
+task,method,baseline,endpoint,unit,scenarios,scenario_weight,mean,ci95_low,ci95_high,ci97_5_low,ci97_5_high
+halfcheetah,upper_quantile,in_order_age,mean_return,return,drifting_to_long_delay|markov_switching|ood_support_shift|ood_changepoint,0.25,62.42182264873579,1.510348827342342,124.2676316364551,-7.922333001807851,133.44554070760117
+halfcheetah,upper_quantile,full_hazard,mean_return,return,drifting_to_long_delay|markov_switching|ood_support_shift|ood_changepoint,0.25,-341.60347342774384,-509.63937341869774,-192.87760767697836,-538.4711460308893,-173.88875565323963
+walker2d,upper_quantile,in_order_age,mean_return,return,drifting_to_long_delay|markov_switching|ood_support_shift|ood_changepoint,0.25,156.39232797420593,14.634643481285297,300.36445627290647,-2.324680235430747,322.64318148684924
+walker2d,upper_quantile,full_hazard,mean_return,return,drifting_to_long_delay|markov_switching|ood_support_shift|ood_changepoint,0.25,445.29542819325087,195.64455329337585,681.2324405245467,162.3698018439713,712.1710641773328
