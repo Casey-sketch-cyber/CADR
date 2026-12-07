@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256 as hash_bytes
+import json
 import math
 from pathlib import Path
 import struct
@@ -23,6 +25,9 @@ CLEAN = "clean_delay_0"
 GPU_FIELDS = ("name", "memory.total", "driver_version")
 RESULT_FIELDS = ("episode_seeds", "episode_lengths", "returns")
 DP_FIELDS = ("successes", "successes_at_end", "success_occupancies")
+STACKCUBE_VERDICT = "results/revision/E4/stackcube_equivalence.json"
+MUJOCO_MANIFEST = "results/revision/E4/mujoco/manifest.json"
+EQUIVALENT = "regenerated_content_equivalent"
 VISIBILITY = {
     "iql": "delayed_observation_and_revealed_acks_only",
     "maniskill_dp": "received_observations_revealed_ACKs_and_executed_actions_only",
@@ -31,6 +36,65 @@ VISIBILITY = {
 
 def git_commit(root: Path) -> str:
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+
+
+def reviewed_json(root: Path, path: str) -> tuple[dict, str] | None:
+    stored = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=root, capture_output=True, check=False)
+    local = root / path
+    if stored.returncode:
+        if local.exists():
+            raise ValueError(f"unreviewed evidence file: {path}")
+        return None
+    if not local.is_file() or local.read_bytes().replace(b"\r\n", b"\n") != stored.stdout.replace(b"\r\n", b"\n"):
+        raise ValueError(f"reviewed evidence differs from the checkout: {path}")
+    return json.loads(stored.stdout), hash_bytes(stored.stdout).hexdigest()
+
+
+def stackcube_equivalence(root: Path) -> dict | None:
+    from verify_stackcube_equivalence import checked_result
+
+    evidence = reviewed_json(root, STACKCUBE_VERDICT)
+    if evidence is None:
+        return None
+    report, digest = evidence
+    record = {"status": checked_result(report), "report_sha256": digest}
+    if record["status"] == EQUIVALENT:
+        record["candidate_a"] = report["candidate_a"]
+    return record
+
+
+def bind_stackcube_candidate(item: dict, equivalence: dict | None) -> dict:
+    """Apply the reviewed substitution to the StackCube HDF5 only."""
+    if equivalence is None or item.get("task") != "stackcube":
+        return item
+    candidate = equivalence["candidate_a"]
+    pins = item["inputs"]
+    original, = (pin for pin in pins if pin["role"] == "dataset")
+    metadata, = (pin for pin in pins if pin["role"] == "dataset_metadata")
+    if candidate["metadata_sha256"] != metadata["sha256"]:
+        raise ValueError("candidate A metadata differs from the frozen StackCube metadata")
+    replacement = {**original, "bytes": candidate["bytes"], "sha256": candidate["sha256"]}
+    return {**item, "inputs": [replacement if pin is original else pin for pin in pins]}
+
+
+def verified_checkout(session: str, ident: dict, checkout: tuple, root: Path, receipt: Path) -> bool:
+    observed = ident["git_commit"], ident["source_tree_sha256"]
+    if observed == checkout:
+        return True
+    if session != "iql":
+        return False
+    prior = reviewed_json(root, MUJOCO_MANIFEST)
+    if prior is None:
+        return False
+    manifest, _ = prior
+    evidence = manifest["evidence"]
+    return (
+        manifest["scope"] == "mujoco_iql" and manifest["status"] == "mujoco_complete"
+        and manifest["formal_episodes"]["completed"] == 6500
+        and evidence["manifest_sha256"] == ident["manifest_sha256"]
+        and observed == (evidence["git_commit"], evidence["source_tree_sha256"])
+        and evidence["execution_receipt_sha256"] == sha256(receipt)
+    )
 
 
 def verified_config(inventory: Path, item: dict) -> tuple[Path, dict]:
@@ -297,6 +361,9 @@ def clean_checks(rows, count, is_dp, task, seed):
 
 def run_session(args: argparse.Namespace) -> Path:
     plan, digest = load_plan(args.manifest, project_root=args.project_root)
+    equivalence = stackcube_equivalence(args.project_root) if args.session == "maniskill_dp" else None
+    if equivalence is not None and equivalence["status"] != EQUIVALENT:
+        raise ValueError("the reviewed StackCube equivalence verdict does not permit formal evaluation")
     reference = plan["hardware_gates"][args.session]["reference"]
     gpu, packages = gpu_fingerprint(), runtime_versions(args.python)
     if (
@@ -311,11 +378,14 @@ def run_session(args: argparse.Namespace) -> Path:
     clean, delayed = formal_items(plan, args.session)
     repeat = [item for task, item in plan["repeat_gates"].items() if task in task_names(plan, args.session)]
     all_items = [plan["hardware_gates"][args.session], *repeat, *clean, *delayed]
+    all_items = [bind_stackcube_candidate(item, equivalence) for item in all_items]
     inputs = bind_inputs(args.project_root, all_items)
     root = output_path(args.outputs, args.session)
     root.mkdir(parents=True, exist_ok=True)
     path = output_path(root, "execution_receipt.json")
     receipt = {"schema_version": 1, "stage": "e4", "identity": identity, "runs": {}, "clean_checks": {}}
+    if equivalence is not None:
+        receipt["stackcube_equivalence"] = equivalence
 
     with lock_batch(root) as lock:
         if path.exists():
@@ -323,6 +393,7 @@ def run_session(args: argparse.Namespace) -> Path:
         try:
             env = evaluator_environment(root, args.project_root)
             def run(item, section):
+                item = bind_stackcube_candidate(item, equivalence)
                 directory = output_path(root, section)
                 directory.mkdir(exist_ok=True)
                 origin = item["run_id"].split("_repeat_")[0]
@@ -361,6 +432,8 @@ def run_session(args: argparse.Namespace) -> Path:
                 save_run(receipt, item, checksum)
                 write_receipt(path, receipt)
             frozen_runtime(args, identity)
+            if equivalence is not None and stackcube_equivalence(args.project_root) != equivalence:
+                raise ValueError("the reviewed StackCube equivalence evidence changed during evaluation")
             require_hash(args.manifest, digest)
             bind_inputs(args.project_root, all_items)
             receipt.pop("active_run", None)
@@ -390,8 +463,18 @@ def aggregate_sessions(args):
 
     plan, digest = load_plan(args.manifest, project_root=args.project_root)
     outcomes, flags, evidence = {}, {}, {"manifest_sha256": digest, "sessions": {}}
+    equivalence = stackcube_equivalence(args.project_root)
+    unavailable = equivalence is not None and equivalence["status"] != EQUIVALENT
+    if equivalence is not None:
+        evidence["stackcube_equivalence"] = equivalence
+    if unavailable:
+        stack_root = output_path(args.outputs, "maniskill_dp")
+        if stack_root.exists() and any(stack_root.iterdir()):
+            raise ValueError("incomplete-no-StackCube requires no StackCube evaluation artifacts")
     checkout = git_commit(args.project_root), source_fingerprint(args.project_root)
     for session in SESSIONS:
+        if unavailable and session == "maniskill_dp":
+            continue
         root = output_path(args.outputs, session)
         path = output_path(root, "execution_receipt.json")
         receipt = read_json(path)
@@ -402,14 +485,17 @@ def aggregate_sessions(args):
         if (
             receipt["phase"] != "complete" or receipt["stage"] != "e4" or receipt["schema_version"] != 1
             or ident["session"] != session or ident["manifest_sha256"] != digest
-            or (ident["git_commit"], ident["source_tree_sha256"]) != checkout
+            or not verified_checkout(session, ident, checkout, args.project_root, path)
             or {key: ident["gpu"][key] for key in GPU_FIELDS} != gate["gpu"]
             or ident["package_versions"] != gate["package_versions"]
             or set(receipt["runs"]) != {item["run_id"] for item in items}
+            or receipt.get("stackcube_equivalence") != (equivalence if session == "maniskill_dp" else None)
         ):
             raise ValueError(f"incomplete or mismatched E4 run receipt for {session}")
 
         def load(item, section):
+            if session == "maniskill_dp":
+                item = bind_stackcube_candidate(item, equivalence)
             _, config = verified_config(args.manifest.parent, item)
             directory = output_path(output_path(root, section), item["run_id"])
             verify_snapshot(directory, item, config, ident)
@@ -445,16 +531,19 @@ def aggregate_sessions(args):
             "hardware_preflight": receipt["hardware_preflight"], "task_preflights": receipt["task_preflights"],
             "formal_episodes": sum(row["episodes"] for row in receipt["runs"].values()),
         }
-    if sum(row["episodes"] for row in outcomes.values()) != plan["new_episodes"]:
+    expected = sum(item["eval_episodes"] * len(item["scenarios"]) for item in plan["runs"]
+                   if not unavailable or item["session"] == "iql")
+    if sum(row["episodes"] for row in outcomes.values()) != expected:
         raise ValueError("E4 formal episodes do not cover the reviewed worklist")
-    return aggregate(plan, outcomes, flags, evidence, args.output, project_root=args.project_root)
+    return aggregate(plan, outcomes, flags, evidence, args.output, project_root=args.project_root,
+                     stackcube_unavailable=unavailable)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="run one reviewed session")
-    combine = commands.add_parser("aggregate", help="verify both session archives and aggregate")
+    combine = commands.add_parser("aggregate", help="verify the E4 archives and the reviewed StackCube disposition")
     for command in (run, combine):
         for name in ("manifest", "project-root", "reference", "outputs"):
             command.add_argument(f"--{name}", type=Path, required=True)
