@@ -3,7 +3,9 @@
 from argparse import Namespace
 from contextlib import nullcontext
 from hashlib import sha256
+import json
 from pathlib import Path
+from subprocess import CompletedProcess
 
 import pytest
 
@@ -45,6 +47,56 @@ def test_frozen_model_and_data_require_a_recorded_size(tmp_path, frozen_input, r
     _, pin = frozen_input
     with pytest.raises(ValueError, match=f"missing frozen input size for {role}"):
         run_e4.bind_inputs(tmp_path, [{"run_id": "run", "inputs": [dict(pin, role=role)]}])
+
+
+def test_public_review_artifact_is_bound_to_checked_out_git_bytes(tmp_path, monkeypatch):
+    name = run_e4.STACKCUBE_VERDICT
+    path = tmp_path / name
+    path.parent.mkdir(parents=True)
+    report = b'{"status":"not_equivalent"}\n'
+    path.write_bytes(report)
+    monkeypatch.setattr(run_e4.subprocess, "run", lambda *a, **k: CompletedProcess(a, 1, b""))
+    with pytest.raises(ValueError, match="unreviewed"):
+        run_e4.reviewed_json(tmp_path, name)
+    monkeypatch.setattr(run_e4.subprocess, "run", lambda *a, **k: CompletedProcess(a, 0, report))
+    assert run_e4.reviewed_json(tmp_path, name) == (json.loads(report), sha256(report).hexdigest())
+    path.write_bytes(report.replace(b"\n", b"\r\n"))
+    assert run_e4.reviewed_json(tmp_path, name) == (json.loads(report), sha256(report).hexdigest())
+    path.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="differs from"):
+        run_e4.reviewed_json(tmp_path, name)
+
+
+def test_candidate_changes_only_the_stackcube_dataset_pin():
+    dataset = {"role": "dataset", "path": "replay.h5", "bytes": 123, "sha256": "1" * 64}
+    metadata = {"role": "dataset_metadata", "path": "replay.json", "sha256": "2" * 64}
+    checkpoint = {"role": "policy", "path": "policy.pt", "bytes": 456, "sha256": "3" * 64}
+    item = {"task": "stackcube", "config_sha256": "4" * 64, "inputs": [dataset, metadata, checkpoint]}
+    verdict = {"candidate_a": {"bytes": 789, "sha256": "5" * 64, "metadata_sha256": metadata["sha256"]}}
+    adjusted = run_e4.bind_stackcube_candidate(item, verdict)
+    assert adjusted["inputs"] == [dataset | {"bytes": 789, "sha256": "5" * 64}, metadata, checkpoint]
+    assert adjusted["config_sha256"] == item["config_sha256"] and item["inputs"][0] == dataset
+    pickcube = {**item, "task": "pickcube"}
+    assert run_e4.bind_stackcube_candidate(pickcube, verdict) == pickcube
+    verdict["candidate_a"]["metadata_sha256"] = "6" * 64
+    with pytest.raises(ValueError, match="metadata differs"):
+        run_e4.bind_stackcube_candidate(item, verdict)
+
+
+def test_later_checkout_admits_only_the_pinned_mujoco_receipt(tmp_path, monkeypatch):
+    path = tmp_path / "execution_receipt.json"
+    path.write_bytes(b"reviewed receipt")
+    identity = {"git_commit": "a" * 40, "source_tree_sha256": "b" * 64, "manifest_sha256": "c" * 64}
+    manifest = {
+        "scope": "mujoco_iql", "status": "mujoco_complete", "formal_episodes": {"completed": 6500},
+        "evidence": {**identity, "execution_receipt_sha256": sha256(path.read_bytes()).hexdigest()},
+    }
+    monkeypatch.setattr(run_e4, "reviewed_json", lambda *_: (manifest, "d" * 64))
+    checkout = ("e" * 40, "f" * 64)
+    assert run_e4.verified_checkout("iql", identity, checkout, tmp_path, path)
+    assert not run_e4.verified_checkout("maniskill_dp", identity, checkout, tmp_path, path)
+    path.write_bytes(b"altered receipt")
+    assert not run_e4.verified_checkout("iql", identity, checkout, tmp_path, path)
 
 
 def outcome(returns):

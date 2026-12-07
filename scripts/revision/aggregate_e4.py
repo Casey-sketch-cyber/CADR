@@ -252,7 +252,7 @@ def hopper_reference(project_root: Path, priority: list[str]) -> dict:
     return {"raw_gain": raw, "clean_return": clean, "relative_gain_pct": 100 * raw / clean}
 
 
-def assess_decision(plan: dict, statistics: dict, hopper: dict) -> dict:
+def assess_decision(plan: dict, statistics: dict, hopper: dict, *, stackcube_unavailable=False) -> dict:
     tasks, contrasts = plan["tasks"], statistics["scenario_contrasts"]
     summaries = statistics["task_summaries"]
     failure = {}
@@ -273,12 +273,17 @@ def assess_decision(plan: dict, statistics: dict, hopper: dict) -> dict:
             "legacy_priority_pooled_difference": pooled,
         }
 
-    # StackCube's reviewed plan runs direct and upper quantile only at zero
-    # delay. Its clean component uses the required direct bitwise gate.
-    safety = not any(failure[task]["F1"] for task in MAIN_TASKS)
-    h1 = holm_ruger(tasks, contrasts, safety)
+    if stackcube_unavailable:
+        h1 = incomplete_h1(tasks, contrasts, failure)
+    else:
+        # StackCube's clean gate compares direct and upper quantile bitwise.
+        safety = not any(failure[task]["F1"] for task in MAIN_TASKS)
+        h1 = holm_ruger(tasks, contrasts, safety)
     h2 = {}
     for task, required in zip(MAIN_TASKS, (3, 2), strict=True):
+        if task not in tasks:
+            h2[task] = {"passed": None, "positive_scenarios": None, "required": required, "assessment": "not_run"}
+            continue
         scenes = positive_scenes(task, tasks[task]["decision_scenarios"], contrasts, LEGACY, "ci95_low")
         h2[task] = {"passed": len(scenes) >= required, "positive_scenarios": scenes, "required": required}
     half_priority = tasks[HALF]["decision_scenarios"]
@@ -307,10 +312,21 @@ def assess_decision(plan: dict, statistics: dict, hopper: dict) -> dict:
         task: "transfer_failed" if failure[task]["transfer_failure"] else (
             "positive_transfer" if h1["tasks"][task]["confirmed"] else "safe_parity"
         )
-        for task in MAIN_TASKS
+        for task in MAIN_TASKS if task in tasks
     }
+    if stackcube_unavailable:
+        transfers[STACK] = "not_run"
     walker, stack = (transfers[task] for task in MAIN_TASKS)
-    if walker == "transfer_failed" or not h1["passed"]:
+    if stackcube_unavailable:
+        writeup = "C_incomplete_no_stackcube"
+    elif (
+        walker == "safe_parity" and stack == "positive_transfer"
+        and h1["tasks"][STACK]["step_1_passed"] and failure[HALF]["F2"]
+    ):
+        writeup = "D"
+    elif walker == "safe_parity" and stack in ("safe_parity", "transfer_failed"):
+        writeup = "C_complete"
+    elif walker == "transfer_failed" or not h1["passed"]:
         writeup = "C"
     elif walker == "positive_transfer" and failure[HALF]["transfer_failure"]:
         writeup = "B"
@@ -324,24 +340,67 @@ def assess_decision(plan: dict, statistics: dict, hopper: dict) -> dict:
     }
 
 
+def incomplete_h1(tasks: dict, contrasts: dict, failure: dict) -> dict:
+    walker = "walker2d"
+    priority = tasks[walker]["decision_scenarios"]
+    strict = positive_scenes(walker, priority, contrasts, ORDER, "ci97_5_low")
+    nominal = positive_scenes(walker, priority, contrasts, ORDER, "ci95_low")
+    if failure[walker]["transfer_failure"] or len(strict) >= 2 or len(nominal) >= 2:
+        raise ValueError("the preregistered missing-StackCube case requires Walker2d safe parity")
+    return {
+        "passed": False, "family_level": 0.05, "safety_gate_passed": None,
+        "assessment": "incomplete_not_confirmed",
+        "tasks": {
+            walker: {"confirmed": False, "step_1_passed": False, "step_1_positive_scenarios": strict,
+                     "step_2_tested": False, "step_2_positive_scenarios": None, "step_2_passed": False,
+                     "descriptive_positive_scenarios_at_95": nominal, "priority_scenario_count": len(priority)},
+            STACK: {"confirmed": None, "assessment": "not_run"},
+        },
+    }
+
+
 def report_text(decision: dict) -> str:
     h1, h2, h3 = (decision[key] for key in ("H1", "H2", "H3"))
+    incomplete = decision["writeup_case"] == "C_incomplete_no_stackcube"
     lines = [
         "# E4 cross-task transfer", "",
         "The locked upper-quantile policy used τ = 12 and α = 0.90 throughout.",
         f"Intervals use {RESAMPLES:,} paired seed-first bootstrap draws with seed {BOOTSTRAP_SEED}.",
-        "StackCube contrasts use percentage points. Walker2d and HalfCheetah contrasts use raw return.",
-        "StackCube's clean gate checks bitwise equality with direct execution. The in-order baseline was unmeasured there.",
-        "A missing post-change array prevents a complete paired interval for that secondary endpoint.", "",
+        "Walker2d and HalfCheetah contrasts use raw return.",
+        *([] if incomplete else [
+            "StackCube contrasts use percentage points. Its clean gate checks bitwise equality with direct execution.",
+            "The in-order baseline was unmeasured at zero delay for StackCube.",
+            "A missing post-change array prevents a complete paired interval for that secondary endpoint.",
+        ]), "",
         f"The prespecified write-up case is `{decision['writeup_case']}`.", "",
         "| Task | H1 confirmed | H2 passed | F1 triggered | F2 triggered |",
         "| --- | --- | --- | --- | --- |",
     ]
     for task in (*MAIN_TASKS, HALF):
+        if task not in decision["failure_conditions"]:
+            lines.append("| StackCube | Not run | Not run | NA | NA |")
+            continue
         failure = decision["failure_conditions"][task]
         primary = h1["tasks"].get(task, {}).get("confirmed", "NA")
         secondary = h2.get(task, {}).get("passed", "NA")
         lines.append(f"| {task} | {primary} | {secondary} | {failure['F1']} | {failure['F2']} |")
+    if incomplete:
+        walker = h1["tasks"]["walker2d"]
+        count = walker["priority_scenario_count"]
+        tested = len(decision["failure_conditions"]["walker2d"]["scenarios_tested_for_F1"])
+        lines.extend([
+            "", "The preregistered joint Walker2d and StackCube hypothesis E4-H1 was not confirmed.",
+            f"Walker2d showed safe parity across the {tested} assessed scenarios. It reached "
+            f"{len(walker['step_1_positive_scenarios'])}/{count} priority scenarios at 97.5% and "
+            f"{len(walker['descriptive_positive_scenarios_at_95'])}/{count} at 95%. Both counts were below the threshold of two.",
+            "StackCube was omitted because the original HDF5 could not be recovered and the regenerated data "
+            "did not pass verification. The original protocol was therefore incomplete.",
+        ])
+    elif decision["writeup_case"] in ("C_complete", "D"):
+        lines.append("")
+        lines.append("Walker2d was classified as safe parity under the preregistered criteria.")
+        if decision["writeup_case"] == "D":
+            lines.append("StackCube drove the joint E4-H1 result through the first Holm–Rüger step. HalfCheetah triggered F2.")
     lines.extend([
         "", f"HalfCheetah passed the H3 safety and direct-superiority checks — {h3['safety_and_direct_superiority_passed']}.",
         f"The normalized directional prediction was supported — {h3['normalized_prediction_supported']}.", "",
@@ -353,10 +412,17 @@ def report_text(decision: dict) -> str:
 
 
 def aggregate(plan: dict, outcomes: dict, clean_checks: dict, evidence: dict, output: Path,
-              *, project_root: Path | None = None) -> dict:
+              *, project_root: Path | None = None, stackcube_unavailable=False) -> dict:
+    planned_episodes = plan["new_episodes"]
+    if stackcube_unavailable:
+        plan = {
+            **plan,
+            "tasks": {task: settings for task, settings in plan["tasks"].items() if task != STACK},
+            "runs": [item for item in plan["runs"] if item["task"] != STACK],
+        }
     tables, statistics = build_tables(plan, outcomes, clean_checks)
     hopper = hopper_reference(project_root or ROOT, plan["tasks"][HALF]["decision_scenarios"])
-    decision = assess_decision(plan, statistics, hopper)
+    decision = assess_decision(plan, statistics, hopper, stackcube_unavailable=stackcube_unavailable)
     output.mkdir(parents=True, exist_ok=True)
     for key, rows in tables.items():
         write_csv(output / f"{key}.csv", rows)
@@ -364,10 +430,14 @@ def aggregate(plan: dict, outcomes: dict, clean_checks: dict, evidence: dict, ou
     (output / "report.md").write_text(report_text(decision), encoding="utf-8")
     files = [*(f"{name}.csv" for name in tables), "decision.json", "report.md"]
     manifest = {
-        "schema_version": 1, "stage": "e4", "status": "complete", "selection": plan["selection"],
-        "evidence": evidence, "new_episodes": plan["new_episodes"], "decision": decision,
+        "schema_version": 1, "stage": "e4",
+        "status": "incomplete_no_stackcube" if stackcube_unavailable else "complete",
+        "selection": plan["selection"], "evidence": evidence,
+        "new_episodes": sum(row["episodes"] for row in outcomes.values()), "decision": decision,
         "bootstrap": {"seed": BOOTSTRAP_SEED, "resamples": RESAMPLES, "interval_levels": [0.95, 0.975]},
         "files": {name: sha256((output / name).read_bytes()).hexdigest() for name in files},
     }
+    if stackcube_unavailable:
+        manifest["planned_episodes"] = planned_episodes
     write_json(output / "manifest.json", manifest)
     return manifest

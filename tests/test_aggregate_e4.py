@@ -119,6 +119,66 @@ def test_secondary_decisions_and_normalized_prediction_are_separate(module, plan
     assert not decision["H3"]["raw_direction_agrees"]
 
 
+def test_case_d_uses_the_original_stackcube_first_step_and_halfcheetah_f2(module, plan):
+    stats = decision_inputs(module, plan)
+    for scene in plan["tasks"][module.STACK]["decision_scenarios"][:2]:
+        stats["scenario_contrasts"][module.STACK, scene, module.UPPER, module.ORDER].update(
+            ci97_5_low=1.0, ci95_low=1.0,
+        )
+    stats["task_summaries"][module.HALF]["pooled"][module.LEGACY]["ci95_high"] = -1.0
+    hopper = {"raw_gain": 262.0, "clean_return": 3387.0, "relative_gain_pct": 7.74}
+    decision = module.assess_decision(plan, stats, hopper)
+    assert decision["writeup_case"] == "D"
+    assert decision["H1"]["passed"] and decision["H1"]["tasks"][module.STACK]["step_1_passed"]
+    assert decision["transfer_classification"] == {"walker2d": "safe_parity", "stackcube": "positive_transfer"}
+    assert decision["failure_conditions"][module.HALF]["F2"]
+
+    stats["task_summaries"][module.STACK]["pooled"][module.LEGACY]["ci95_high"] = -1.0
+    changed = module.assess_decision(plan, stats, hopper)
+    assert changed["writeup_case"] == "C_complete"
+    assert changed["H1"] == decision["H1"]  # F2 is not part of the locked H1 test.
+    assert changed["transfer_classification"][module.STACK] == "transfer_failed"
+
+
+@pytest.mark.parametrize("stack_harm", [False, True])
+def test_case_c_complete_reports_walker_safe_parity(module, plan, stack_harm):
+    stats = decision_inputs(module, plan)
+    if stack_harm:
+        scene = plan["tasks"][module.STACK]["decision_scenarios"][0]
+        stats["scenario_contrasts"][module.STACK, scene, module.UPPER, module.ORDER]["ci95_high"] = -4.0
+    hopper = {"raw_gain": 262.0, "clean_return": 3387.0, "relative_gain_pct": 7.74}
+    decision = module.assess_decision(plan, stats, hopper)
+    assert decision["writeup_case"] == "C_complete"
+    assert not decision["H1"]["passed"]
+    assert decision["transfer_classification"]["walker2d"] == "safe_parity"
+    assert decision["transfer_classification"][module.STACK] == ("transfer_failed" if stack_harm else "safe_parity")
+
+
+def test_case_c_incomplete_has_no_joint_safety_claim_or_stackcube_outcome(module, plan, tmp_path):
+    plan = {**plan, "selection": {}, "new_episodes": 1234}
+    flat = fake_outcomes(module, plan)
+    outcomes = {key: row for key, row in flat.items() if key[0] != module.STACK}
+    for (task, _, method, _), row in outcomes.items():
+        if task == "walker2d" and method == module.UPPER:
+            row["returns"] = [0.0, 2.0]
+    clean = {(task, seed): True for task in ("walker2d", module.HALF) for seed in plan["seeds"]}
+    manifest = module.aggregate(
+        plan, outcomes, clean, {}, tmp_path, project_root=ROOT, stackcube_unavailable=True,
+    )
+    result = manifest["decision"]
+    assert manifest["status"] == "incomplete_no_stackcube"
+    assert manifest["new_episodes"] == sum(row["episodes"] for row in outcomes.values())
+    assert manifest["planned_episodes"] == 1234
+    assert result["writeup_case"] == "C_incomplete_no_stackcube"
+    assert result["H1"]["assessment"] == "incomplete_not_confirmed"
+    assert not result["H1"]["passed"] and result["H1"]["safety_gate_passed"] is None
+    assert result["H1"]["tasks"][module.STACK]["confirmed"] is None
+    assert result["transfer_classification"] == {"walker2d": "safe_parity", "stackcube": "not_run"}
+    assert module.STACK not in result["failure_conditions"]
+    assert "StackCube | Not run" in (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert module.STACK not in (tmp_path / "absolute.csv").read_text(encoding="utf-8")
+
+
 def fake_outcomes(module, plan):
     outcomes = {}
     for task, settings in plan["tasks"].items():
