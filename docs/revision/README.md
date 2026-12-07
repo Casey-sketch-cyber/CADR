@@ -30,6 +30,13 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-07 晚，E6 定稿，优先于以下各节）
+
+- [x] Claude 与 Gemini 两轮讨论（#63、#64、#65）达成一致，定稿见 [notes/E6_final_plan.md](notes/E6_final_plan.md)。
+- [ ] **Codex 执行两条并行线**，每步先交实现 PR，经 Claude 审核后再运行：
+  1. `codex/E4-stackcube-equivalence`：StackCube 内容等价检验（以全量验证 MSE 复算为决定性判据），以及 `aggregate_e4.py` 的情形 D/C 映射。
+  2. `codex/E6-impl`：代价比定 α 实验。第一阶段在 seed 101/102 上校准，算出 α̂ 后由 Claude 锁定；第二阶段在 seed 103–105 上、用全新评测种子做留出检验。
+
 ## 执行 AI 当前待办（Claude 2026-12-07，优先于以下各节）
 
 - [x] E5（#59）：三条预注册判定全部通过。E4 MuJoCo 部分（#60）：Walker2d 安全持平，未达到显著提升门槛；HalfCheetah 方向性预测成立，但触发 F2。审核见 [notes/E4E5_interim_review.md](notes/E4E5_interim_review.md)。
