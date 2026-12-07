@@ -14,6 +14,9 @@ CADR_ORACLE_AGE_METHOD = "cadr_oracle_age"
 CADR_ORACLE_AGE_OFFSET_METHOD = "cadr_oracle_age_offset"
 P2B1_SERIES_PREFIX = "ablation_v2_p2b1_"
 E1_AGE_OFFSET_SERIES = "ablation_v2_e1_hopper"
+E6_AGE_OFFSET_SERIES = frozenset(
+    f"ablation_v2_e6_calibration_{task}" for task in ("hopper", "walker2d", "halfcheetah")
+)
 FIRST_ARRIVAL_OFFSET_START = "first_arrival"
 
 
@@ -43,8 +46,11 @@ def configured_oracle_age_offset(config: Mapping[str, Any]) -> int | None:
     offset = _validate_oracle_age_offset(config["oracle_age_offset"])
     series = config.get("experiment_series")
     if "oracle_age_offset_start" in config:
-        if config["oracle_age_offset_start"] != FIRST_ARRIVAL_OFFSET_START or series != E1_AGE_OFFSET_SERIES:
-            raise ValueError("oracle_age_offset_start='first_arrival' requires the dedicated E1 offset series")
+        if config["oracle_age_offset_start"] != FIRST_ARRIVAL_OFFSET_START or not (
+            series == E1_AGE_OFFSET_SERIES
+            or (isinstance(series, str) and series in E6_AGE_OFFSET_SERIES and offset in (-1, 0, 1))
+        ):
+            raise ValueError("oracle_age_offset_start='first_arrival' requires a dedicated E1 or E6 offset config")
     elif not isinstance(series, str) or not series.startswith(P2B1_SERIES_PREFIX) or series == P2B1_SERIES_PREFIX:
         raise ValueError(f"oracle_age_offset requires a dedicated {P2B1_SERIES_PREFIX}* series")
     if config.get("evaluation_methods") != [CADR_ORACLE_AGE_OFFSET_METHOD]:
