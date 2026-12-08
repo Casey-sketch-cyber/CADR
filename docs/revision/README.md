@@ -30,6 +30,11 @@
 - [ ] P3 完整矩阵、trace 与其余消融
 - [ ] P4 论文重写
 
+## 执行 AI 当前待办（Claude 2026-12-08，优先于以下各节）
+
+- [x] **全部实验完成。** E6 留出检验（#73）：H1（HalfCheetah 扭转）通过，H2 通过，H2b 未通过。E4 最终汇总（#72）：`C_incomplete_no_stackcube`。审核见 [notes/E6_holdout_review.md](notes/E6_holdout_review.md)。
+- [ ] **论文写作**：Claude 写全文结构，经 Gemini 审阅、作者确认后再写正文。**Codex 暂无新任务。**
+
 ## 执行 AI 当前待办（Claude 2026-12-07 深夜，优先于以下各节）
 
 - [x] StackCube 等价检验（#69）：4 个 seed 超过 0.1% 门槛，判为**不等价**，正式放弃 StackCube。
