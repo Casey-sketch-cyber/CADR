@@ -1,0 +1,136 @@
+{
+  "H1": {
+    "improves_over_fixed_alpha": true,
+    "legacy_upper_bound_nonnegative": true,
+    "passed": true
+  },
+  "H2": {
+    "improves_over_legacy": true,
+    "no_scenario_harm_triggered": true,
+    "passed": true
+  },
+  "H2b": {
+    "no_scenario_harm_triggered": true,
+    "passed": false,
+    "within_margin_of_fixed_alpha": false
+  },
+  "alpha_by_task": {
+    "halfcheetah": 0.4,
+    "hopper": 0.75,
+    "walker2d": 0.65
+  },
+  "execution_receipt_sha256": "bc52a0980af8ecd8666af08f68b1f05dd7ee7e7a623fbadd40ac9b78c7295666",
+  "git_commit": "f7a659fcc4c3025d1cca72a64b744a20adcff22a",
+  "manifest_sha256": "e37b92d75a08aa02ff1f36eee241125f1b9d27bb4ec365600fab225ea51e0174",
+  "new_episodes": 4680,
+  "phase": "holdout",
+  "schema_version": 1,
+  "source_tree_sha256": "94e5642d10213714ac62c71d75add0265f54188a64e3d9fa2f47b499fa8fb5b8",
+  "stage": "e6",
+  "status": "complete",
+  "tasks": {
+    "halfcheetah": {
+      "calibrated_alpha": 0.4,
+      "clean_bitwise_gate_passed": true,
+      "clean_return": 9845.845135342794,
+      "harm_margin": 295.37535406028377,
+      "harm_scenarios": [],
+      "identical_to_fixed_alpha": false,
+      "pooled_calibrated_contrasts": {
+        "full_hazard_12": {
+          "ci95_high": 341.36013852816507,
+          "ci95_low": -22.39106283890054,
+          "mean": 161.65242782169972,
+          "same_execution": false
+        },
+        "full_hazard_48": {
+          "ci95_high": 330.77211768131446,
+          "ci95_low": 27.79271443960194,
+          "mean": 176.8882827428784,
+          "same_execution": false
+        },
+        "in_order_age": {
+          "ci95_high": 764.755192796471,
+          "ci95_low": 450.7937484592688,
+          "mean": 608.6308642552538,
+          "same_execution": false
+        },
+        "upper_quantile_090": {
+          "ci95_high": 761.6810530443994,
+          "ci95_low": 485.04463960759114,
+          "mean": 621.6964054843127,
+          "same_execution": false
+        }
+      }
+    },
+    "hopper": {
+      "calibrated_alpha": 0.75,
+      "clean_bitwise_gate_passed": true,
+      "clean_return": 3376.1725051307576,
+      "harm_margin": 101.28517515392272,
+      "harm_scenarios": [],
+      "identical_to_fixed_alpha": false,
+      "pooled_calibrated_contrasts": {
+        "full_hazard_12": {
+          "ci95_high": 334.0653127700883,
+          "ci95_low": 123.64466441409306,
+          "mean": 228.33212274899972,
+          "same_execution": false
+        },
+        "full_hazard_48": {
+          "ci95_high": 411.3159983845676,
+          "ci95_low": 146.20440965813177,
+          "mean": 279.4371836651521,
+          "same_execution": false
+        },
+        "in_order_age": {
+          "ci95_high": 157.56319569592583,
+          "ci95_low": -212.77378152369707,
+          "mean": -17.145850132875903,
+          "same_execution": false
+        },
+        "upper_quantile_090": {
+          "ci95_high": 12.656179013335649,
+          "ci95_low": -210.05814500550815,
+          "mean": -97.24838681054578,
+          "same_execution": false
+        }
+      }
+    },
+    "walker2d": {
+      "calibrated_alpha": 0.65,
+      "clean_bitwise_gate_passed": true,
+      "clean_return": 6144.665876804878,
+      "harm_margin": 184.33997630414635,
+      "harm_scenarios": [],
+      "identical_to_fixed_alpha": false,
+      "pooled_calibrated_contrasts": {
+        "full_hazard_12": {
+          "ci95_high": 528.8916575671728,
+          "ci95_low": -430.71314108243837,
+          "mean": -1.392840635261706,
+          "same_execution": false
+        },
+        "full_hazard_48": {
+          "ci95_high": 561.0350288793267,
+          "ci95_low": 119.77983896562705,
+          "mean": 351.31469666459463,
+          "same_execution": false
+        },
+        "in_order_age": {
+          "ci95_high": 397.7734563898301,
+          "ci95_low": -155.7508609561504,
+          "mean": 90.62251059633451,
+          "same_execution": false
+        },
+        "upper_quantile_090": {
+          "ci95_high": 79.53125279082681,
+          "ci95_low": -452.9132383748932,
+          "mean": -181.74314224557278,
+          "same_execution": false
+        }
+      }
+    }
+  },
+  "upper_quantile_aliases": {}
+}
