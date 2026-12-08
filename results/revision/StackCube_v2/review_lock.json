@@ -1,0 +1,34 @@
+{
+  "checkpoints": {
+    "101": {
+      "bytes": 5556837,
+      "path": "runs/revision_v2_dp_dynamics_stackcube_seed101/dynamics_checkpoint.pt",
+      "sha256": "27d1f1f1f253ca50d39b8c142322248a954e5d94d31368c74e8c48390c99c501"
+    },
+    "102": {
+      "bytes": 5556901,
+      "path": "runs/revision_v2_dp_dynamics_stackcube_seed102/dynamics_checkpoint.pt",
+      "sha256": "7608a09c276fadb86cab41b772a624f47f28d01762cae6394876037dcb9edcce"
+    },
+    "103": {
+      "bytes": 5556837,
+      "path": "runs/revision_v2_dp_dynamics_stackcube_seed103/dynamics_checkpoint.pt",
+      "sha256": "ea1ce36ebdb8bc0ae3880121523e62df49ff24be5a158460f3400bb6dae29565"
+    },
+    "104": {
+      "bytes": 5556773,
+      "path": "runs/revision_v2_dp_dynamics_stackcube_seed104/dynamics_checkpoint.pt",
+      "sha256": "f93af750fa462b4f31d7a7c7fea792c13b8a5ec3089dcc13feb5876286f8ab11"
+    },
+    "105": {
+      "bytes": 5556901,
+      "path": "runs/revision_v2_dp_dynamics_stackcube_seed105/dynamics_checkpoint.pt",
+      "sha256": "822490a4c734251127e07aeeb9109e960175423e4692bde0a261294d3e912c26"
+    }
+  },
+  "retrain_summary_sha256": "474ccdec96a1948e41c4e67f0644f38af3e0bfd49b629e0d7da527b314c42462",
+  "reviewed_by": null,
+  "schema_version": 1,
+  "stage": "stackcube_v2_retrain",
+  "status": "awaiting_review"
+}
