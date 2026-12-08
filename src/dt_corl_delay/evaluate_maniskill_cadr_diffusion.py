@@ -17,13 +17,20 @@ from .dynamics import DeltaDynamicsEnsemble
 from .evaluation_methods import select_evaluation_methods
 from .maniskill_diffusion import (
     CadrDiffusionPolicyController,
+    FirstArrivalOracleAgeOffsetDiffusionPolicyController,
     OfficialDiffusionPolicyController,
     load_official_diffusion_agent,
     official_maniskill_source_provenance,
 )
 from .offline_data import load_offline_transitions
 from .matched_prior import matched_delay_priors
-from .oracle_age_eval import CADR_ORACLE_AGE_METHOD, include_cadr_oracle_age
+from .oracle_age_eval import (
+    CADR_ORACLE_AGE_METHOD,
+    CADR_ORACLE_AGE_OFFSET_METHOD,
+    FIRST_ARRIVAL_OFFSET_START,
+    configured_diffusion_oracle_age_offset,
+    include_cadr_oracle_age,
+)
 from .provenance import (
     file_input_provenance,
     package_source_provenance,
@@ -52,6 +59,7 @@ def run(
     resume: bool = False,
 ) -> dict[str, Any]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    oracle_age_offset = configured_diffusion_oracle_age_offset(config)
     matched_priors = matched_delay_priors(config)
     include_oracle = include_cadr_oracle_age(config)
     include_legacy_oracle = bool(config.get("include_oracle_upper_bound", False))
@@ -74,6 +82,10 @@ def run(
         available_methods += ("oracle_dp",)
     if include_oracle:
         available_methods += (CADR_ORACLE_AGE_METHOD,)
+    if oracle_age_offset is not None:
+        if matched_priors or simple_baseline:
+            raise ValueError("diffusion oracle age offset requires its own frozen evaluation config")
+        available_methods = (CADR_ORACLE_AGE_OFFSET_METHOD,)
     aliases = {"cadr": cadr_method_key}
     if quantile_method:
         aliases[quantile_method] = cadr_method_key
@@ -273,6 +285,20 @@ def run(
                 **common_evaluation_arguments,
             )
             _write_json(progress_path, {"evaluations": evaluations})
+        if (
+            oracle_age_offset is not None
+            and CADR_ORACLE_AGE_OFFSET_METHOD not in scenario_evaluations
+        ):
+            scenario_evaluations[CADR_ORACLE_AGE_OFFSET_METHOD] = evaluate_controller(
+                controller_factory=lambda: FirstArrivalOracleAgeOffsetDiffusionPolicyController(
+                    **cadr_controller_arguments,
+                    oracle_age_offset=oracle_age_offset,
+                ),
+                method=CADR_ORACLE_AGE_OFFSET_METHOD,
+                privileged_selected_age=True,
+                **common_evaluation_arguments,
+            )
+            _write_json(progress_path, {"evaluations": evaluations})
 
     clean = evaluations.get("clean_delay_0")
     clean_equivalence = None
@@ -335,6 +361,13 @@ def run(
         summary["evaluation_methods"] = list(selected_methods)
     if CADR_ORACLE_AGE_METHOD in selected_methods:
         summary["included_privileged_cadr_oracle_age"] = True
+    if oracle_age_offset is not None:
+        summary.update(
+            information_boundary="privileged_selected_age_evaluation_only",
+            included_privileged_cadr_oracle_age_offset=True,
+            oracle_age_offset=oracle_age_offset,
+            oracle_age_offset_start=FIRST_ARRIVAL_OFFSET_START,
+        )
     if fixed_horizons:
         summary["fixed_horizon_by_scenario"] = fixed_horizons
     _write_json(summary_path, summary)

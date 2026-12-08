@@ -22,6 +22,7 @@ from .controllers import (
     reconstruction_reliability,
     state_disagreement_components,
 )
+from .oracle_age_eval import CADR_ORACLE_AGE_METHOD, FirstArrivalOracleAgeOffsetMixin
 
 
 EXPECTED_MANISKILL_COMMIT = "a4a4f9272ad64b1564035874b605ceb687b63ed8"
@@ -476,3 +477,26 @@ class CadrDiffusionPolicyController(CadrController):
             }
         )
         return diagnostics
+
+
+class FirstArrivalOracleAgeOffsetDiffusionPolicyController(
+    FirstArrivalOracleAgeOffsetMixin, CadrDiffusionPolicyController,
+):
+    """Perturb the privileged age every step while retaining ordinary DP chunks."""
+
+    def __init__(self, *, oracle_age_offset: int, **controller_kwargs: Any) -> None:
+        if type(oracle_age_offset) is not int or oracle_age_offset not in (-1, 0, 1):
+            raise ValueError("diffusion oracle age offset must be an integer in {-1, 0, 1}")
+        self.oracle_age_offset = oracle_age_offset
+        super().__init__(age_source=CADR_ORACLE_AGE_METHOD, **controller_kwargs)
+
+    def act(self, policy_input: PolicyInput[np.ndarray], decision_step: int) -> np.ndarray:
+        if decision_step <= self._last_decision_step:
+            raise ValueError("decision steps must be strictly increasing")
+        true_age = self._oracle_age
+        if true_age is None:
+            raise RuntimeError("set_oracle_age must be called before every action")
+        if true_age > decision_step or true_age > len(self._actions):
+            raise ValueError("oracle age exceeds the executed action history")
+        self._oracle_age = self._apply_offset(true_age, decision_step)
+        return super().act(policy_input, decision_step)

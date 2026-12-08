@@ -17,8 +17,8 @@ from .controllers import DirectObservationController
 from .delay_process import build_delay_process
 from .oracle_age_eval import (
     CADR_ORACLE_AGE_OFFSET_METHOD,
-    FirstArrivalOracleAgeOffsetCadrController,
-    OracleAgeOffsetCadrController,
+    FirstArrivalOracleAgeOffsetMixin,
+    OracleAgeOffsetMixin,
 )
 
 
@@ -258,11 +258,11 @@ def evaluate_controller(
         )
         channel.reset(np.asarray(observation).copy())
         controller = controller_factory()
-        offset_controller = controller if isinstance(controller, OracleAgeOffsetCadrController) else None
+        offset_controller = controller if isinstance(controller, OracleAgeOffsetMixin) else None
         if use_offset_oracle != (offset_controller is not None):
             raise ValueError("cadr_oracle_age_offset requires its dedicated privileged controller and method label")
         first_arrival_controller = (
-            offset_controller if isinstance(offset_controller, FirstArrivalOracleAgeOffsetCadrController) else None
+            offset_controller if isinstance(offset_controller, FirstArrivalOracleAgeOffsetMixin) else None
         )
         if offset_controller is not None:
             gated = first_arrival_controller is not None
