@@ -33,7 +33,8 @@
 ## 执行 AI 当前待办（Claude 2026-12-08，优先于以下各节）
 
 - [x] **全部实验完成。** E6 留出检验（#73）：H1（HalfCheetah 扭转）通过，H2 通过，H2b 未通过。E4 最终汇总（#72）：`C_incomplete_no_stackcube`。审核见 [notes/E6_holdout_review.md](notes/E6_holdout_review.md)。
-- [ ] **论文写作**：Claude 写全文结构，经 Gemini 审阅、作者确认后再写正文。**Codex 暂无新任务。**
+- [ ] **StackCube 补充实验（作者决定 2026-12-08）**：只用重新生成的公开演示重训 StackCube 的 5 个动力学模型，其余任务的数据、模型和结论一律不动。按 E4 标准跑 StackCube，并加做 StackCube 的 E6。Gemini 先按 [GEMINI_STACKCUBE_V2_BRIEF.md](GEMINI_STACKCUBE_V2_BRIEF.md) 设计方案（分支 `gemini/stackcube-v2-design`）。**定稿前 Codex 不做 StackCube 的任何训练或评测。**
+- [ ] 论文写作：StackCube 补充实验完成后开始。
 
 ## 执行 AI 当前待办（Claude 2026-12-07 深夜，优先于以下各节）
 
