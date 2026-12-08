@@ -14,8 +14,9 @@ CADR_ORACLE_AGE_METHOD = "cadr_oracle_age"
 CADR_ORACLE_AGE_OFFSET_METHOD = "cadr_oracle_age_offset"
 P2B1_SERIES_PREFIX = "ablation_v2_p2b1_"
 E1_AGE_OFFSET_SERIES = "ablation_v2_e1_hopper"
+STACKCUBE_E6_AGE_OFFSET_SERIES = "ablation_v2_e6_calibration_stackcube"
 E6_AGE_OFFSET_SERIES = frozenset(
-    f"ablation_v2_e6_calibration_{task}" for task in ("hopper", "walker2d", "halfcheetah")
+    f"ablation_v2_e6_calibration_{task}" for task in ("hopper", "walker2d", "halfcheetah", "stackcube")
 )
 FIRST_ARRIVAL_OFFSET_START = "first_arrival"
 
@@ -60,6 +61,17 @@ def configured_oracle_age_offset(config: Mapping[str, Any]) -> int | None:
     return offset
 
 
+def configured_diffusion_oracle_age_offset(config: Mapping[str, Any]) -> int | None:
+    """Restrict the diffusion offset controller to the reviewed StackCube calibration."""
+    offset = configured_oracle_age_offset(config)
+    if offset is not None and (
+        config.get("experiment_series") != STACKCUBE_E6_AGE_OFFSET_SERIES
+        or config.get("age_decision_rule") == "upper_quantile"
+    ):
+        raise ValueError("diffusion oracle age offset requires the dedicated StackCube calibration")
+    return offset
+
+
 class OracleAgeCadrController(CadrController):
     """Privileged CADR comparator. Only the evaluator supplies the true age."""
 
@@ -96,22 +108,16 @@ class OracleAgeCadrController(CadrController):
         return probabilities, age, 0.0, True
 
 
-class OracleAgeOffsetCadrController(OracleAgeCadrController):
-    """Use a deliberately perturbed age for the privileged P2b-1 diagnostic."""
+class OracleAgeOffsetMixin:
+    """Share clipping and counters between privileged IQL and diffusion evaluation."""
 
-    def __init__(self, *, oracle_age_offset: int, **controller_kwargs: Any) -> None:
-        self.oracle_age_offset = _validate_oracle_age_offset(oracle_age_offset)
-        super().__init__(**controller_kwargs)
+    oracle_age_offset: int
 
     def reset(self, initial_observation: np.ndarray) -> None:
         super().reset(initial_observation)
         self._offset_decisions = 0
         self._effective_offset_sum = 0
         self._fully_clipped_steps = 0
-
-    def _selected_age_for_decision(self, decision_step: int) -> int:
-        true_age = super()._selected_age_for_decision(decision_step)
-        return self._apply_offset(true_age, decision_step)
 
     def _apply_offset(self, true_age: int, decision_step: int) -> int:
         selected_age = min(min(decision_step, self.max_delay), max(0, true_age + self.oracle_age_offset))
@@ -128,7 +134,7 @@ class OracleAgeOffsetCadrController(OracleAgeCadrController):
         return self._offset_decisions, self._effective_offset_sum, self._fully_clipped_steps
 
 
-class FirstArrivalOracleAgeOffsetCadrController(OracleAgeOffsetCadrController):
+class FirstArrivalOracleAgeOffsetMixin(OracleAgeOffsetMixin):
     """Begin the privileged age offset at the first actual packet arrival."""
 
     def reset(self, initial_observation: np.ndarray) -> None:
@@ -152,3 +158,19 @@ class FirstArrivalOracleAgeOffsetCadrController(OracleAgeOffsetCadrController):
             return super()._apply_offset(true_age, decision_step)
         self.offset_gated_off_steps += 1
         return true_age
+
+
+class OracleAgeOffsetCadrController(OracleAgeOffsetMixin, OracleAgeCadrController):
+    """Use a deliberately perturbed age for the privileged P2b-1 diagnostic."""
+
+    def __init__(self, *, oracle_age_offset: int, **controller_kwargs: Any) -> None:
+        self.oracle_age_offset = _validate_oracle_age_offset(oracle_age_offset)
+        super().__init__(**controller_kwargs)
+
+    def _selected_age_for_decision(self, decision_step: int) -> int:
+        true_age = super()._selected_age_for_decision(decision_step)
+        return self._apply_offset(true_age, decision_step)
+
+
+class FirstArrivalOracleAgeOffsetCadrController(FirstArrivalOracleAgeOffsetMixin, OracleAgeOffsetCadrController):
+    """Evaluate an IQL oracle offset from the first actual packet arrival."""
