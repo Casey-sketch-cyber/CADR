@@ -1,0 +1,83 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261124,
+    "unit": "training_seed_then_episode_pair"
+  },
+  "execution_receipt_sha256": "28987449638892444e3433a42fd4c9f68bdd03f52d89bf0f22a2c670791134d0",
+  "files": {
+    "absolute.csv": "3a99f17819edbac2ddfac5f580d66d18a66daf4392f8fee8c3ae780c788c38de",
+    "calibration.json": "c7e088bbb0b96c9ad7460682519d5ed1782a802c4cdd8578ec10355f6d4f4763",
+    "offset_diagnostics.csv": "74fc7ca0688196079d0f6e87a3acc7dd887b45c34f62d523a0624f7f61308ca8",
+    "paired.csv": "9d6a55723a908698630158c76668abdc569158b4c34518efa3288c27da423b9a",
+    "report.md": "dc6be09b118dc531b6916fcad9660b74c3d9c6182087eb4b99aba7820fe7d3f8",
+    "scene_costs.csv": "93d49f4bd0204f456c218bf03d27f52fbc16efe3baffd4a55b331095ef1edaee"
+  },
+  "git_commit": "f846045687aa9b015316d729d14746510a4dacdd",
+  "gpu": {
+    "driver_version": "580.82.07",
+    "memory.total": "15360",
+    "name": "Tesla T4"
+  },
+  "hardware_preflight": {
+    "episodes": 2,
+    "field_equal": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    },
+    "reference_summary_sha256": "975be1fa4db0d8c47509396584dbe8a996bf61bce4d94d07d280e65c57ece6d9",
+    "status": "passed",
+    "summary_sha256": "65de74fcf769be6956337d1317daeda0e40bc3fc7f29cbe994c766a56239287b"
+  },
+  "manifest_sha256": "2c07bad949261c623f761cff197726ff137c2a9c8e356fd52b24fa87e8bf03f3",
+  "new_episodes": 240,
+  "official_maniskill_source": {
+    "commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8",
+    "file_sha256": {
+      "examples/baselines/diffusion_policy/diffusion_policy/conditional_unet1d.py": "96b81b1a0df65f1be566026ce2f15905cd24bead8b9c191973b046786d63d80f",
+      "examples/baselines/diffusion_policy/diffusion_policy/evaluate.py": "9190ca02fa8cc022e8785267662352ecc699ffe3667a461ac972303d45cf96ee",
+      "examples/baselines/diffusion_policy/train.py": "1581bfe47184940c58143957ff0a3a284b40b86dcd5c3733aa592f75b47393a1",
+      "scripts/data_generation/replay_for_il_baselines.sh": "25a53442b1a1e8314383abb022f9de41ef432cecfb9738e8c8dca339444bd0c4"
+    },
+    "repository": "https://github.com/haosulab/ManiSkill.git",
+    "tag": "v3.0.1"
+  },
+  "package_versions": {
+    "gymnasium": "0.29.1",
+    "h5py": "3.16.0",
+    "mani-skill": "3.0.1",
+    "numpy": "2.3.2",
+    "python": "3.12.15",
+    "sapien": "3.0.3",
+    "torch": "2.8.0+cu128"
+  },
+  "retrain_lock_sha256": "6ced0f973099ab6fee2d1bd02bb7af9b3ea5007d249f79bbe917abf5ddab1dd7",
+  "schema_version": 1,
+  "source_tree_sha256": "27b1391982f6f8c763db0c04d99d15d8ab39fa84379da4a8d9fc20182f14cda2",
+  "stage": "stackcube_v2_e6_calibration",
+  "status": "complete",
+  "task_preflights": {
+    "stackcube": {
+      "episodes_per_trial": 2,
+      "field_equal": {
+        "episode_lengths": true,
+        "episode_seeds": true,
+        "episode_success_steps": true,
+        "returns": true,
+        "success_occupancies": true,
+        "successes": true,
+        "successes_at_end": true
+      },
+      "scenario": "fixed_delay_2",
+      "status": "passed",
+      "trial_summary_sha256": {
+        "stackcube_seed101_offset_neg1_task_preflight_repeat_1": "19a770105527b4e38320ea5794fa6cfcf1c2741f72db6624a23deec04e005349",
+        "stackcube_seed101_offset_neg1_task_preflight_repeat_2": "c1118820a9f0a4d0521fc7046dd37aaaa86f4875e19d687fbccfc3efebf9f33e"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "alpha": 0.5,
+  "calibration_sha256": "c7e088bbb0b96c9ad7460682519d5ed1782a802c4cdd8578ec10355f6d4f4763",
+  "execution_receipt_sha256": "28987449638892444e3433a42fd4c9f68bdd03f52d89bf0f22a2c670791134d0",
+  "git_commit": "f846045687aa9b015316d729d14746510a4dacdd",
+  "manifest_sha256": "2c07bad949261c623f761cff197726ff137c2a9c8e356fd52b24fa87e8bf03f3",
+  "retrain_lock_sha256": "6ced0f973099ab6fee2d1bd02bb7af9b3ea5007d249f79bbe917abf5ddab1dd7",
+  "reviewed_by": null,
+  "schema_version": 1,
+  "source_tree_sha256": "27b1391982f6f8c763db0c04d99d15d8ab39fa84379da4a8d9fc20182f14cda2",
+  "stage": "stackcube_v2_e6_calibration",
+  "status": "pending_review"
+}

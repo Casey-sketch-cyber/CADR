@@ -1,0 +1,109 @@
+{
+  "SC-E6-H0": {
+    "endpoint": "calibrated_alpha_point_estimate",
+    "lower_exclusive": 0.4,
+    "passed": true,
+    "upper_inclusive": 0.75
+  },
+  "alpha": 0.5,
+  "cost_ratio": 0.5090439276485789,
+  "endpoint": "mean_success_occupancy",
+  "eval_seed": 51000007,
+  "execution_receipt_sha256": "28987449638892444e3433a42fd4c9f68bdd03f52d89bf0f22a2c670791134d0",
+  "git_commit": "f846045687aa9b015316d729d14746510a4dacdd",
+  "manifest_sha256": "2c07bad949261c623f761cff197726ff137c2a9c8e356fd52b24fa87e8bf03f3",
+  "mean_over_cost_pp": 13.0625,
+  "mean_under_cost_pp": 13.54375,
+  "new_episodes": 240,
+  "retrain_lock_sha256": "6ced0f973099ab6fee2d1bd02bb7af9b3ea5007d249f79bbe917abf5ddab1dd7",
+  "scenarios": [
+    "fixed_delay_2",
+    "fixed_delay_4"
+  ],
+  "scenes": {
+    "fixed_delay_2": {
+      "costs": {
+        "over": {
+          "ci95_high_pp": 20.512812499999995,
+          "ci95_low_pp": 2.6746875,
+          "cost_pp": 11.8,
+          "raw_cost_pp": 11.8,
+          "realized_offset_magnitude": 1.0
+        },
+        "under": {
+          "ci95_high_pp": 24.4875,
+          "ci95_low_pp": 1.5875,
+          "cost_pp": 13.05,
+          "raw_cost_pp": 13.05,
+          "realized_offset_magnitude": 1.0
+        }
+      },
+      "occupancy_by_offset_pp": {
+        "-1": 16.575,
+        "0": 29.625,
+        "1": 17.825
+      },
+      "offset_diagnostics": {
+        "-1": {
+          "fully_clipped_fraction": 0.0,
+          "mean_applied_offset": -1.0
+        },
+        "0": {
+          "fully_clipped_fraction": 0.0,
+          "mean_applied_offset": 0.0
+        },
+        "1": {
+          "fully_clipped_fraction": 0.0,
+          "mean_applied_offset": 1.0
+        }
+      }
+    },
+    "fixed_delay_4": {
+      "costs": {
+        "over": {
+          "ci95_high_pp": 25.475,
+          "ci95_low_pp": 2.35,
+          "cost_pp": 14.325,
+          "raw_cost_pp": 14.325,
+          "realized_offset_magnitude": 1.0
+        },
+        "under": {
+          "ci95_high_pp": 25.288437499999986,
+          "ci95_low_pp": 2.5368750000000007,
+          "cost_pp": 14.0375,
+          "raw_cost_pp": 14.0375,
+          "realized_offset_magnitude": 1.0
+        }
+      },
+      "occupancy_by_offset_pp": {
+        "-1": 16.625,
+        "0": 30.6625,
+        "1": 16.3375
+      },
+      "offset_diagnostics": {
+        "-1": {
+          "fully_clipped_fraction": 0.0,
+          "mean_applied_offset": -1.0
+        },
+        "0": {
+          "fully_clipped_fraction": 0.0,
+          "mean_applied_offset": 0.0
+        },
+        "1": {
+          "fully_clipped_fraction": 0.0,
+          "mean_applied_offset": 1.0
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_tree_sha256": "27b1391982f6f8c763db0c04d99d15d8ab39fa84379da4a8d9fc20182f14cda2",
+  "stage": "stackcube_v2_e6_calibration",
+  "status": "complete",
+  "training_seeds": [
+    101,
+    102
+  ],
+  "unit": "pp",
+  "zero_cost_fallback": false
+}

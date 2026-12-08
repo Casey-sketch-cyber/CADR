@@ -1,0 +1,19 @@
+task,scenario,endpoint,unit,training_seeds,episodes_per_seed,privileged,offset,training_seed,decision_steps,offset_eligible_steps,offset_gated_off_steps,effective_offset_sum,fully_clipped_steps,mean_applied_offset,fully_clipped_fraction
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,-1,101,4000,3940,60,-3940,0,-1.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,-1,102,4000,3940,60,-3940,0,-1.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,-1,pooled,8000,7880,120,-7880,0,-1.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,0,101,4000,3940,60,0,0,0.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,0,102,4000,3940,60,0,0,0.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,0,pooled,8000,7880,120,0,0,0.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,1,101,4000,3940,60,3940,0,1.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,1,102,4000,3940,60,3940,0,1.0,0.0
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,1,pooled,8000,7880,120,7880,0,1.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,-1,101,4000,3900,100,-3900,0,-1.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,-1,102,4000,3900,100,-3900,0,-1.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,-1,pooled,8000,7800,200,-7800,0,-1.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,0,101,4000,3900,100,0,0,0.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,0,102,4000,3900,100,0,0,0.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,0,pooled,8000,7800,200,0,0,0.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,1,101,4000,3900,100,3900,0,1.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,1,102,4000,3900,100,3900,0,1.0,0.0
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,1,pooled,8000,7800,200,7800,0,1.0,0.0
