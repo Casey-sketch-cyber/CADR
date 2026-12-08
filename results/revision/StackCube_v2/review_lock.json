@@ -27,8 +27,8 @@
     }
   },
   "retrain_summary_sha256": "474ccdec96a1948e41c4e67f0644f38af3e0bfd49b629e0d7da527b314c42462",
-  "reviewed_by": null,
+  "reviewed_by": "Claude",
   "schema_version": 1,
   "stage": "stackcube_v2_retrain",
-  "status": "awaiting_review"
+  "status": "reviewed"
 }
