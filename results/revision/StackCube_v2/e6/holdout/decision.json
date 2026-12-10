@@ -1,0 +1,91 @@
+{
+  "SC-E6-H1": {
+    "conditions": {
+      "clean_bitwise_gate": true,
+      "no_harm_all_four_scenarios": true,
+      "noninferior_to_fixed_090": false,
+      "superior_to_full_hazard_24": true
+    },
+    "passed": false
+  },
+  "SC-E6-H2": {
+    "passed": false,
+    "status": "tested"
+  },
+  "alpha": 0.5,
+  "calibrated_minus_fixed_090": {
+    "ci95_high": 2.044513888888888,
+    "ci95_low": -5.605625000000001,
+    "mean": -1.8138888888888887
+  },
+  "calibrated_minus_full_hazard_24": {
+    "ci95_high": 5.947291666666666,
+    "ci95_low": 0.18583333333333335,
+    "mean": 3.0055555555555555
+  },
+  "clean_checks": {
+    "103": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "episode_success_steps": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    },
+    "104": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "episode_success_steps": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    },
+    "105": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "episode_success_steps": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    }
+  },
+  "endpoint": "mean_success_occupancy",
+  "eval_seed": 61000007,
+  "harm_scenarios": [],
+  "margin_pp": 3.0,
+  "new_episodes": 1260,
+  "per_scenario_safety": {
+    "clean_delay_0": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "mean": 0.0
+    },
+    "markov_switching": {
+      "ci95_high": 3.125,
+      "ci95_low": -7.416666666666667,
+      "mean": -2.2750000000000004
+    },
+    "ood_changepoint": {
+      "ci95_high": 5.117083333333327,
+      "ci95_low": -12.825208333333332,
+      "mean": -4.15
+    },
+    "ood_drifting": {
+      "ci95_high": 11.333333333333334,
+      "ci95_low": -2.0335416666666664,
+      "mean": 4.566666666666666
+    }
+  },
+  "schema_version": 1,
+  "stage": "stackcube_v2_e6_holdout",
+  "training_seeds": [
+    103,
+    104,
+    105
+  ],
+  "unit": "pp",
+  "upper_quantile_aliases": {}
+}

@@ -1,0 +1,112 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261124,
+    "unit": "training_seed_then_episode_pair"
+  },
+  "calibration_lock_sha256": "2648e77cae73bb7f2cbf107e7e8b00e3855a6d278a0754f6935d3d8d89602600",
+  "clean_checks": {
+    "103": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "episode_success_steps": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    },
+    "104": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "episode_success_steps": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    },
+    "105": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "episode_success_steps": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    }
+  },
+  "execution_receipt_sha256": "5f9b7b2e9bca966b7b88f8ae8f633912193074687625b3061c0f0743dca90c62",
+  "files": {
+    "absolute.csv": "4b0a0080374832f5d71950dd202b4b2ea14439be01750ce5e5c86fbdf5d74ee9",
+    "decision.json": "6c308becb176d1c35edd3d290b07374a499f405d39b16de68e84a466f71ec07d",
+    "paired.csv": "2255046c8ede449da76c49db68f2f1cb454f9f2b2b352641361b0fdf06b4b08a",
+    "pooled.csv": "7cda2ff1baf77299ef35f449b9edf9013808f885b565d0add32ced3711ff3e33",
+    "report.md": "4d4b1b886f6a379efaa8e7edbfe35d4d1998b3a0072f787928924a06ec575c65"
+  },
+  "git_commit": "701eaaefccb16b3f953c9214c237ad5da20d5db3",
+  "gpu": {
+    "driver_version": "580.82.07",
+    "memory.total": "15360",
+    "name": "Tesla T4"
+  },
+  "hardware_preflight": {
+    "episodes": 2,
+    "field_equal": {
+      "episode_lengths": true,
+      "episode_seeds": true,
+      "returns": true,
+      "success_occupancies": true,
+      "successes": true,
+      "successes_at_end": true
+    },
+    "reference_summary_sha256": "975be1fa4db0d8c47509396584dbe8a996bf61bce4d94d07d280e65c57ece6d9",
+    "status": "passed",
+    "summary_sha256": "501ffd09e4da4ffd2e533db986073c02b8e532e8d338dd7af0b452578d206e51"
+  },
+  "manifest_sha256": "68fd8d2b9fbf9b0056f0da7a341fc82de27b94c4224f48c4f4efee098058b431",
+  "new_episodes": 1260,
+  "official_maniskill_source": {
+    "commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8",
+    "file_sha256": {
+      "examples/baselines/diffusion_policy/diffusion_policy/conditional_unet1d.py": "96b81b1a0df65f1be566026ce2f15905cd24bead8b9c191973b046786d63d80f",
+      "examples/baselines/diffusion_policy/diffusion_policy/evaluate.py": "9190ca02fa8cc022e8785267662352ecc699ffe3667a461ac972303d45cf96ee",
+      "examples/baselines/diffusion_policy/train.py": "1581bfe47184940c58143957ff0a3a284b40b86dcd5c3733aa592f75b47393a1",
+      "scripts/data_generation/replay_for_il_baselines.sh": "25a53442b1a1e8314383abb022f9de41ef432cecfb9738e8c8dca339444bd0c4"
+    },
+    "repository": "https://github.com/haosulab/ManiSkill.git",
+    "tag": "v3.0.1"
+  },
+  "package_versions": {
+    "gymnasium": "0.29.1",
+    "h5py": "3.16.0",
+    "mani-skill": "3.0.1",
+    "numpy": "2.3.2",
+    "python": "3.12.15",
+    "sapien": "3.0.3",
+    "torch": "2.8.0+cu128"
+  },
+  "retrain_lock_sha256": "6ced0f973099ab6fee2d1bd02bb7af9b3ea5007d249f79bbe917abf5ddab1dd7",
+  "schema_version": 1,
+  "source_tree_sha256": "27b1391982f6f8c763db0c04d99d15d8ab39fa84379da4a8d9fc20182f14cda2",
+  "stage": "stackcube_v2_e6_holdout",
+  "status": "complete",
+  "task_preflights": {
+    "stackcube": {
+      "episodes_per_trial": 2,
+      "field_equal": {
+        "episode_lengths": true,
+        "episode_seeds": true,
+        "episode_success_steps": true,
+        "returns": true,
+        "success_occupancies": true,
+        "successes": true,
+        "successes_at_end": true
+      },
+      "scenario": "clean_delay_0",
+      "status": "passed",
+      "trial_summary_sha256": {
+        "stackcube_seed103_direct_clean_task_preflight_repeat_1": "fa2c4223832005964ca06c88e32d03df3f6ffc6502095d2302cb9cfc3f39638e",
+        "stackcube_seed103_direct_clean_task_preflight_repeat_2": "f8940243582e63a407e047df4f17e7af18d73494a24703917b6ac0f00c2b051d"
+      }
+    }
+  }
+}
