@@ -35,7 +35,9 @@
 - [x] **全部实验完成。** E6 留出检验（#73）：H1（HalfCheetah 扭转）通过，H2 通过，H2b 未通过。E4 最终汇总（#72）：`C_incomplete_no_stackcube`。审核见 [notes/E6_holdout_review.md](notes/E6_holdout_review.md)。
 - [x] Gemini StackCube 补充实验设计（#77）已核对，定稿见 [notes/StackCube_v2_final_plan.md](notes/StackCube_v2_final_plan.md)。
 - [x] 第 1 步重训（#81）通过，新动力学模型已锁定，锁文件 SHA-256 为 `6ced0f97…`，见定稿第 6 节。
-- [ ] **Codex 执行 StackCube 补充实验**：先做第 1 步重训（`codex/stackcube-v2-retrain`），审核锁定后，第 2 步主实验与第 3 步 E6 校准可以并行，第 4 步留出检验等 α̂ 锁定后再做。每步先交实现 PR，经 Claude 审核后再运行。
+- [x] 第 2 步主实验（#86）：`SC_safe_parity`。第 3 步校准（#85）：**锁定 α̂_StackCube = 0.50**，SC-E6-H0 成立。详见定稿第 7 节。
+- [ ] **Codex 运行第 4 步 StackCube E6 留出检验**（1,260 回合）。
+- [ ] ~~旧条目~~ **Codex 执行 StackCube 补充实验**：先做第 1 步重训（`codex/stackcube-v2-retrain`），审核锁定后，第 2 步主实验与第 3 步 E6 校准可以并行，第 4 步留出检验等 α̂ 锁定后再做。每步先交实现 PR，经 Claude 审核后再运行。
 - [ ] 论文写作：StackCube 补充实验完成后开始，**必须遵循作者的写作规范仓库 https://github.com/Casey-sketch-cyber/paperwrite**。实验阶段不讨论论文表述。
 
 ## 执行 AI 当前待办（Claude 2026-12-07 深夜，优先于以下各节）
