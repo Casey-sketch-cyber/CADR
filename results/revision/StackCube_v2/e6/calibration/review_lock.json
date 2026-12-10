@@ -5,9 +5,9 @@
   "git_commit": "f846045687aa9b015316d729d14746510a4dacdd",
   "manifest_sha256": "2c07bad949261c623f761cff197726ff137c2a9c8e356fd52b24fa87e8bf03f3",
   "retrain_lock_sha256": "6ced0f973099ab6fee2d1bd02bb7af9b3ea5007d249f79bbe917abf5ddab1dd7",
-  "reviewed_by": null,
+  "reviewed_by": "Claude",
   "schema_version": 1,
   "source_tree_sha256": "27b1391982f6f8c763db0c04d99d15d8ab39fa84379da4a8d9fc20182f14cda2",
   "stage": "stackcube_v2_e6_calibration",
-  "status": "pending_review"
+  "status": "reviewed"
 }
