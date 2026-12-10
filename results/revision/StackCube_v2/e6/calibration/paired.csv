@@ -1,0 +1,7 @@
+task,scenario,endpoint,unit,training_seeds,episodes_per_seed,privileged,offset_left,offset_right,mean,ci95_low,ci95_high
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,0,-1,13.05,1.5875,24.4875
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,0,1,11.8,2.6746875,20.512812499999995
+stackcube,fixed_delay_2,mean_success_occupancy,pp,101 102,20,True,-1,1,-1.25,-12.9375,10.4875
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,0,-1,14.0375,2.5368750000000007,25.288437499999986
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,0,1,14.325,2.35,25.475
+stackcube,fixed_delay_4,mean_success_occupancy,pp,101 102,20,True,-1,1,0.2875,-15.1503125,15.950312499999995
