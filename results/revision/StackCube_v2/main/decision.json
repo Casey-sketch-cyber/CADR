@@ -1,0 +1,56 @@
+{
+  "SC-F1": {
+    "harm_scenarios": [],
+    "margin_pp": 3.0,
+    "tested_scenarios": [
+      "fixed_delay_4",
+      "markov_switching",
+      "ood_changepoint",
+      "ood_drifting"
+    ],
+    "triggered": false,
+    "unmeasured_in_order_scenarios": [
+      "clean_delay_0"
+    ]
+  },
+  "SC-F2": {
+    "triggered": false,
+    "upper_quantile_minus_legacy_pooled": {
+      "ci95_high": 6.533333333333332,
+      "ci95_low": -2.4966666666666666,
+      "mean": 2.0566666666666666
+    }
+  },
+  "SC-F3": {
+    "clean_direct_bitwise_equal": true,
+    "triggered": false
+  },
+  "SC-H1": {
+    "fwer_bound": 0.0375,
+    "passed": false,
+    "positive_scenarios": [
+      "ood_changepoint"
+    ],
+    "priority_scenarios": [
+      "markov_switching",
+      "ood_changepoint",
+      "ood_drifting"
+    ],
+    "required_positive": 2,
+    "safety_gate_passed": true
+  },
+  "SC-H2": {
+    "nominal_level": 0.05,
+    "passed": false,
+    "positive_scenarios": [],
+    "priority_scenarios": [
+      "markov_switching",
+      "ood_changepoint",
+      "ood_drifting"
+    ],
+    "required_positive": 2
+  },
+  "classification": "SC_safe_parity",
+  "primary_endpoint": "mean_success_occupancy",
+  "unit": "pp"
+}
