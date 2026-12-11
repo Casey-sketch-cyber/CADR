@@ -1,0 +1,11 @@
+task,method,baseline,endpoint,unit,scenarios,scenario_weight,seed_count,episodes_per_seed,mean,ci95_low,ci95_high
+stackcube,upper_quantile_calibrated,upper_quantile_090,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,-1.8138888888888887,-5.605625000000001,2.044513888888888
+stackcube,upper_quantile_calibrated,full_hazard_12,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,1.2416666666666671,-1.5111805555555557,4.158333333333334
+stackcube,upper_quantile_calibrated,full_hazard_24,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,3.0055555555555555,0.18583333333333335,5.947291666666666
+stackcube,upper_quantile_calibrated,in_order_age,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,-0.6194444444444446,-4.833333333333332,3.777916666666664
+stackcube,upper_quantile_090,full_hazard_12,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,3.0555555555555554,-0.40284722222222225,6.54451388888889
+stackcube,upper_quantile_090,full_hazard_24,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,4.819444444444445,1.652777777777778,7.952916666666665
+stackcube,upper_quantile_090,in_order_age,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,1.1944444444444444,-0.46951388888888923,2.897291666666665
+stackcube,full_hazard_12,full_hazard_24,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,1.7638888888888888,0.4804861111111111,3.266736111111111
+stackcube,full_hazard_12,in_order_age,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,-1.861111111111111,-6.025069444444445,2.430624999999999
+stackcube,full_hazard_24,in_order_age,mean_success_occupancy,pp,markov_switching|ood_changepoint|ood_drifting,0.3333333333333333,3,20,-3.625000000000001,-7.280625000000001,0.10840277777777663
