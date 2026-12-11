@@ -37,7 +37,7 @@
 - [x] 第 1 步重训（#81）通过，新动力学模型已锁定，锁文件 SHA-256 为 `6ced0f97…`，见定稿第 6 节。
 - [x] 第 2 步主实验（#86）：`SC_safe_parity`。第 3 步校准（#85）：**锁定 α̂_StackCube = 0.50**，SC-E6-H0 成立。详见定稿第 7 节。
 - [x] 第 4 步 StackCube E6 留出检验（#88）：SC-E6-H1、SC-E6-H2 均未通过；uq(0.50) 和 uq(0.90) 都显著优于 full_hazard(24)。**所有实验全部完成**，四任务 E6 汇总见定稿第 8 节。
-- [ ] **下一步：论文写作**（遵循 paperwrite 规范）。Codex 暂无任务。
+- [ ] **论文写作（作者决定由 Gemini 执笔，Claude 审核）**：按 [GEMINI_PAPER_BRIEF.md](GEMINI_PAPER_BRIEF.md) 执行。第 1 步完成 `docs/PAPER_STORY.md` 和 `paper/references.bib`（分支 `gemini/paper-story`）。Codex 暂无任务。
 - [ ] ~~旧条目~~ **Codex 执行 StackCube 补充实验**：先做第 1 步重训（`codex/stackcube-v2-retrain`），审核锁定后，第 2 步主实验与第 3 步 E6 校准可以并行，第 4 步留出检验等 α̂ 锁定后再做。每步先交实现 PR，经 Claude 审核后再运行。
 - [ ] 论文写作：StackCube 补充实验完成后开始，**必须遵循作者的写作规范仓库 https://github.com/Casey-sketch-cyber/paperwrite**。实验阶段不讨论论文表述。
 
