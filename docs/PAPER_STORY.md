@@ -8,20 +8,20 @@
 
 ---
 
-## 0. Target Venue Specification (*Applied Intelligence*, Springer)
+## 0. Target Venue Specification (*Arabian Journal for Science and Engineering*, Springer)
 
-经核对 Springer *Applied Intelligence*（Journal ID `10489`，ISSN `0924-669X`，中科院 3 区，混合非强制 OA）官方投稿指南（`https://link.springer.com/journal/10489/submission-guidelines`），本文采用以下投稿规格：
+经核对 Springer *Arabian Journal for Science and Engineering*（AJSE，Journal ID `13369`，ISSN `2193-567X` / `2191-4281`，中科院 3 区，SCIE 混合非强制 OA）官方投稿指南与 Springer Nature 官方 LaTeX 模板（v12 / `sn-jnl.cls` Version 3.1 Dec 2024），本文采用以下投稿规格：
 
-| 规格项 | *Applied Intelligence* 要求 | 本文执行口径 |
+| 规格项 | *Arabian Journal for Science and Engineering* 要求 | 本文执行口径 |
 |---|---|---|
-| **LaTeX 模板** | Springer Nature LaTeX 模板（`sn-jnl.cls`），提交全部可编辑源文件（`.tex`、`.bib`、矢量图） | 阶段 2 先写 `paper/manuscript.md`，定稿后再转 Springer LaTeX |
-| **结构** | 标准期刊论文结构：Abstract → Keywords → Introduction → Related Work → Methods → Experiments / Results → Discussion & Limitations → Conclusion → Declarations → References → Appendix/Supplement | 按 SKILL 第 1 节顺序执笔，结果节采用“结论式小标题” |
-| **摘要（Abstract）** | **150–250 词**，单段自洽，不含未定义缩写与参考文献 | 控制在 **200–230 词**，按 SKILL 通俗摘要规范，至多 ~6 个关键数字，不用内部符号 |
-| **关键词（Keywords）** | **4–6 个**，紧接摘要之后 | 5 个精准关键词（见 §3） |
-| **Highlights** | 该刊不强制要求 Highlights | 不单列 Highlights，聚焦摘要与图文清晰度 |
-| **正文篇幅** | 无硬性页数上限，强调紧凑与可读性 | 遵循 SKILL §8 可读性预算：平均句长 $\le 25$ 词，$>35$ 词句子 $<5\%$（上限 $\le 15\%$），Results/Discussion 术语标签 $\le 2$/百词，Results 数字 $\le 8\text{–}12$/百词 |
-| **参考文献格式** | Springer 数字方括号顺序引用（`[1]`、`[2, 3]`，`sn-basic` / Springer numeric） | 全部来自核实后的 `paper/references.bib`（当前 37 条） |
-| **强制声明（Declarations）** | 参考文献前无编号列出：*Funding*、*Competing Interests*、*Data Availability*（及 *Code Availability*）、*Author Contributions* | 在正文末尾预留完整声明占位 |
+| **LaTeX 模板** | Springer Nature 官方模板 `\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}`，单文件 `.tex` 提交（不使用 `\input` 拆分），配套 `sn-jnl.cls`、`sn-mathphys-num.bst` 与 `.bib` | 直接在 `paper/manuscript.tex` 中撰写完整可编译 LaTeX，主文保持干净（中文提纲、角色标注与对抗自审放在独立审阅文档 `paper/REVIEW_NOTES.md`） |
+| **结构** | 标准工程与计算机科学期刊结构：Abstract → Keywords → Introduction → Related Work → Problem Formulation and Method → Experiments and Results → Discussion and Limitations → Conclusion → Declarations → Appendices → References | 按 SKILL 第 1 节顺序规划并定稿，Results 小节采用结论式小标题 |
+| **摘要（Abstract）** | **150–250 词**，单段自洽，不含未定义缩写、公式编号与参考文献 | 控制在 **200–230 词**，遵循 SKILL §4 通俗摘要规范，至多 ~6 个关键数字，不用内部符号 |
+| **关键词（Keywords）** | **4–6 个**，通过 `\keywords{...}` 声明 | 5 个精准关键词（见 §3） |
+| **Highlights** | AJSE 不强制要求 Highlights | 不单列 Highlights，聚焦摘要与图文清晰度 |
+| **正文篇幅与可读性** | 无硬性页数上限，强调工程严谨性与可读性 | 遵循 SKILL §8 可读性预算：平均句长 $\le 25$ 词（目标 20–23），$>35$ 词句子 $<5\%$（上限 $\le 15\%$），Results/Discussion 术语标签 $\le 2$/百词，Results 数字 $\le 8\text{–}12$/百词 |
+| **参考文献格式** | Springer Math & Physical Sciences 数字方括号顺序引用（`sn-mathphys-num.bst`，`[1]`、`[2, 3]`） | 全部来自核实后的 `paper/references.bib`（37 条，兼容 `doi`、`eprint`、`archivePrefix`） |
+| **强制声明（Declarations）** | 参考文献前无编号 `\section*{Declarations}` 列出：*Funding*、*Conflict of interest / Competing interests*、*Ethics approval and consent to participate*、*Consent for publication*、*Data availability*、*Materials availability*、*Code availability*、*Author contribution*（不适用项写 `Not applicable`） | 在 `paper/manuscript.tex` 末尾按 `sn-jnl` 模板完整列出全部 8 项声明 |
 
 ---
 
@@ -37,8 +37,8 @@
    We replace posterior averaging with a single-age **upper-quantile age decision rule** coupled with a fast-decaying discrete-hazard posterior: rather than blending actions across ages, the controller rolls forward from one conservative age chosen at the $\alpha$-quantile of the feasible posterior—generalizing the classical Smith-predictor "err on the older side" heuristic (`\cite{hocken1983mismatch,georges2006upper}`) via asymmetric decision theory (`\cite{gneiting2011quantiles}`), unifying the in-order arrival fallback at $\alpha = 1$, and setting $\alpha$ from the task's local under- versus over-estimation cost ratio.
    *(中文核心：用“快遗忘离散风险率后验 + 单年龄上分位数决策”替代后验动作平均，将经典 Smith 预估器“宁旧勿新”的经验推广到隐藏年龄与冻结学习型策略，以 $\alpha=1$ 统一按顺序到达基线，并用局部代价比确定 $\alpha$。)*
 4. **Main findings（核心定量发现，2–3 组关键数字）**：
-   On held-out locomotion policies under non-stationary delays, single-age upper-quantile control ($\tau = 12, \alpha = 0.90$) outperforms posterior averaging by up to **+1,133 return** on Markov switching and **+837** on out-of-distribution changepoints (and beats the strong in-order fallback by **+323** and **+324** on drifting and changepoint stress tests), achieves **+935 return** over posterior averaging on scaled real 5G/WiFi traces, and—when local cost-ratio calibration predicts the exact four-task ordering across both IQL and Diffusion Policy (**0.40 < 0.50 < 0.65 < 0.75**)—reverses the fixed-quantile failure on a non-terminating runner by **+622 return** over fixed $\alpha = 0.90$ and **+177** over posterior averaging.
-   *(中文核心：在留出策略上单年龄上分位数大幅超越后验平均并超越按顺序到达基线，在实测 5G/WiFi trace 加速档上领先平均法 +935；局部代价比在横跨 IQL 与扩散策略的 4 个任务上全部预测对排序，并在无终止任务 HalfCheetah 上把落后平均法扭转为显著胜出。)*
+   On held-out locomotion policies under non-stationary delays, single-age upper-quantile control ($\tau = 12, \alpha = 0.90$) outperforms posterior averaging by up to **+1,133 return** on Markov switching and **+837** on out-of-distribution changepoints (and beats the strong in-order fallback by **+323** and **+324** on drifting and changepoint stress tests), achieves **+935 return** over posterior averaging on scaled real 5G/WiFi traces, and—when local cost-ratio calibration satisfies both prespecified directional predictions across IQL and Diffusion Policy ($\hat{\alpha}_{\text{HalfCheetah}} = 0.40 < \min(0.65, 0.75)$ and $0.40 < \hat{\alpha}_{\text{StackCube}} = 0.50 \le 0.75$, empirically ordering as **0.40 < 0.50 < 0.65 < 0.75**)—reverses the fixed-quantile failure on a non-terminating runner by **+622 return** over fixed $\alpha = 0.90$ and **+177** over posterior averaging.
+   *(中文核心：在留出策略上单年龄上分位数大幅超越后验平均并超越按顺序到达基线，在实测 5G/WiFi trace 加速档上领先平均法 +935；局部代价比在横跨 IQL 与扩散策略的 4 个任务上全部满足预注册方向性预测并呈 0.40 < 0.50 < 0.65 < 0.75 实证排序，并在无终止任务 HalfCheetah 上把落后平均法扭转为显著胜出。)*
 5. **Implication / new understanding（新认知与实践启示）**：
    Under hidden observation delays, **accurate age inference does not imply good closed-loop control**: inference-time delay compensation for frozen policies is governed by asymmetric decision loss rather than posterior calibration alone, so selecting a single cost-aligned quantile age is a simple, lightweight drop-in alternative to posterior averaging.
    *(中文核心：隐藏观测年龄下，推断更准不等于控制更好；冻结策略的推理期补偿应遵循非对称决策损失而非对称后验平均，单年龄分位数决策是轻量且原则性的即插即用替代方案。)*
@@ -77,7 +77,7 @@
 
 ### Title Options（备选题目，遵循信息充分、无“首次/新颖”绝对词、避免“删失”卖点）
 
-1. **Option 1（推荐，最扣突破点与 *Applied Intelligence* 调性）**：
+1. **Option 1（已选定工作标题，契合 *Arabian Journal for Science and Engineering* 工程与智能控制定位）**：
    *Cost-Asymmetric Quantile Age Decisions for Frozen Policies under Hidden Non-Stationary Observation Delays*
 2. **Option 2（突出反直觉发现 + 解决方案）**：
    *When Accurate Delay Inference Hurts Control: Single-Age Quantile Compensation for Frozen Policies under Hidden Delays*
@@ -86,7 +86,7 @@
 
 *(定稿前请作者与 Claude 在 Option 1 与 Option 2 之间拍板；Option 1 兼顾方法名、核心机制“cost-asymmetric quantile age decisions”与任务边界“frozen policies under hidden non-stationary observation delays”。)*
 
-### Keywords（5 个，满足 *Applied Intelligence* 4–6 个要求）
+### Keywords（5 个，满足 AJSE 4–6 个要求）
 
 `Delayed observation control`, `Frozen offline policies`, `Asymmetric decision loss`, `Quantile age estimation`, `Networked robotics`
 
@@ -95,12 +95,12 @@
 1. **Context（1 句）**：Running large pretrained control policies on remote servers introduces variable, un-timestamped observation delays into the feedback loop, where retraining the policy for each network regime is costly.
 2. **Gap（1–2 句）**：Inference-time wrappers can roll a learned dynamics model forward to compensate for stale observations without modifying policy weights, yet we find that averaging actions across a more accurate Bayesian age posterior still degrades closed-loop control relative to a simple in-order arrival heuristic.
 3. **Insight & Method（2 句）**：Diagnosing this paradox reveals three coupled causes: averaging actions across incompatible age hypotheses, strongly asymmetric costs between underestimating and overestimating observation age, and slow estimator adaptation across delay shifts. Here we introduce a single-age upper-quantile decision rule over a fast-decaying hazard age posterior, which selects one conservative age governed by the task's under- versus over-estimation cost ratio and recovers the in-order heuristic as its extreme boundary.
-4. **Key Findings（2 句，≤6 个关键数字）**：On held-out locomotion policies under non-stationary delays, single-age upper-quantile control improves return by up to 1,133 points over posterior averaging and 324 points over in-order fallback, while outperforming posterior averaging by 935 points on scaled real 5G and WiFi latency traces. Across four benchmarks spanning offline reinforcement learning and action-chunking diffusion policies, a local one-step perturbation cost ratio predicts the cross-task quantile ordering in all four tasks and reverses fixed-quantile failure on a non-terminating locomotion task by 622 points.
+4. **Key Findings（2 句，≤6 个关键数字）**：On held-out locomotion policies under non-stationary delays, single-age upper-quantile control improves return by up to 1,133 points over posterior averaging and 324 points over in-order fallback, while outperforming posterior averaging by 935 points on scaled real 5G and WiFi latency traces. Across four benchmarks spanning offline reinforcement learning and action-chunking diffusion policies, a local one-step perturbation cost ratio satisfies both prespecified cross-task directional checks (ordering calibrated quantiles from 0.40 to 0.75) and reverses fixed-quantile failure on a non-terminating locomotion task by 622 points, while remaining comparable to fixed conservative quantiles on fall-prone and contact-sensitive tasks.
 5. **Implication（1 句）**：These results show that compensating hidden delays for frozen policies requires cost-aligned single-age decisions rather than posterior averaging, offering a practical drop-in principle for networked control.
 
 ### Highlights
 
-*Applied Intelligence* 不要求单独提交 Highlights（已确认）。
+AJSE 不要求单独提交 Highlights（已确认）。
 
 ---
 
@@ -115,7 +115,7 @@
 - **P5（Evidence Summary & Contributions — 简要证据与 3 条可验证贡献）**：在 4 个连续控制与操作任务（横跨单步 IQL 与动作分块 Diffusion Policy）及 5 条实测 5G/WiFi 网络延迟轨迹上的预注册留出验证支持上述机制与方法。贡献清单（每条至多 1 个核心量化事实，不重复摘要）：
   1. **机制剖析**：揭示并分离冻结策略在隐藏年龄下“推断更准却控得更差”的三重机理（动作平均、非对称年龄误差代价与估计器惯性），并通过分布外状态诊断刻画与真实年龄上界的剩余差距；
   2. **统一决策框架**：提出快遗忘精确风险率后验与单年龄上分位数规则（$\alpha=1$ 统一按顺序到达基线），配合局部代价比校准协议，将经典 Smith 预估器“宁旧勿新”经验推广至隐藏年龄与冻结学习策略；
-  3. **多架构与实测网络验证**：在留出策略种子、4 项跨动力学任务及实测 5G/WiFi 轨迹上完成预注册验证，证明单年龄分位数规则显著优于后验平均，且局部代价比在全部 4 个任务上准确预测了任务保守度排序并扭转了非终止任务的固定分位数失效。
+  3. **多架构与实测网络验证**：在留出策略种子、4 项跨动力学任务及实测 5G/WiFi 轨迹上完成预注册验证，证明单年龄分位数规则显著优于后验平均，且局部代价比在全部 4 个任务上满足预注册方向性预测（实证排序 0.40 < 0.50 < 0.65 < 0.75）并扭转了非终止任务的固定分位数失效。
 
 ### 2. Related Work（3 个紧凑主题，每主题遵循“范围 → 代表工作 → 与本文缺口 → 精确区别”）
 
@@ -150,32 +150,32 @@
 ### 4. Results（按故事逻辑排序，采用结论式小标题；每段主结论优先、数字克制、精确明细进表）
 
 - **4.1 Accurate Bayesian age inference degrades closed-loop control through three coupled mechanisms**
-  - *支撑图/表*：**Figure 2**（三联机制图：a. 推断命中率 vs. 闭环回报反差；b. $\pm 1/\pm 2$ 步偏移非对称代价曲线；c. 遗忘时间常数 $\tau$ 突变后滞后对比）、**Table 1**（诊断指标摘要）。
+  - *支撑图/表*：**Figure 2**（三联机制图：a. 推断命中率 vs. 闭环回报反差；b. $\pm 1/\pm 2$ 步偏移非对称代价曲线；c. 遗忘时间常数 $\tau$ 突变后滞后对比）、**Figure 3**（分布外部署状态 16 步误差诊断图）、**Table 1**（诊断指标摘要）。
   - *核心段落与关键数字*：
     - P1（反直觉现象）：精确风险率后验显著降低了后验全变差误差（长时延下从 0.33–0.66 降至 $\le 0.003$），且在所有随机时延场景中 MAP 命中率均大幅高于按顺序到达（IID 87% vs. 68%；Markov 75% vs. 63%；OOD 变点 72% vs. 48%）；但在 Hopper 5-seed 闭环控制中，基于同一后验的动作平均法却大幅落后于按顺序到达（Markov −985 [−1,270, −686]；OOD 变点 −413 [−664, −178]），而右删失项本身在长时延控制上未带来可辨回报增益（三长时延场景区间均跨零）。
     - P2（机理 M1 — 动作平均失真）：固定使用同一风险率后验（$\tau = 48$），仅把多候选年龄动作平均替换为单年龄 MAP 选择，就在 5-seed 合并评测中显著挽回回报（固定 8 步时延 +947 [391, 1,470]；OOD 支撑偏移 +432 [229, 636]），直接隔离出动作平均的破坏作用。
     - P3（机理 M2 — 代价不对称与过度高估界限）：在首包到达后施加无截断年龄偏移，低估 1 步比高估 1 步多损失 **1,736 回报** [−2,024, −1,432]（固定 2 步时延）与 **1,381 回报** [−1,815, −866]（漂移时延）；但高估 2 步时性能也急剧下跌（固定 2 步时延降至 949），说明决策应“适度偏旧”而非盲目取最大。
-    - P4（机理 M3 — 估计器惯性，附 OOD 状态残差说明）：在突变后的 60 步过渡窗内，$\tau = 48$ 使 MAP 命中率跌至 36%–37%、MAP 平均偏差达 −3.3 步（低分位数 $\alpha = 0.6$ 偏差 −2.98 步），而快遗忘 $\tau = 12$ 将 MAP 命中率拉回 67%–69%、MAP 偏差收窄至 −0.2 至 +0.05 步（$\alpha = 0.6$ 偏差 −0.14 步），且不损害平稳场景。收尾简要交代与真实年龄上界的剩余差距（**Figure 6**）：离线与无时延下 16 步开环动力学误差极小（MSE 0.0057–0.0060），但在时延控制提前摔倒前 32 步内急剧放大 13–21 倍（0.080–0.128），与状态偏离训练分布（$\|z\|_2$ p95 由 4.6 升至 6.7–6.9）伴生。
+    - P4（机理 M3 — 估计器惯性，附 OOD 状态残差说明）：在突变后的 60 步过渡窗内，$\tau = 48$ 使 MAP 命中率跌至 36%–37%、MAP 平均偏差达 −3.3 步（低分位数 $\alpha = 0.6$ 偏差 −2.98 步），而快遗忘 $\tau = 12$ 将 MAP 命中率拉回 67%–69%、MAP 偏差收窄至 −0.2 至 +0.05 步（$\alpha = 0.6$ 偏差 −0.14 步），且不损害平稳场景。收尾简要交代与真实年龄上界的剩余差距（**Figure 3**）：离线与无时延下 16 步开环动力学误差极小（MSE 0.0057–0.0060），但在时延控制提前摔倒前 32 步内急剧放大 13–21 倍（0.080–0.128），与状态偏离训练分布（$\|z\|_2$ p95 由 4.6 升至 6.7–6.9）伴生。
 
 - **4.2 Single-age upper-quantile control resolves all three mechanisms on held-out locomotion policies**
-  - *支撑图/表*：**Figure 3**（a. 四阶机制拆解阶梯图；b. Hopper 留出种子上各随机时延场景绝对回报与 oracle 差距补回）、**Table 2**（Hopper 留出 12 场景与四阶拆解结果）。
+  - *支撑图/表*：**Figure 4**（a. 四阶机制拆解阶梯图；b. Hopper 留出种子上各随机时延场景绝对回报与 oracle 差距补回）、**Table 2**（Hopper 留出 12 场景与四阶拆解结果，完整 12 场景与拆解明细见附录 Table B1）。
   - *核心段落与关键数字*：
     - P1（选参锁定与机制呼应）：在独立选参种子（`101–102`）的 $3 \times 3$ 网格中，预注册可行性过滤自然淘汰全部 $\alpha = 0.60$ 组合（印证低估代价惨重），锁定 $\tau = 12, \alpha = 0.90$。
-    - P2（留出四阶拆解）：在留出种子（`103–105`）上，从旧平均法到本方法的四步演进清晰验证每一环节：① 快遗忘（$\tau: 48 \to 12$）改善突变与切换（Markov +304、OOD 变点 +255），却加重固定时延下的动作平均损失（−486 至 −725）；② 切换单年龄 MAP 立刻消除固定时延损失（+614 至 +1,464），但在随机时延上因偏新而掉分（分布内变点 −353）；③ 切换至 $\alpha = 0.90$ 上分位数在随机时延上全面跃升（+487 至 +831）。
+    - P2（留出四阶拆解）：在留出种子（`103–105`）上，从旧平均法到本方法的四步演进清晰验证每一环节：① 快遗忘（$\tau: 48 \to 12$）改善突变与切换（Markov +304、OOD 变点 +255），却加重固定时延下的动作平均损失（−486 至 −725）；② 切换单年龄 MAP 立刻消除固定时延损失（+614 至 +1,464），但在随机时延上因偏新而掉分（分布内变点 −353）；③ 切换至 $\alpha = 0.90$ 上分位数在五项随机时延上大幅跃升（+487 至 +831），并在 OOD 支撑偏移上进一步增加 +99（该场景在单年龄 MAP 步已提升 +379）。
     - P3（预注册主结果）：在留出种子上，单年龄上分位数满足全部预注册检验：相对按顺序到达在 2/4 个重点压力场景显著提升（漂移时延 **+323** [90, 568]；OOD 变点 **+324** [31, 616]），全部 6 个随机场景点估计均为正，全部 12 场景无一显著退化，固定与无时延下逐位一致，补回 34%–70% 的按顺序到达至真实年龄差距；相对旧后验平均法在 3/4 个重点场景显著胜出（Markov **+1,133** [713, 1,510]、OOD 支撑偏移 **+383** [135, 663]、OOD 变点 **+837** [539, 1,120]）。
 
 - **4.3 Fixed-quantile deployment generalizes to measured 5G/WiFi traces and transfers across tasks and architectures, while revealing non-terminating boundaries**
-  - *支撑图/表*：**Figure 4**（a. 实测 5G/WiFi trace 原生与 4× 加速配对差值图；b. 跨任务固定 $\alpha = 0.90$ 迁移与相对增益谱系图）、**Table 3**（实测网络 trace 与跨任务/跨架构主结果表）。
+  - *支撑图/表*：**Figure 5**（a. 实测 5G/WiFi trace 原生与 4× 加速配对差值图；b. 跨任务固定 $\alpha = 0.90$ 迁移与相对增益谱系图）、**Table 3**（实测网络 trace 与跨任务/跨架构主结果表）。
   - *核心段落与关键数字*：
     - P1（实测 5G 与 WiFi 网络轨迹）：在不重调任何参数的前提下，Hopper 5-seed 在 5 条真实轨迹上全部通过外部验证：原生与 4× 档均大幅超越无补偿直连（**+864** [752, 978] 与 **+2,182** [2,010, 2,340]），在 4× 高压档大幅超越旧后验平均法（**+935** [817, 1,046]；原生档亦高出 +347），10 个轨迹×缩放组合无一触发无害红线；整体与按顺序到达持平（原生 −26、4× −8，单条高乱序轨迹 `5g_tmobile_x4` 达 +262 [100, 426]），原因在于 5 条原生轨迹中有 4 条（3 条 5G 与本地 WiFi 网关）82.6%–99.6% 的步数为零时延（p95 $\le 1$ 步），此时两种单年龄规则几乎重合。
     - P2（跨任务与跨架构零重调参迁移 — Walker2d 与 Diffusion Policy StackCube）：将同一锁定的 $\tau = 12, \alpha = 0.90$ 零调参迁移到 Walker2d（IQL）与 StackCube（8 步动作块 Diffusion Policy），均未触发任何无害或退化红线，呈现“相对按顺序到达安全持平且倾向正向、相对直连与平均法保持优势”：Walker2d 4 重点场景合并相对按顺序到达为 +156 [15, 300]（OOD 支撑偏移 +295 [22, 581]），相对旧平均法为 +445 [196, 681]；StackCube 3 重点场景合并相对无补偿直连提升 **+10.59 pp** [3.81, 17.26]，相对按顺序到达为 +1.81 pp [0.19, 3.57]（OOD 变点显著提升 **+3.99 pp** [0.31, 8.59]），且与真实年龄上界仅差 0.44 pp。
     - P3（机制边界 — 无终止任务 HalfCheetah）：在不会摔倒的 HalfCheetah 上，固定 $\alpha = 0.90$ 相对按顺序到达的归一化增益遵循预注册排序（HalfCheetah **0.59%** < Walker2d **2.56%** < Hopper **7.74%**），但相对旧后验平均法显著落后 **−342** [−510, −193]（按顺序到达本身落后平均法多达 533–972），精准暴露出固定“宁旧勿新”在无终止动力学上的适用边界——为下一节代价比校准提供直接动因。
     - P4（收尾稳健性与延迟注记）：简要说明 PickCube 因直连成功率已近天花板而缺乏分辨力（详情入附录），并报告 T4 实测推理耗时：IQL 上每步中位延迟 3.1–15.8 ms（与 `full_hazard` 基本持平，无时延旁路仅 1.3 ms）；Diffusion Policy 上每步动力学展开中位 2.9–9.5 ms，相对单次 8 步扩散重规划（p95 ≈ 773–808 ms）占比极低。
 
-- **4.4 Local cost-ratio calibration predicts cross-task quantile ordering and reverses the non-terminating failure**
-  - *支撑图/表*：**Figure 5**（a. 4 个任务的局部 $\pm 1$ 低估/高估代价与校准 $\hat{\alpha}$ 谱系图；b. 4 个任务留出种子与新评测种子上 $\hat{\alpha}$ vs. 固定 $0.90$ vs. 旧平均法的配对森林图）、**Table 4**（四任务代价比校准与独立留出验证汇总表）。
+- **4.4 Local cost-ratio calibration aligns conservatism across tasks and reverses the non-terminating failure**
+  - *支撑图/表*：**Figure 6**（a. 4 个任务的局部 $\pm 1$ 低估/高估代价与校准 $\hat{\alpha}$ 谱系图；b. 4 个任务留出种子与新评测种子上 $\hat{\alpha}$ vs. 固定 $0.90$ vs. 旧平均法的配对森林图）、**Table 4**（四任务代价比校准与独立留出验证汇总表）。
   - *核心段落与关键数字*：
-    - P1（四任务代价比谱系与方向性预测全中）：在全部 4 个任务（横跨 IQL 与 Diffusion Policy）的独立校准种子上，首包门控 $\pm 1$ 偏移均实现 0% 截断，确定性公式给出的 $\hat{\alpha}$ 严格按动力学失稳/接触风险排序：**HalfCheetah 0.40**（低估 282.5 < 高估 385.4）< **StackCube 0.50**（13.54 pp vs. 13.06 pp，双向几乎对称）< **Walker2d 0.65**（3,423.5 vs. 1,903.8）< **Hopper 0.75**（2,323.7 vs. 820.5），四项预注册方向性预测全部成立。
+    - P1（四任务代价比谱系与预注册方向性检验全通过，如实交代后续实验性质）：该校准验证是在观察到固定 $\alpha=0.90$ 在 HalfCheetah 上失效之后提出的预注册后续研究，为杜绝数据窥探，严格采用独立校准种子（`101–102`）锁定 $\hat{\alpha}$ 后在独立留出种子（`103–105`）与全新平移评测种子（`+10,000,000`）上验证。首包门控 $\pm 1$ 偏移均实现 0% 截断，确定性公式给出的 $\hat{\alpha}$ 满足两项预注册方向性检验（$\hat{\alpha}_{\text{HalfCheetah}} < \min(\hat{\alpha}_{\text{Walker2d}}, \hat{\alpha}_{\text{Hopper}})$ 且 $0.40 < \hat{\alpha}_{\text{StackCube}} \le 0.75$），实证排序为：**HalfCheetah 0.40**（低估 282.5 < 高估 385.4）< **StackCube 0.50**（13.54 pp vs. 13.06 pp，双向几乎对称）< **Walker2d 0.65**（3,423.5 vs. 1,903.8）< **Hopper 0.75**（2,323.7 vs. 820.5）。
     - P2（HalfCheetah 留出扭转 — 核心确证）：在独立留出种子（`103–105`）与全新平移评测种子上，采用校准分位数 $\hat{\alpha} = 0.40$ 后，HalfCheetah 相对固定 $\alpha = 0.90$ 暴涨 **+622** [485, 762]，相对按顺序到达提升 **+609** [451, 765]，并且**显著反超旧后验平均法 `full_hazard(48)` +177 [28, 331]**（相对同遗忘速度 `full_hazard(12)` 亦为正 +162 [−22, 341]），彻底扭转固定 0.90 的失效。
     - P3（其余三任务留出对比 — 优势与诚实边界）：在 Walker2d 与 StackCube 留出测试中，校准后的单年龄分位数同样显著优于旧后验平均法（Walker2d `uq(0.65) − full_hazard(48)` **+351** [120, 561]；StackCube `uq(0.50) − full_hazard(24)` **+3.01 pp** [0.19, 5.95]，固定 `uq(0.90) − full_hazard(24)` 更高达 **+4.82 pp** [1.65, 7.95]），且 4 个任务全部通过无时延逐位门控与无害检查。但在易摔倒或接触敏感的三项任务上，局部 $\pm 1$ 校准值 $\hat{\alpha}$ 相对固定 0.90 点估计均略为负且区间跨零（Hopper −97 [−210, 13]；Walker2d −182 [−453, 80]；StackCube −1.81 pp [−5.61, 2.04]），提示局部单步线性比值适合作为“是否应降低 $\alpha$”的诊断，而在存在大偏移非线性悬崖的任务上保留较高保守度（如 0.90）更为稳健。
 
@@ -196,7 +196,7 @@
 ### 6. Conclusion & Mandatory Declarations
 
 - **Conclusion**：1 段精炼收束问题、突破点、最硬核的跨任务/实测网络证据与核心启示。
-- **Declarations（*Applied Intelligence* 强制项）**：Funding、Competing Interests、Data and Code Availability、Author Contributions。
+- **Declarations（AJSE / `sn-jnl` 强制项）**：Funding、Conflict of interest / Competing interests、Ethics approval and consent to participate、Consent for publication、Data availability、Materials availability、Code availability、Author contribution。
 
 ### Appendix / Supplementary Information
 
@@ -217,10 +217,10 @@
 |---|---|---|
 | **Figure 1** | **Framework & key-idea overview（主框架/预告图）**：左栏展示云端冻结策略 + 无时间戳观测 + 延迟 ACK 回路；中栏用灰白弱化常规“后验动作平均（混叠失效）”，用高亮色突出本文核心创新——“快遗忘离散风险率后验 → 单年龄 $\alpha$-上分位数选点（$\alpha=1$ 为按顺序到达，$\alpha$ 由代价比决定）→ 单年龄动力学前向重构 → 冻结策略（IQL / DP）”。严格遵循 SKILL §6：仅短名词标签与色块箭头，**不放解释性句子与数字**。 | 概念图（对应 `src/dt_corl_delay/delay_belief.py`、`upper_quantile.py`、`controllers.py`、`maniskill_diffusion.py`） |
 | **Figure 2** | **Three-mechanism diagnostic panel on Hopper（三联机制图）**：(a) 推断命中率（MAP vs. In-Order）与闭环回报对比的剪刀差（突出“推得更准、控得更差”）；(b) 首包后年龄偏移 $\delta \in \{-2,-1,0,+1,+2\}$ 收益曲线（清晰呈现 $-1$ 悬崖与 $+2$ 下滑的碗形不对称）；(c) 突变后 60 步窗口内 $\tau \in \{8, 12, 24, 48\}$ 的 MAP 命中率与平均偏差。 | `docs/revision/notes/P2a_decision.md` §2（`age_error_direction.py`）、`results/revision/T6/paired_hopper.csv`、`results/revision/E1/offset_summary/absolute.csv`、`results/revision/E1/offset_summary/paired.csv`、`results/revision/E2/discussion/estimator_quantile_sweep_seed101_8ep.txt` |
-| **Figure 3** | **Four-stage decomposition and held-out Hopper performance（核心机制拆解与留出主图）**：(a) 留出种子上四阶演进配对增益阶梯/森林图（`full_hazard(48)` → `full_hazard(12)` → `ack_map(12)` → `upper_quantile(12, 0.90)`），按固定时延与随机压力场景分组；(b) 6 个随机时延场景的绝对回报对比柱状/哑铃图（`Direct`、`Posterior-Avg(48)`、`In-Order`、`Upper-Quantile(12, 0.90)`、`Oracle-Age`）。 | `results/revision/E3/decomposition.csv`、`results/revision/E3/absolute.csv`、`results/revision/E3/paired.csv` |
-| **Figure 4** | **Real-network replay and fixed-quantile cross-task transfer（实测网络与固定分位数迁移双联图）**：(a) 5 条实测 5G/WiFi 轨迹在原生与 4× 加速下的配对回报差森林图（`Upper-Quantile` vs. `Direct`、`Posterior-Avg(48)`、`In-Order`，含零线与 −100 无害带）；(b) 固定 $\alpha=0.90$ 跨任务对比（左子图：Hopper / Walker2d / HalfCheetah 归一化增益递减柱图 + HalfCheetah 相对平均法为负；右子图：StackCube 重点场景成功占用率对比）。 | `results/revision/E5/paired_by_scale.csv`、`results/revision/E5/paired_by_trace.csv`、`results/revision/E4/pooled.csv`、`results/revision/E4/decision.json`、`results/revision/StackCube_v2/main/absolute.csv`、`results/revision/StackCube_v2/main/pooled.csv` |
-| **Figure 5** | **Cross-task cost-ratio calibration spectrum and held-out reversal（全篇高潮图：四任务代价比谱系与留出检验）**：(a) 4 个任务（HalfCheetah、StackCube、Walker2d、Hopper）的局部 $\pm 1$ 低估/高估相对代价条与对应锁定 $\hat{\alpha}$ 阶梯（0.40 < 0.50 < 0.65 < 0.75，横跨 IQL 与 DP）；(b) 独立留出种子+新评测种子上的配对差森林图（分 MuJoCo Return 与 StackCube pp 两子面板，突出 HalfCheetah **+622** 扭转与全部四任务相对旧平均法均显著为正）。 | `results/revision/E6/calibration/costs.csv`、`results/revision/StackCube_v2/e6/calibration/scene_costs.csv`、`results/revision/E6/holdout/pooled.csv`、`results/revision/StackCube_v2/e6/holdout/pooled.csv` |
-| **Figure 6** | **Deployment-state dynamics error diagnostic（分布外状态诊断图，紧凑单栏/双联）**：对比离线数据、无时延在线、8/16 步时延全回合与提前终止前 32 步的 16 步开环状态 MSE 及归一化状态范数 $\|z\|_2$ p95，直观解释为何长时延下连真实年龄上界也无法达到无时延回报。 | `results/revision/E2/dm4prime/open_loop_mse.csv`、`results/revision/E2/dm4prime/step_metrics.csv`、`results/revision/E2/dm4prime/report.md`、`results/revision/E1/dynamics/dynamics_horizon_mse.csv` |
+| **Figure 3** | **Deployment-state dynamics error diagnostic（分布外状态诊断图，紧凑单栏/双联，`figures/fig3_ood_diag.pdf`）**：对比离线数据、无时延在线、8/16 步时延全回合与提前终止前 32 步的 16 步开环状态 MSE 及归一化状态范数 $\|z\|_2$ p95，直观解释为何长时延下连真实年龄上界也无法达到无时延回报。 | `results/revision/E2/dm4prime/open_loop_mse.csv`、`results/revision/E2/dm4prime/step_metrics.csv`、`results/revision/E2/dm4prime/report.md`、`results/revision/E1/dynamics/dynamics_horizon_mse.csv` |
+| **Figure 4** | **Four-stage decomposition and held-out Hopper performance（核心机制拆解与留出主图，`figures/fig4_hopper_holdout.pdf`）**：(a) 留出种子上四阶演进配对增益阶梯/森林图（`full_hazard(48)` → `full_hazard(12)` → `ack_map(12)` → `upper_quantile(12, 0.90)`），按固定时延与随机压力场景分组；(b) 6 个随机时延场景的绝对回报对比柱状/哑铃图（`Direct`、`Posterior-Avg(48)`、`In-Order`、`Upper-Quantile(12, 0.90)`、`Oracle-Age`）。 | `results/revision/E3/decomposition.csv`、`results/revision/E3/absolute.csv`、`results/revision/E3/paired.csv` |
+| **Figure 5** | **Real-network replay and fixed-quantile cross-task transfer（实测网络与固定分位数迁移双联图，`figures/fig5_transfer.pdf`）**：(a) 5 条实测 5G/WiFi 轨迹在原生与 4× 加速下的配对回报差森林图（`Upper-Quantile` vs. `Direct`、`Posterior-Avg(48)`、`In-Order`，含零线与 −100 无害带）；(b) 固定 $\alpha=0.90$ 跨任务对比（左子图：Hopper / Walker2d / HalfCheetah 归一化增益递减柱图 + HalfCheetah 相对平均法为负；右子图：StackCube 重点场景成功占用率对比）。 | `results/revision/E5/paired_by_scale.csv`、`results/revision/E5/paired_by_trace.csv`、`results/revision/E4/pooled.csv`、`results/revision/E4/decision.json`、`results/revision/StackCube_v2/main/absolute.csv`、`results/revision/StackCube_v2/main/pooled.csv` |
+| **Figure 6** | **Cross-task cost-ratio calibration spectrum and held-out reversal（全篇高潮图：四任务代价比谱系与留出检验，`figures/fig6_calibration.pdf`）**：(a) 4 个任务（HalfCheetah、StackCube、Walker2d、Hopper）的局部 $\pm 1$ 低估/高估相对代价条与对应锁定 $\hat{\alpha}$ 阶梯（0.40 < 0.50 < 0.65 < 0.75，横跨 IQL 与 DP）；(b) 独立留出种子+新评测种子上的配对差森林图（分 MuJoCo Return 与 StackCube pp 两子面板，突出 HalfCheetah **+622** 扭转与全部四任务相对旧平均法均显著为正）。 | `results/revision/E6/calibration/costs.csv`、`results/revision/StackCube_v2/e6/calibration/scene_costs.csv`、`results/revision/E6/holdout/pooled.csv`、`results/revision/StackCube_v2/e6/holdout/pooled.csv` |
 
 ### Main & Supplementary Tables
 
