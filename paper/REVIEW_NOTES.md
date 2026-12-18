@@ -51,9 +51,9 @@ Checked 22 original DOI records against Crossref and 15 arXiv records (two overl
 ### 1.4 Numerical checks against a408a44
 
 - Re-ran `scripts/revision/age_posterior_check.py` with seed 0. Each distribution uses 200,000 steps including initialization. All five A1 pairs match. Lines 194 and 303 describe the selected long-delay rows. Other printed bounds include legacy TV 0 and 0.206, so the range does not cover every bound.
-- The three local 5G CSV hashes match `E5/plan/manifest.json`. The AT&T inferred outage starts 1,000 ms after the preceding sample. The design note `gemini_e4e5_design.md` line 219 and converter lines 164, 250–251 specify (1,000, 5,000] ms. The manifest confirms half RTT, 50 ms and scales 1 and 4. No original converter invocation was retained in E5.
+- The three local 5G CSV hashes match `E5/plan/manifest.json`. The AT&T inferred outage starts 1,000 ms after the preceding sample. The design note `gemini_e4e5_design.md` line 219 and converter lines 164, 250–251 specify (1,000, 5,000] ms. The manifest confirms half RTT, 50 ms and scales 1 and 4. No original converter invocation was retained in E5. Failed WiFi pings also map to the maximum delay (`src/dt_corl_delay/wifi_traces.py` line 83), and the manuscript now says so.
 - Checked T6 paired returns and PickCube, P2a hit rates, E1 offsets, E3 absolute, paired and decomposition rows, E4 pooled, paired and timing rows, E5 scaled contrasts, E6 calibration and held-out results and StackCube v2 main and calibration results. The six E3 oracle-gap fractions span 34.10%–69.57%. The calibrated HalfCheetah gain rounds to 621.7 and the StackCube oracle difference to 0.44 pp.
-- **Scope for author review, manuscript line 444.** Walker2d priority scenarios support the stated median ranges. Including IID in-support in `E4/timing.csv` lowers the UQ minimum to 3.09 ms and Post-Avg to 3.17 ms. Table C2 shows selected scenarios. The manuscript values remain unchanged.
+- **Walker2d timing scope (resolved).** The runtime sentence now names the four priority Walker2d scenarios. Over those, `E4/timing.csv` gives UQ 3.40–15.78 ms and Post-Avg 3.45–16.27 ms. Including IID in-support would lower the minima to 3.09 and 3.17 ms. Table C2 shows three of the four priority scenarios.
 
 ## 2. Chinese Outline & Paragraph Flow Map (`Opening Link → Closing Takeaway`)
 
