@@ -5,7 +5,7 @@
 %   pdflatex manuscript.tex && bibtex manuscript && pdflatex manuscript.tex && pdflatex manuscript.tex
 % Single self-contained .tex file (no \input) per Springer Nature submission guidelines.
 
-\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\documentclass[pdflatex,iicol,sn-mathphys-num]{sn-jnl}
 
 %%%% Standard Packages (per official sn-article.tex)
 \usepackage{graphicx}%
@@ -63,6 +63,9 @@
 
 \maketitle
 
+\bmhead{Acknowledgements}
+Not applicable.
+
 %%=============================================================%%
 \section{Introduction}\label{sec:intro}
 %%=============================================================%%
@@ -75,7 +78,7 @@ Our diagnostic experiments trace this paradox to three coupled mechanisms. First
 
 In this paper, we introduce a single-age upper-quantile decision framework built on a fast-decaying discrete-hazard posterior (Fig.~\ref{fig:framework}). Guided by the Bayes optimality of quantiles under piecewise-linear asymmetric loss~\cite{gneiting2011making,gneiting2011quantiles}, we stop averaging actions across ages. Instead, our wrapper rolls a learned dynamics ensemble forward from one conservative age chosen at the $\alpha$-quantile of the feasible posterior. Specifically, we pair an exponentially weighted right-censored estimator using fast forgetting ($\tau = 12$) with an exact discrete-hazard posterior conditioned on observation changes. We then pick the smallest feasible age whose cumulative posterior mass reaches $\alpha \in (0, 1]$. By design, this rule reproduces the frozen policy's actions exactly under zero delay and recovers the in-order arrival baseline at $\alpha = 1$. It also links conservatism directly to each task's local under- versus over-estimation cost ratio $\hat{\alpha} = \bar{c}_{\text{under}} / (\bar{c}_{\text{under}} + \bar{c}_{\text{over}})$.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 %% Source modules for Claude vector rendering:
 %%   src/dt_corl_delay/{delay_belief,upper_quantile,controllers,maniskill_diffusion}.py
@@ -86,7 +89,7 @@ In this paper, we introduce a single-age upper-quantile decision framework built
 \small Left: remote frozen policy loop with un-timestamped delayed observations and one-step delayed acknowledgements. Center (muted): conventional posterior action averaging fails under action blending and underestimation lag. Center (highlighted): fast-decaying discrete-hazard posterior $\rightarrow$ single-age $\alpha$-quantile selection (unifying in-order arrival at $\alpha = 1$ and guided by local cost ratio $\hat{\alpha}$) $\rightarrow$ single-age dynamics rollout $\rightarrow$ frozen offline actor or diffusion policy.
 \vspace{1.2em}}}
 \caption{Overview of single-age upper-quantile delay compensation for frozen policies. Unlike posterior averaging across multiple candidate ages, the wrapper computes a fast-decaying discrete-hazard posterior over feasible ages $k \in \{0, \dots, K_t\}$, selects a single cost-aligned quantile age $k_t(\alpha)$, rolls a five-member incremental dynamics ensemble forward from the latest received observation, and queries the frozen policy once at that age.}\label{fig:framework}
-\end{figure}
+\end{figure*}
 
 We evaluate this framework through prespecified held-out studies across four locomotion and manipulation benchmarks, two policy families, and five measured wireless traces. Our main contributions are threefold:
 \begin{enumerate}
@@ -153,9 +156,12 @@ Two statistical flaws weaken naive online age inference: slow memory windows lag
 
 For each $g \in \mathcal{W}_t$, either the exact delay $d_g$ has been acknowledged, or the packet remains unacknowledged at step $t$. Whenever an unacknowledged packet satisfies $c_{t,g} = (t - g) - \ell \ge 0$, its missing acknowledgement implies right-censoring: $d_g > c_{t,g}$. Following expectation--maximization for right-censored discrete data~\cite{kaplan1958nonparametric,dempster1977em}, we initialize $q_t^{(0)} = q_{t-1}$ and run $R = 8$ updates:
 \begin{equation}
+\begin{gathered}
 \tilde{n}_t^{(r)}(d) = \lambda_0 \pi_0(d)
 + \sum_{\substack{g \in \mathcal{W}_t \\ g\text{ acked}}} w_{t,g}\,\mathbb{I}[d_g = d]
-+ \sum_{\substack{g \in \mathcal{W}_t \\ g\text{ unacked},\, c_{t,g} \ge 0}} w_{t,g}\,\mathbb{I}[d > c_{t,g}]\,\frac{q_t^{(r-1)}(d)}{\sum_{j > c_{t,g}} q_t^{(r-1)}(j)},
+\\
+{}+\!\sum_{\substack{g \in \mathcal{W}_t \\ g\text{ unacked},\, c_{t,g} \ge 0}} w_{t,g}\,\mathbb{I}[d > c_{t,g}]\frac{q_t^{(r-1)}(d)}{\sum_{j > c_{t,g}} q_t^{(r-1)}(j)},
+\end{gathered}
 \label{eq:em_update}
 \end{equation}
 normalizing $q_t^{(r)}(d) = \tilde{n}_t^{(r)}(d) / \sum_{j=0}^{D_{\max}} \tilde{n}_t^{(r)}(j)$ at each step (assigning mass $w_{t,g}$ to $D_{\max}$ if the censored tail drops below $10^{-15}$). Using a short decay constant ($\tau = 12$) instead of a slow legacy window ($\tau = 48$) sheds obsolete pre-shift records rapidly while keeping adequate sample weight in stationary regimes.
@@ -170,8 +176,11 @@ defined whenever $S_t(j) > 0$. Because the controller displays the freshest pack
 \begin{proposition}[Telescoping Exactness of the Discrete-Hazard Posterior]\label{prop:hazard}
 Under $\ell = 1$ and independent packet delays drawn from $q_t$ with positive mass on $\{0, \dots, K_t\}$, conditioning on an observation change and feasible age bound $K_t$ yields the exact age posterior
 \begin{equation}
-p_t(k) = \frac{h_t(k)\prod_{j=0}^{k-1}\bigl(1 - h_t(j)\bigr)}{\sum_{m=0}^{K_t} h_t(m)\prod_{j=0}^{m-1}\bigl(1 - h_t(j)\bigr)}
-= \frac{q_t(k)}{\sum_{m=0}^{K_t} q_t(m)}, \qquad k \in \{0, \dots, K_t\}.
+\begin{aligned}
+p_t(k) &= \frac{h_t(k)\prod_{j=0}^{k-1}\bigl(1 - h_t(j)\bigr)}{\sum_{m=0}^{K_t} h_t(m)\prod_{j=0}^{m-1}\bigl(1 - h_t(j)\bigr)}
+\\
+&= \frac{q_t(k)}{\sum_{m=0}^{K_t} q_t(m)}, \quad k \in \{0, \dots, K_t\}.
+\end{aligned}
 \label{eq:hazard_posterior}
 \end{equation}
 If $\sum_{m=0}^{K_t} q_t(m) = 0$, the posterior falls back to the uniform distribution on $\{0, \dots, K_t\}$.
@@ -200,7 +209,7 @@ Accordingly, let $F_t(k) = \sum_{j=0}^{k} p_t(j)$ denote the cumulative distribu
 k_t(\alpha) =
 \begin{cases}
 K_t, & \text{if } \alpha = 1,\\[2pt]
-\min\bigl\{k \in \{0, \dots, K_t\} : F_t(k) \ge \alpha\bigr\}, & \text{if } \alpha \in (0, 1).
+\begin{gathered}\min\{k \in \{0, \dots, K_t\}:\\ F_t(k) \ge \alpha\}\end{gathered}, & \text{if } \alpha \in (0, 1).
 \end{cases}
 \label{eq:quantile_rule}
 \end{equation}
@@ -211,7 +220,11 @@ Given $k_t(\alpha)$, state reconstruction and frozen-policy execution proceed in
 \item \textbf{Zero-delay exact bypass:} Whenever $k_t(\alpha) = 0$ (which holds on every step under $d_t \equiv 0$), the controller skips dynamics rollout and queries the frozen policy directly on $o_t$. Bitwise agreement with uncompensated control at zero delay is thus guaranteed by construction.
 \item \textbf{Dynamics rollout:} For $k_t(\alpha) > 0$, we normalize $\tilde{o}_t = (o_t - \mu_s)/\sigma_s$ using offline dataset statistics. Each member $m \in \{1, \dots, M\}$ ($M = 5$) of an incremental dynamics ensemble $\hat{f}_m$ then rolls forward through the $k_t(\alpha)$ most recent executed actions $(u_{t-k_t(\alpha)}, \dots, u_{t-1})$:
 \begin{equation}
-\tilde{z}^{(m)}_{j+1} = \operatorname{clip}_{[-20,\,20]}\!\Bigl(\tilde{z}^{(m)}_j + \hat{f}_m\bigl(\tilde{z}^{(m)}_j, u_{t - k_t(\alpha) + j}\bigr)\Bigr), \quad j = 0, \dots, k_t(\alpha) - 1,
+\begin{aligned}
+\tilde{z}^{(m)}_{j+1} &= \operatorname{clip}_{[-20,\,20]}\!\Bigl(\\
+&\quad \tilde{z}^{(m)}_j + \hat{f}_m\bigl(\tilde{z}^{(m)}_j, u_{t - k_t(\alpha) + j}\bigr)\Bigr), \\
+&\quad j = 0, \dots, k_t(\alpha) - 1,
+\end{aligned}
 \label{eq:rollout}
 \end{equation}
 starting from $\tilde{z}^{(m)}_0 = \tilde{o}_t$, yielding reconstructed states $\hat{s}_t^{(m)} = \sigma_s \odot \tilde{z}^{(m)}_{k_t(\alpha)} + \mu_s$.
@@ -219,7 +232,7 @@ starting from $\tilde{z}^{(m)}_0 = \tilde{o}_t$, yielding reconstructed states $
 \end{itemize}
 This single parameter $\alpha$ spans conservative control ($\alpha \approx 0.90$), mode-like selection across gapped supports, relaxed conservatism for low-risk tasks, and the in-order arrival boundary ($\alpha = 1$). At every value of $\alpha$, cross-age action averaging is eliminated completely.
 
-\begin{algorithm}[t]
+\begin{algorithm*}[t]
 \caption{Single-Age Upper-Quantile Delay Compensation for Frozen Policies}\label{alg:uq}
 \begin{algorithmic}[1]
 \Require Frozen policy $\pi$, dynamics ensemble $\{\hat{f}_m\}_{m=1}^{M}$, forgetting constant $\tau$, quantile $\alpha \in (0, 1]$, maximum delay $D_{\max}$, acknowledgement lag $\ell = 1$
@@ -245,7 +258,7 @@ This single parameter $\alpha$ spans conservative control ($\alpha \approx 0.90$
     \State Execute $u_t$, append $u_t$ to $\mathcal{U}$, set $o_{\text{prev}} \leftarrow o_t$
 \EndFor
 \end{algorithmic}
-\end{algorithm}
+\end{algorithm*}
 
 \subsection{Local Cost-Ratio Calibration Protocol}\label{subsec:calibration}
 
@@ -253,8 +266,10 @@ A fixed conservative quantile such as $\alpha = 0.90$ suits unstable tasks where
 
 On two separate calibration seeds (held strictly apart from the three held-out evaluation seeds), we evaluate the dynamics-compensated controller at two fixed interior delays, $s \in \{2, 4\}$. At each step, the evaluator applies a perturbed age $\hat{a}_t(\delta) = \operatorname{clip}(a_t + \delta,\, 0,\, \min(t, D_{\max}))$ for $\delta \in \{-1, 0, +1\}$. Perturbations activate only after the first delayed packet arrives, ensuring zero boundary clipping for both $\delta = -1$ and $\delta = +1$. For diffusion policies, perturbations apply at every post-arrival step so the two-step observation queue remains temporally aligned. Let $\bar{J}_s(\delta)$ denote the mean primary metric over the calibration seeds at delay $s$ and offset $\delta$. We compute local one-step underestimation and overestimation costs as
 \begin{equation}
-c_{\text{under}}^{(s)} = \max\bigl(0,\, \bar{J}_s(0) - \bar{J}_s(-1)\bigr), \qquad
-c_{\text{over}}^{(s)} = \max\bigl(0,\, \bar{J}_s(0) - \bar{J}_s(+1)\bigr).
+\begin{aligned}
+c_{\text{under}}^{(s)} &= \max\bigl(0,\, \bar{J}_s(0) - \bar{J}_s(-1)\bigr), \\
+c_{\text{over}}^{(s)} &= \max\bigl(0,\, \bar{J}_s(0) - \bar{J}_s(+1)\bigr).
+\end{aligned}
 \label{eq:local_costs}
 \end{equation}
 Averaging Eq.~\eqref{eq:local_costs} equally across $s \in \{2, 4\}$ yields $\bar{c}_{\text{under}}$ and $\bar{c}_{\text{over}}$, which map deterministically onto a 0.05 grid:
@@ -270,7 +285,7 @@ We evaluate across four continuous control and robotic manipulation benchmarks s
 \begin{itemize}
 \item \textbf{MuJoCo locomotion with frozen offline actors:} Hopper, Walker2d, and HalfCheetah from Minari \texttt{medium-v0} datasets~\cite{todorov2012mujoco,younis2026minari} using frozen Implicit Q-Learning (IQL) policies~\cite{kostrikov2022iql}. Each task uses five independent training seeds (seeds 101--105), $D_{\max} = 32$, horizon 1,000, and raw episodic return as the primary metric.
 \item \textbf{ManiSkill3 manipulation with frozen diffusion policies:} StackCube-v1~\cite{tao2025maniskill3} using frozen official state-based Diffusion Policies~\cite{chi2023diffusion} ($H_{\text{obs}} = 2$, $H_{\text{act}} = 8$, $H_{\text{pred}} = 16$, $D_{\max} = 8$, horizon 200) across five seeds. Because binary success rates saturate on simple manipulation tasks (verified on PickCube in Appendix~\ref{app:diagnostics}), we use \emph{mean success occupancy} in percentage points (pp) as the primary metric. This measures the percentage of episode steps during which the cube stays stacked, capturing both completion and sustained stability.
-\item \textbf{Measured 5G and WiFi traces:} Five measured round-trip-time (RTT) traces. They comprise three multi-carrier 5G traces (T-Mobile, AT\&T, Verizon) from PAM 2025~\cite{chen2025pam5g} and two WiFi traces that we recorded (local gateway and internet). Because the traces record round trips, we use half the RTT as a proxy for the one-way observation delay. We discretize this proxy at a 50\,ms control period, cap it at $D_{\max}$, and assign the maximum delay to measurement gaps longer than the outage threshold. Each trace is replayed at native scale and at $4\times$ scale, where the scale multiplies the one-way proxy before discretization.
+\item \textbf{Measured 5G and WiFi traces:} Five measured round-trip-time (RTT) traces. They comprise three multi-carrier 5G traces (T-Mobile, AT\&T, Verizon) from PAM 2025~\cite{chen2025pam5g} and two WiFi traces that we recorded (local gateway and internet). Because the traces record round trips, we use half the RTT as a proxy for the one-way observation delay. We discretize this proxy at a 50\,ms control period, cap it at $D_{\max}$, and assign the maximum delay to the portion of 5G measurement gaps beyond 1,000\,ms for gaps up to 5,000\,ms (longer gaps start a new segment). Each trace is replayed at native scale and at $4\times$ scale, where the scale multiplies the one-way proxy before discretization.
 \end{itemize}
 
 For every task, the five-member incremental dynamics ensemble ($256 \times 256$ multilayer perceptrons with SiLU activations) is trained solely on clean, delay-free transitions. Across all experiments, we compare six cleanly named methods (table labels in parentheses). Three are baselines: uncompensated \emph{direct delayed control} (\texttt{Direct}), \emph{posterior averaging} over the discrete-hazard posterior (\texttt{Post-Avg($\tau$)}, using legacy $\tau = 48$ on locomotion, $\tau = 24$ on manipulation, and fast $\tau = 12$ controls), and \emph{single-age mode selection} (\texttt{MAP($\tau$)}). The remaining three are the \emph{in-order arrival baseline} (\texttt{In-Order}), our \emph{single-age upper-quantile control} (\texttt{UQ($\tau, \alpha$)}), and the privileged \emph{oracle-age reference} (\texttt{Oracle-Age}), which runs the identical dynamics ensemble using true observation age. The oracle removes age error but not dynamics-model error, so it is a reference rather than a strict upper bound.
@@ -287,7 +302,7 @@ We organize our results around the central argument rather than execution order.
 
 Replacing the legacy unconditional-CDF approximation with our discrete-hazard posterior cuts age-distribution total variation error on long-delay distributions from 0.33--0.66 down to $\le 0.003$ (Appendix~\ref{app:derivation}). On Hopper across five training seeds, mode predictions from this sharper posterior also beat the in-order arrival rule on every stochastic regime. Under Markov switching, exact-age hit rate rises from 63\% to 75\%, and under out-of-distribution changepoints it rises from 48\% to 72\% (Table~\ref{tab:mechanisms}). Yet when that same accurate posterior drives action averaging in closed loop, control collapses (Fig.~\ref{fig:mechanisms}a). Posterior averaging trails the in-order baseline by $-985.5$ return points ($[-1{,}270.3, -686.2]$) under Markov switching, and by $-412.7$ points under out-of-distribution changepoints. Moreover, removing right-censoring from the estimator produces no clear control change on any long-delay regime, with all 95\% intervals crossing zero (Table~\ref{tab:mechanisms}). Estimation fidelity alone therefore fails to guarantee closed-loop performance.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 %% Data sources for Claude rendering:
 %%   docs/revision/notes/P2a_decision.md, results/revision/T6/paired_hopper.csv,
@@ -300,48 +315,49 @@ Replacing the legacy unconditional-CDF approximation with our discrete-hazard po
 \small (a) Exact-age hit rate contrasted against closed-loop return gap (posterior averaging vs.\ in-order arrival). (b) Privileged age-offset return curve for $\delta \in \{-2, -1, 0, +1, +2\}$ on fixed two-step and drifting delays, illustrating the steep underestimation cliff and $+2$ drop. (c) Post-changepoint 60-step mode accuracy and signed bias across forgetting constants $\tau \in \{8, 12, 24, 48\}$.
 \vspace{1.2em}}}
 \caption{Three coupled mechanisms behind the inference--control paradox on Hopper. (a)~The discrete-hazard posterior achieves higher age accuracy than in-order arrival yet loses closed-loop return when combined with action averaging. (b)~Underestimating observation age by one step incurs much larger losses than overestimating by one step, while overestimating by two steps also degrades return. (c)~Slow forgetting ($\tau = 48$) causes severe underestimation lag after abrupt delay jumps, which fast forgetting ($\tau = 12$) removes.}\label{fig:mechanisms}
-\end{figure}
+\end{figure*}
 
 Three targeted diagnostics isolate why sharper inference still fails in closed loop (Table~\ref{tab:mechanisms}). First, to test \emph{action-averaging distortion}, we freeze the exact same slow hazard posterior ($\tau = 48$) and replace multi-age action averaging with single-age mode selection across five seeds. That single switch recovers $+946.6$ return points ($[390.8, 1{,}469.6]$) on fixed eight-step delay, alongside $+432.3$ points on out-of-distribution support shift. Blending actions across distinct age hypotheses is thus directly destructive.
 
 Second, to quantify \emph{asymmetric age-error costs}, we perturb true observation age by $\delta \in \{-2, -1, +1, +2\}$ after packet arrival begins on the two selection seeds, achieving zero clipping at fixed delay two. Underestimating age by one step hurts dramatically more than overestimating by one step (Fig.~\ref{fig:mechanisms}b). The paired difference between $\delta = -1$ and $\delta = +1$ reaches $-1{,}735.8$ points ($[-2{,}023.8, -1{,}431.7]$) on fixed two-step delay, and $-1{,}381.1$ points under drifting delay. Yet overestimating by two steps also cuts return steeply on fixed two-step delay, falling to 949.5 versus 3,048.5 at $+1$. Effective compensation must therefore bias moderately toward older ages rather than predict blindly far ahead.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Mechanistic diagnostics on Hopper isolating the inference--control paradox, right-censoring, action averaging, asymmetric age-error costs, and estimator forgetting inertia.}\label{tab:mechanisms}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lllc}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lllc@{}}
 \toprule
 Diagnostic & Scenario & Contrast or Quantity & Estimate [95\% CI] \\
 \midrule
-Inference vs.\ control & Markov switching & Mode hit rate (Hazard / In-Order) & 75\% / 63\% \\
+\shortstack[l]{Inference vs.\\control} & Markov switching & Mode hit rate (Hazard / In-Order) & 75\% / 63\% \\
  & Markov switching & Post-Avg(48) $-$ In-Order (5 seeds) & $-985.5$ [$-1{,}270.3, -686.2$] \\
  & OOD changepoint & Mode hit rate (Hazard / In-Order) & 72\% / 48\% \\
  & OOD changepoint & Post-Avg(48) $-$ In-Order (5 seeds) & $-412.7$ [$-663.7, -177.5$] \\
 \midrule
-Right-censoring ablation & Drifting delay & Post-Avg(48) $-$ No-Censoring & $+59.1$ [$-83.6, +189.2$] \\
+\shortstack[l]{Right-censoring\\ablation} & Drifting delay & Post-Avg(48) $-$ No-Censoring & $+59.1$ [$-83.6, +189.2$] \\
  & OOD support shift & Post-Avg(48) $-$ No-Censoring & $+2.5$ [$-123.6, +109.9$] \\
  & OOD changepoint & Post-Avg(48) $-$ No-Censoring & $+16.5$ [$-116.4, +134.6$] \\
 \midrule
-M1: Action averaging & Fixed delay 8 & MAP(48) $-$ Post-Avg(48) (5 seeds) & $+946.6$ [$+390.8, +1{,}469.6$] \\
+\shortstack[l]{M1: Action\\averaging} & Fixed delay 8 & MAP(48) $-$ Post-Avg(48) (5 seeds) & $+946.6$ [$+390.8, +1{,}469.6$] \\
  & OOD support shift & MAP(48) $-$ Post-Avg(48) (5 seeds) & $+432.3$ [$+228.9, +635.7$] \\
 \midrule
-M2: Asymmetric cost & Fixed delay 2 & Offset $(-1)$ $-$ Offset $(+1)$ & $-1{,}735.8$ [$-2{,}023.8, -1{,}431.7$] \\
-(first-arrival gated) & Fixed delay 2 & Offset $(-2)$ $-$ Offset $(+2)$ & $-416.2$ [$-576.0, -217.0$] \\
+\shortstack[l]{M2: Asymmetric\\cost} & Fixed delay 2 & Offset $(-1)$ $-$ Offset $(+1)$ & $-1{,}735.8$ [$-2{,}023.8, -1{,}431.7$] \\
+\shortstack[l]{(first-arrival\\gated)} & Fixed delay 2 & Offset $(-2)$ $-$ Offset $(+2)$ & $-416.2$ [$-576.0, -217.0$] \\
  & Drifting delay & Offset $(-1)$ $-$ Offset $(+1)$ & $-1{,}381.1$ [$-1{,}814.6, -866.0$] \\
  & Drifting delay & Offset $(-2)$ $-$ Offset $(+2)$ & $-645.9$ [$-966.9, -241.4$] \\
 \midrule
-M3: Estimator inertia & OOD changepoint & $\tau = 48$: hit rate / bias ($\alpha=0.6$) & 36\% / $-2.98$ steps \\
-(60-step post-shift) & OOD changepoint & $\tau = 12$: hit rate / bias ($\alpha=0.6$) & 67\% / $-0.14$ steps \\
+\shortstack[l]{M3: Estimator\\inertia} & OOD changepoint & $\tau = 48$: hit rate / bias ($\alpha=0.6$) & 36\% / $-2.98$ steps \\
+\shortstack[l]{(60-step\\post-shift)} & OOD changepoint & $\tau = 12$: hit rate / bias ($\alpha=0.6$) & 67\% / $-0.14$ steps \\
  & IID in-support & $\tau = 48$ vs.\ $\tau = 12$: hit rate & 88\% vs.\ 87\% \\
 \botrule
 \end{tabular*}
 \footnotetext{Note: Control contrasts report paired Hopper raw return differences with 10,000-draw hierarchical bootstrap 95\% intervals. OOD denotes out-of-distribution delay regimes. M2 uses selection seeds 101--102 (20 paired episodes per seed); M3 evaluates open-loop delay traces on 200 post-changepoint observation changes.}
-\end{table}
+\end{table*}
 
 Third, to measure \emph{estimator inertia}, we sweep the forgetting constant $\tau \in \{8, 12, 24, 48\}$ across the 60-step window immediately following an out-of-distribution changepoint (Fig.~\ref{fig:mechanisms}c). Under slow forgetting ($\tau = 48$), mode accuracy drops to 36\%, and a low quantile ($\alpha = 0.60$) incurs a mean bias of $-2.98$ steps. Shortening forgetting to $\tau = 12$ restores mode accuracy to 67\% and narrows that bias to $-0.14$ steps, while keeping stationary accuracy intact (87\% versus 88\% on stationary delays). Fast forgetting thus eliminates transition lag without sacrificing stationary precision.
 
 Finally, we diagnose why even an oracle-age controller still trails zero-delay return under long fixed delays (Fig.~\ref{fig:ood_diag}). On offline transitions and zero-delay rollouts, 16-step open-loop prediction error remains tiny (mean squared error 0.0060 and 0.0057). Full-episode error stays modest on fixed eight- and sixteen-step delays (0.0066 and 0.0164), yet climbs 13- to 21-fold during the final 32 steps before an early fall (to 0.0795 and 0.1280). Normalized state norms jump concurrently, with 95th percentiles rising from 4.63 to 6.89 and 6.73. Because the lone zero-delay fall also reached a state norm of 6.95, we do not claim unidirectional causality. Rather, model error and action deviation escalate together inside out-of-distribution states near instability, explaining the residual oracle gap.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 %% Data sources for Claude rendering:
 %%   results/revision/E2/dm4prime/{open_loop_mse,step_metrics}.csv,
@@ -353,7 +369,7 @@ Finally, we diagnose why even an oracle-age controller still trails zero-delay r
 \small 16-step open-loop normalized state mean squared error and 95th-percentile normalized state norm $\|z\|_2$ across offline data, clean online rollouts, full delayed episodes, and the 32 steps preceding early termination under fixed delays of 8 and 16 steps.
 \vspace{1.0em}}}
 \caption{Deployment-state dynamics error diagnostic on Hopper. Open-loop 16-step prediction error remains low on offline and clean online trajectories (0.0057--0.0060) but expands 13--21$\times$ during the final 32 steps before early falls under 8-step and 16-step delays, co-occurring with out-of-distribution state norms.}\label{fig:ood_diag}
-\end{figure}
+\end{figure*}
 
 \subsection{Single-Age Upper-Quantile Control Resolves All Three Mechanisms on Held-Out Locomotion Policies}\label{subsec:res_hopper}
 
@@ -361,7 +377,7 @@ Do fast forgetting, single-age selection, and an upper quantile jointly resolve 
 
 Testing the locked controller on the three independent held-out seeds shows that each of its three changes is needed (Fig.~\ref{fig:hopper_holdout}a; full decomposition in Table~\ref{tab:app_hopper_full}). Faster forgetting alone helps after abrupt delay shifts. Under posterior averaging, however, it deepens losses on fixed delays of 4 to 16 steps, by up to 725.4 points, because sharper posterior swings amplify action averaging. Switching from averaging to single-age mode selection removes that fixed-delay loss. Yet the mode underestimates age under stochastic delays and loses return there. Moving from the mode to the $\alpha = 0.90$ upper quantile then raises return on all six stochastic regimes while leaving fixed delays unchanged. The gain is 486.9 to 830.5 points on five of these regimes. Every component is therefore necessary.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 %% Data sources for Claude rendering:
 %%   results/revision/E3/{decomposition,absolute,paired}.csv
@@ -372,11 +388,11 @@ Testing the locked controller on the three independent held-out seeds shows that
 \small (a) Four-stage paired progression on held-out seeds 103--105: $\text{Post-Avg}(48) \to \text{Post-Avg}(12) \to \text{MAP}(12) \to \text{UQ}(12, 0.90)$. (b) Absolute held-out returns across the six stochastic delay regimes comparing Direct, Post-Avg(48), In-Order, UQ(12, 0.90), and Oracle-Age.
 \vspace{1.2em}}}
 \caption{Held-out validation on Hopper (training seeds 103--105, 20 paired episodes per seed and scenario). (a)~Four-stage decomposition isolates forgetting speed, single-age selection, and upper-quantile bias. (b)~Single-age upper-quantile control recovers 34\%--70\% of the gap between the in-order arrival baseline and the oracle-age reference across all six stochastic delay regimes.}\label{fig:hopper_holdout}
-\end{figure}
+\end{figure*}
 
 Across all prespecified held-out criteria, single-age upper-quantile control passes cleanly (Fig.~\ref{fig:hopper_holdout}b and Table~\ref{tab:hopper_holdout}). Relative to posterior averaging, it wins decisively on three of four priority stress tests, peaking at $+1{,}133.3$ points ($[713.3, 1{,}510.2]$) on Markov switching. It also outperforms posterior averaging by $+836.6$ points on out-of-distribution changepoints and $+383.3$ points on out-of-distribution support shift. Relative to the strong in-order arrival baseline, it passes the confirmatory threshold with statistically clear gains on two of four priority regimes: $+323.3$ points ($[89.8, 568.1]$) on drifting delay and $+323.6$ points on out-of-distribution changepoints. Point estimates remain positive across all six stochastic regimes with zero degradation across all twelve scenarios and bitwise identity on clean and fixed delays. Altogether, upper-quantile control recovers 34\% to 70\% of the remaining gap between in-order arrival and the oracle-age reference.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Held-out Hopper evaluation on independent training seeds 103--105 (20 paired episodes per seed and scenario, raw return).}\label{tab:hopper_holdout}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -398,7 +414,7 @@ OOD changepoint$^*$ & 928.1 & 2,162.3 & 2,675.3 & \textbf{2,998.9} & $+323.6$ [$
 \botrule
 \end{tabular*}
 \footnotetext{Note: Post-Avg denotes legacy $\tau = 48$ and UQ(0.90) denotes $\text{UQ}(12, 0.90)$. Asterisks ($^*$) mark the four prespecified priority stress scenarios. Bold highlights the proposed controller column. Oracle-age reference returns on the six stochastic scenarios (top to bottom) are 3,409.4, 3,319.3, 3,355.0, 3,328.0, 2,053.7, and 3,441.7. Fixed delays 1 and 2 likewise match In-Order bitwise at 3,495.4 and 3,510.8 (complete 12-scenario table and four-stage decomposition in Appendix~\ref{app:tables}, Table~\ref{tab:app_hopper_full}).}
-\end{table}
+\end{table*}
 
 \subsection{Fixed-Quantile Deployment Generalizes to Measured 5G/WiFi Traces and Reveals Non-Terminating Boundaries}\label{subsec:res_transfer}
 
@@ -406,7 +422,7 @@ Does this locked configuration ($\tau = 12, \alpha = 0.90$) transfer without ret
 
 \textbf{Measured 5G and WiFi latency traces.} On Hopper across five seeds and five measured traces, fixed upper-quantile control passes every prespecified external check (Fig.~\ref{fig:transfer}a). Averaged equally across traces, it beats direct delayed control by $+864.2$ points at native scale and $+2{,}182.2$ points ($[2{,}009.6, 2{,}339.6]$) at $4\times$ scale. Against posterior averaging, it gains $+347.1$ points at native scale and $+934.7$ points ($[816.8, 1{,}046.0]$) at $4\times$ scale. Pooled performance matches in-order arrival safely ($-25.8$ native, $-8.3$ at $4\times$) with zero safety violations across all ten trace--scale combinations. On the most reordered cellular trace (\texttt{5g\_tmobile} at $4\times$, 8.6\% out-of-order arrivals), it gains $+262.4$ points ($[100.5, 426.3]$) over in-order arrival. Native parity reflects the underlying traffic profile: four of the five native traces carry zero delay on 82.6\% to 99.6\% of steps (Table~\ref{tab:app_traces}), where both single-age rules coincide.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 %% Data sources for Claude rendering:
 %%   results/revision/E5/{paired_by_scale,paired_by_trace}.csv,
@@ -419,7 +435,7 @@ Does this locked configuration ($\tau = 12, \alpha = 0.90$) transfer without ret
 \small (a) Paired return differences of $\text{UQ}(12, 0.90)$ versus Direct, Post-Avg(48), and In-Order across five measured 5G and WiFi traces at native and $4\times$ scales. (b) Left: clean-normalized gain over In-Order decreasing from Hopper (7.74\%) to Walker2d (2.56\%) and HalfCheetah (0.59\%), alongside the negative HalfCheetah contrast versus Post-Avg(48). Right: StackCube mean success occupancy across priority delay regimes.
 \vspace{1.2em}}}
 \caption{Zero-retuning transfer of fixed $\text{UQ}(12, 0.90)$ across measured wireless traces and diverse benchmarks. (a)~Large gains over direct control and posterior averaging hold on real 5G and WiFi traces with safe parity against in-order arrival. (b)~Cross-task transfer yields safe parity with positive gains on Walker2d and diffusion-policy StackCube, while exposing a clear boundary on non-terminating HalfCheetah.}\label{fig:transfer}
-\end{figure}
+\end{figure*}
 
 \textbf{Zero-retuning transfer to Walker2d and diffusion-policy StackCube.} Applying the exact same locked setting to Walker2d and StackCube triggers zero safety violations and preserves bitwise zero-delay identity (Table~\ref{tab:transfer}). Because prespecified single-scenario thresholds over in-order arrival are not met on every stress regime, the formal transfer verdict is \emph{safe parity} with positive pooled tendencies. Across the four priority Walker2d regimes, upper-quantile control beats posterior averaging by $+445.3$ points ($[195.6, 681.2]$). It also edges ahead of in-order arrival by $+156.4$ points, led by out-of-distribution support shift ($+295.3$). Across the three priority StackCube regimes, upper-quantile control boosts mean success occupancy by $+10.59$\,pp ($[3.81, 17.26]$) over direct control and $+1.81$\,pp over in-order arrival. Under out-of-distribution changepoints, it beats in-order arrival by $+3.99$\,pp ($[0.31, 8.59]$). Pooled over the three priority regimes, it finishes within $0.44$\,pp of the oracle-age reference (full breakdown in Table~\ref{tab:app_stackcube}).
 
@@ -427,24 +443,24 @@ Does this locked configuration ($\tau = 12, \alpha = 0.90$) transfer without ret
 
 \textbf{Runtime overhead and auxiliary checks.} We timed one training seed of Walker2d and StackCube on an NVIDIA Tesla T4 (Table~\ref{tab:app_timing}). On delayed Walker2d, the median per-step cost of upper-quantile control ranges from 3.40 to 15.78\,ms, close to posterior averaging (3.45 to 16.27\,ms). At zero delay its actions match direct control exactly, but the estimator still runs, so the step costs 1.28\,ms instead of 0.45\,ms. On non-replanning StackCube steps, median rollout time is 2.90 to 9.50\,ms, small beside the roughly 0.8\,s 95th-percentile cost of an eight-step diffusion replan. A separate check on PickCube confirmed ceiling saturation (100\% clean direct success and only 0.30\,pp separating in-order from oracle age under changepoints; Table~\ref{tab:app_pickcube}), motivating StackCube as our primary manipulation benchmark.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Zero-retuning external validation of fixed $\text{UQ}(12, 0.90)$ across measured 5G/WiFi traces and three additional benchmarks (5 seeds each).}\label{tab:transfer}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llccc}
 \toprule
-Benchmark (Policy / Unit) & Evaluation Scope & UQ $-$ Direct [95\% CI] & UQ $-$ Post-Avg [95\% CI] & UQ $-$ In-Order [95\% CI] \\
+\shortstack[l]{Benchmark\\(Policy / Unit)} & \shortstack[l]{Evaluation\\Scope} & UQ $-$ Direct [95\% CI] & UQ $-$ Post-Avg [95\% CI] & UQ $-$ In-Order [95\% CI] \\
 \midrule
-Hopper 5G/WiFi (IQL / return) & Native scale (5 traces) & $+864.2$ [$+752.0, +978.4$] & $+347.1$ [$+254.8, +451.5$] & $-25.8$ [$-79.6, +24.9$] \\
- & $4\times$ scale (5 traces) & $+2{,}182.2$ [$+2{,}009.6, +2{,}339.6$] & $+934.7$ [$+816.8, +1{,}046.0$] & $-8.3$ [$-63.1, +43.1$] \\
+\shortstack[l]{Hopper 5G/WiFi\\(IQL / return)} & \shortstack[l]{Native scale\\(5 traces)} & $+864.2$ [$+752.0, +978.4$] & $+347.1$ [$+254.8, +451.5$] & $-25.8$ [$-79.6, +24.9$] \\[3pt]
+ & \shortstack[l]{$4\times$ scale\\(5 traces)} & $+2{,}182.2$ [$+2{,}009.6, +2{,}339.6$] & $+934.7$ [$+816.8, +1{,}046.0$] & $-8.3$ [$-63.1, +43.1$] \\[3pt]
 \midrule
-Walker2d (IQL / return) & 4 priority scenarios & $+1{,}372.6$ to $+5{,}295.5^\dagger$ & $+445.3$ [$+195.6, +681.2$] & $+156.4$ [$+14.6, +300.4$] \\
-HalfCheetah (IQL / return) & 4 priority scenarios & $+26.3$ to $+464.8^\dagger$ & $-341.6$ [$-509.6, -192.9$] & $+62.4$ [$+1.5, +124.3$] \\
-StackCube (DP / pp) & 3 priority scenarios & $+10.59$ [$+3.81, +17.26$] & $+2.06$ [$-2.50, +6.53$] & $+1.81$ [$+0.19, +3.57$] \\
+\shortstack[l]{Walker2d\\(IQL / return)} & \shortstack[l]{4\\priority scenarios} & $+1{,}372.6$ to $+5{,}295.5^{\mathrm{a}}$ & $+445.3$ [$+195.6, +681.2$] & $+156.4$ [$+14.6, +300.4$] \\[3pt]
+\shortstack[l]{HalfCheetah\\(IQL / return)} & \shortstack[l]{4\\priority scenarios} & $+26.3$ to $+464.8^{\mathrm{a}}$ & $-341.6$ [$-509.6, -192.9$] & $+62.4$ [$+1.5, +124.3$] \\[3pt]
+\shortstack[l]{StackCube\\(DP / pp)} & \shortstack[l]{3\\priority scenarios} & $+10.59$ [$+3.81, +17.26$] & $+2.06$ [$-2.50, +6.53$] & $+1.81$ [$+0.19, +3.57$] \\[3pt]
 \botrule
 \end{tabular*}
-\footnotetext{Note: Post-Avg uses legacy $\tau = 48$ on MuJoCo locomotion and $\tau = 24$ on StackCube. Pooled contrasts weight priority scenarios or traces equally. $^\dagger$Range of per-scenario paired differences over Direct across the four priority regimes (all four CIs strictly positive on Walker2d and three of four on HalfCheetah; complete per-scenario CIs appear in Appendix~\ref{app:tables}, Table~\ref{tab:app_cross_loco}). Clean zero-delay returns are 3,387.0 (Hopper held-out), 6,106.1 (Walker2d), 10,620.0 (HalfCheetah), and 21.76\,pp (StackCube).}
-\end{table}
+\footnotetext{Note: Post-Avg uses legacy $\tau = 48$ on MuJoCo locomotion and $\tau = 24$ on StackCube. Pooled contrasts weight priority scenarios or traces equally. $^{\mathrm{a}}$Range of per-scenario paired differences over Direct across the four priority regimes (all four CIs strictly positive on Walker2d and three of four on HalfCheetah; complete per-scenario CIs appear in Appendix~\ref{app:tables}, Table~\ref{tab:app_cross_loco}). Clean zero-delay returns are 3,387.0 (Hopper held-out), 6,106.1 (Walker2d), 10,620.0 (HalfCheetah), and 21.76\,pp (StackCube).}
+\end{table*}
 
 \subsection{Local Cost-Ratio Calibration Aligns Conservatism Across Tasks and Reverses the Non-Terminating Failure}\label{subsec:res_calibration}
 
@@ -452,7 +468,7 @@ Can a zero-tuning local perturbation check predict when conservatism should rela
 
 \textbf{Cross-task cost ratios satisfy both prespecified directional checks.} Across all four tasks, first-arrival gating achieved 0\% clipping on both $-1$ and $+1$ offsets (Table~\ref{tab:calibration} and Fig.~\ref{fig:calibration}a). On HalfCheetah, overestimating age hurts more than underestimating (385.4 versus 282.5), locking $\hat{\alpha} = 0.40$. On StackCube, both error directions are nearly balanced (13.54 versus 13.06\,pp, reflecting missed grasps versus premature releases), locking $\hat{\alpha} = 0.50$. On fall-prone Walker2d and Hopper, underestimation dominates sharply, locking $\hat{\alpha} = 0.65$ and $\hat{\alpha} = 0.75$. These values pass both prespecified directional checks---$\hat{\alpha}_{\text{HalfCheetah}} < \min(\hat{\alpha}_{\text{Walker2d}}, \hat{\alpha}_{\text{Hopper}})$ and $0.40 < \hat{\alpha}_{\text{StackCube}} \le 0.75$---and yield the empirical risk ordering $0.40 < 0.50 < 0.65 < 0.75$.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 %% Data sources for Claude rendering:
 %%   results/revision/E6/calibration/costs.csv, results/revision/E6/holdout/pooled.csv,
@@ -465,13 +481,13 @@ Can a zero-tuning local perturbation check predict when conservatism should rela
 \small (a) Relative local one-step under- versus over-estimation costs and locked $\hat{\alpha}$ across HalfCheetah (0.40), StackCube (0.50), Walker2d (0.65), and Hopper (0.75). (b) Held-out paired contrasts on independent seeds 103--105 with shifted evaluation seeds comparing $\text{UQ}(12, \hat{\alpha})$ against $\text{UQ}(12, 0.90)$ and legacy posterior averaging.
 \vspace{1.2em}}}
 \caption{Local cost-ratio calibration across four benchmarks spanning offline RL and diffusion policies. (a)~Deterministic one-step perturbation ratios order conservatism cleanly from non-terminating locomotion to fall-prone balance. (b)~On independent held-out seeds and fresh evaluation seeds, $\hat{\alpha} = 0.40$ reverses fixed-quantile failure on HalfCheetah by $+621.7$ points. Calibrated quantiles outperform legacy posterior averaging on all four tasks but do not improve on fixed $\alpha = 0.90$ for the three fall-prone or contact-sensitive tasks.}\label{fig:calibration}
-\end{figure}
+\end{figure*}
 
 \textbf{Independent held-out reversal on HalfCheetah.} On held-out seeds with shifted episodes, lowering HalfCheetah's quantile from 0.90 to $\hat{\alpha} = 0.40$ passes the primary reversal hypothesis decisively (Fig.~\ref{fig:calibration}b and Table~\ref{tab:calibration}). Calibrated upper-quantile control beats fixed $\alpha = 0.90$ by $+621.7$ points ($[485.0, 761.7]$) and beats in-order arrival by $+608.6$ points. Crucially, it reverses the earlier deficit against legacy posterior averaging into a clear gain of $+176.9$ points ($[27.8, 330.8]$). It also maintains a positive point margin of $+161.7$ ($[-22.4, 341.4]$) over fast-forgetting posterior averaging ($\tau = 12$). Because fixed $\alpha = 0.90$ trails fast-forgetting posterior averaging by $-460.0$, relaxing excessive conservatism drives the reversal rather than forgetting speed alone.
 
 \textbf{Behavior on fall-prone and contact-sensitive tasks.} On the remaining three tasks, calibrated quantiles likewise beat legacy posterior averaging cleanly on held-out seeds (Table~\ref{tab:calibration}). Gains reach $+351.3$ points on Walker2d, $+279.4$ points on Hopper, and $+3.01$\,pp ($[0.19, 5.95]$) on StackCube---where fixed $\alpha = 0.90$ attains $+4.82$\,pp---with zero safety violations across all four tasks. Against fixed $\alpha = 0.90$, however, locally calibrated quantiles produce negative point estimates whose intervals cross zero on all three failure- or contact-sensitive domains (Table~\ref{tab:calibration}). Prespecified non-inferiority relative to $\alpha = 0.90$ was therefore not established on Hopper (lower bound $-210.1$ beyond margin $-101$) or StackCube (lower bound $-5.61$\,pp beyond $-3.0$\,pp). As an exploratory interpretation, local $\pm 1$-step offsets measure small-error linear slope, whereas stochastic delays expose fall-prone policies to larger multi-step errors where underestimation costs rise nonlinearly. In our four tasks, the only task with $\hat{\alpha}$ below 0.50 was also the only task where lowering $\alpha$ helped. Whether such a threshold generalizes remains untested, so we treat the local check as a diagnostic and keep $\alpha \approx 0.90$ as the default wherever failure cliffs exist.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Local cost-ratio calibration (seeds 101--102) and independent held-out validation (seeds 103--105, evaluation seeds shifted by $+10^7$) across four tasks.}\label{tab:calibration}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -486,7 +502,7 @@ Hopper (return) & 2,323.7 / 820.5 & 0.75 & $-$97.2 [$-$210.1, $+$12.7] & \textbf
 \botrule
 \end{tabular*}
 \footnotetext{Note: All held-out contrasts weight priority delay scenarios equally (4 scenarios for MuJoCo, 3 for StackCube) with 95\% hierarchical bootstrap intervals. Post-Avg denotes legacy $\tau = 48$ on MuJoCo and $\tau = 24$ on StackCube. Bold entries denote intervals strictly above zero. On StackCube held-out seeds, fixed UQ(0.90) $-$ Post-Avg(24) is $+4.82$\,pp [$+1.65, +7.95$]. HalfCheetah fixed-delay oracle returns during calibration are low (228 at $d=2$, $-184$ at $d=4$). Its overestimation cost exceeds its underestimation cost at both delays, but the absolute costs are uncertain.}
-\end{table}
+\end{table*}
 
 %%=============================================================%%
 \section{Discussion and Limitations}\label{sec:discussion}
@@ -516,34 +532,34 @@ We investigated why accurate Bayesian age inference can still degrade closed-loo
 
 \backmatter
 
-\bmhead{Acknowledgements}
-Not applicable.
-
-\section*{Declarations}
+\section*{Statements and Declarations}
 
 \begin{itemize}
 \item \textbf{Funding:} [To be completed by authors prior to submission.]
 \item \textbf{Conflict of interest / Competing interests:} The authors declare that they have no competing financial or personal interests that could have appeared to influence the work reported in this paper.
 \item \textbf{Ethics approval and consent to participate:} Not applicable. This study uses physics simulations and publicly available anonymized network latency traces; no human participants or animal subjects were involved.
 \item \textbf{Consent for publication:} Not applicable.
-\item \textbf{Data availability:} All locomotion datasets are publicly available via Minari (\texttt{mujoco/\{hopper,walker2d,halfcheetah\}/medium-v0}), robotic manipulation demonstrations are generated from official ManiSkill3 (\texttt{v3.0.1}) assets, and cellular latency traces originate from the public PAM 2025 multi-carrier 5G dataset~\cite{chen2025pam5g}. The two WiFi round-trip-time traces were recorded by the authors; [authors to state how these traces can be obtained]. Aggregated result tables and evaluation manifests are archived in the project repository.
+\item \textbf{Data availability:} All locomotion datasets are publicly available via Minari (\texttt{mujoco/\{hopper,\allowbreak walker2d,\allowbreak halfcheetah\}/medium-v0}), robotic manipulation demonstrations are generated from official ManiSkill3 (\texttt{v3.0.1}) assets, and cellular latency traces originate from the public PAM 2025 multi-carrier 5G dataset~\cite{chen2025pam5g}. The two WiFi round-trip-time traces were recorded by the authors; [authors to state how these traces can be obtained]. Aggregated result tables and evaluation manifests are archived in the project repository.
 \item \textbf{Materials availability:} Not applicable.
 \item \textbf{Code availability:} The complete implementation, configuration generators, statistical aggregation scripts, and unit tests will be made publicly available upon publication at [repository URL].
 \item \textbf{Author contribution:} [To be completed by authors prior to submission using CRediT roles.]
 \end{itemize}
 
 \begin{appendices}
+\renewcommand{\theHtable}{\thesection.\arabic{table}}
 
 %%=============================================================%%
 \section{Discrete-Hazard Posterior Verification and Parameter Grid}\label{app:derivation}
+\setcounter{table}{0}
 %%=============================================================%%
 
 \subsection{Empirical Verification of Proposition~\ref{prop:hazard}}
 
 Given an exact stationary delay distribution $q$ and acknowledgement lag $\ell = 1$, we compare the total variation distance $\operatorname{TV}(p, \hat{p}_{\text{emp}}) = \frac{1}{2}\sum_k |p(k) - \hat{p}_{\text{emp}}(k)|$ between the empirical age distribution collected over 200,000 simulated channel steps (conditioned on observation changes and feasible bound $K$) and two analytical posteriors: the legacy truncated unconditional-CDF formula and the discrete-hazard posterior of Eq.~\eqref{eq:hazard_posterior}. Table~\ref{tab:app_tv} confirms that telescoping survival factors reduce total variation error from 0.065--0.661 down to $\le 0.003$.
 
-\begin{table}[h]
+\begin{table*}[tp]
 \caption{Total variation distance against empirical age distributions over 200,000 simulated steps given true delay distribution $q$ ($\ell = 1$).}\label{tab:app_tv}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccc}
 \toprule
 Delay Distribution & Feasible Bound $K$ & Legacy CDF Truncation TV & Discrete-Hazard Posterior TV \\
@@ -555,14 +571,15 @@ $\{8, 12, 16\}$ & 10 & 0.590 & 0.000 \\
 $\{8, 12, 16\}$ & 11 & 0.661 & 0.000 \\
 \botrule
 \end{tabular*}
-\end{table}
+\end{table*}
 
 \subsection{Hopper Parameter-Selection Grid on Selection Seeds}
 
 Table~\ref{tab:app_grid} reports the complete $3 \times 3$ selection grid over $\tau \in \{8, 12, 48\}$ and $\alpha \in \{0.60, 0.75, 0.90\}$ evaluated exclusively on training seeds 101--102 across all twelve Hopper scenarios (5,280 newly evaluated episodes paired against 480 archived in-order episodes). Any candidate whose paired difference against in-order arrival fell below $-300$ return in any scenario was filtered out before ranking by mean priority-scenario gain.
 
-\begin{table}[h]
+\begin{table*}[tp]
 \caption{Complete Hopper selection grid on training seeds 101--102 (paired return difference vs.\ In-Order).}\label{tab:app_grid}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}cccccc}
 \toprule
 Rank (Pre / Post) & Decay $\tau$ & Quantile $\alpha$ & 4-Priority Mean & Worst-Scene Mean & Safety Filter ($<-300$) \\
@@ -578,15 +595,16 @@ Rank (Pre / Post) & Decay $\tau$ & Quantile $\alpha$ & 4-Priority Mean & Worst-S
 9 / --- & 48 & 0.60 & $-$134.1 & $-$769.1 & Failed (4 scenarios) \\
 \botrule
 \end{tabular*}
-\end{table}
+\end{table*}
 
 %%=============================================================%%
 \section{Per-Scenario Benchmark Results and Secondary Metrics}\label{app:tables}
+\setcounter{table}{0}
 %%=============================================================%%
 
 This appendix supplies full per-scenario breakdowns: Table~\ref{tab:app_hopper_full} presents all twelve held-out Hopper scenarios with the four-stage decomposition; Table~\ref{tab:app_cross_loco} reports Walker2d and HalfCheetah absolute returns and paired differences against direct control; Table~\ref{tab:app_stackcube} lists primary and secondary StackCube endpoints; and Table~\ref{tab:app_traces} audits all five measured wireless traces.
 
-\begin{sidewaystable}
+\begin{sidewaystable*}
 \caption{Complete 12-scenario held-out Hopper returns and sequential four-stage decomposition on training seeds 103--105 (20 paired episodes per seed, raw return).}\label{tab:app_hopper_full}
 \begin{tabular*}{\textheight}{@{\extracolsep\fill}lrrrrrrrr}
 \toprule
@@ -608,9 +626,9 @@ OOD changepoint$^*$ & 928.1 & 2,162.3 & 2,675.3 & 2,998.9 & 3,441.7 & $+254.8$ &
 \botrule
 \end{tabular*}
 \footnotetext{Note: Stage deltas trace the sequential progression $\text{Post-Avg}(48) \xrightarrow{\Delta_{48\to 12}} \text{Post-Avg}(12) \xrightarrow{\Delta_{\text{Avg}\to\text{MAP}}} \text{MAP}(12) \xrightarrow{\Delta_{\text{MAP}\to\text{UQ}}} \text{UQ}(12, 0.90)$. Asterisks ($^*$) mark the four prespecified priority stress scenarios.}
-\end{sidewaystable}
+\end{sidewaystable*}
 
-\begin{sidewaystable}
+\begin{sidewaystable*}
 \caption{Per-scenario performance on Walker2d and HalfCheetah under fixed $\text{UQ}(12, 0.90)$ (5 training seeds, 20 episodes per seed, raw return).}\label{tab:app_cross_loco}
 \begin{tabular*}{\textheight}{@{\extracolsep\fill}llrrrrrc}
 \toprule
@@ -633,15 +651,16 @@ HalfCheetah & Clean delay 0 & 10,620.0 & 10,620.0 & 10,620.0 & 10,620.0 & 10,620
 \botrule
 \end{tabular*}
 \footnotetext{Note: Asterisks ($^*$) denote priority stress scenarios pooled in Table~\ref{tab:transfer}.}
-\end{sidewaystable}
+\end{sidewaystable*}
 
-\begin{table}[h]
+\begin{table*}[tp]
 \caption{Per-scenario StackCube performance under fixed $\text{UQ}(12, 0.90)$ (5 training seeds, 10 episodes per seed, percentage points).}\label{tab:app_stackcube}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrrr}
 \toprule
 Endpoint & Scenario & Direct & Post-Avg(24) & In-Order & UQ(12, 0.90) & Oracle-Age \\
 \midrule
-Mean success occupancy & Clean delay 0 & 21.76 & --- & --- & 21.76 & --- \\
+\shortstack[l]{Mean success\\occupancy} & Clean delay 0 & 21.76 & --- & --- & 21.76 & --- \\
 (primary, pp) & Fixed delay 4 & 0.42 & 25.27 & 27.85 & 27.85 & 27.85 \\
  & Markov switching$^*$ & 19.96 & 19.23 & 22.44 & 23.54 & 24.25 \\
  & OOD changepoint$^*$ & 0.50 & 18.40 & 17.70 & 21.69 & 20.48 \\
@@ -655,13 +674,13 @@ Success once (\%) & Markov switching & 58.00 & 48.00 & 56.00 & 58.00 & 56.00 \\
  & OOD changepoint & 2.00 & 54.00 & 58.00 & 62.00 & 52.00 \\
  & OOD drifting & 40.00 & 58.00 & 58.00 & 56.00 & 58.00 \\
 \midrule
-Post-change occ.\ (pp) & OOD changepoint & 0.67 & 24.53 & 23.60 & 28.92 & 27.31 \\
+\shortstack[l]{Post-change\\occ.\ (pp)} & OOD changepoint & 0.67 & 24.53 & 23.60 & 28.92 & 27.31 \\
 \botrule
 \end{tabular*}
 \footnotetext{Note: Clean zero-delay verification compared Direct and UQ(12, 0.90) bitwise (50.00\% end success, 56.00\% success once). Asterisks ($^*$) mark priority scenarios pooled in Table~\ref{tab:transfer}.}
-\end{table}
+\end{table*}
 
-\begin{sidewaystable}
+\begin{sidewaystable*}
 \caption{Measured 5G and WiFi trace characteristics (50\,ms control step, $D_{\max} = 32$) and per-trace Hopper paired gains of $\text{UQ}(12, 0.90)$ (5 seeds, 20 episodes per seed).}\label{tab:app_traces}
 \begin{tabular*}{\textheight}{@{\extracolsep\fill}llrrrrrr}
 \toprule
@@ -680,10 +699,11 @@ Trace & Scale & p50 / p95 / max & Zero (\%) & OOO (\%) & UQ $-$ Direct & UQ $-$ 
 \botrule
 \end{tabular*}
 \footnotetext{Note: Delay quantiles are in control steps. Zero (\%) denotes percentage of zero-delay steps; OOO (\%) denotes out-of-order arrival percentage. All ten trace--scale combinations passed the prespecified $-100$ safety criterion against In-Order.}
-\end{sidewaystable}
+\end{sidewaystable*}
 
 %%=============================================================%%
 \section{Reproducibility, Implementation Details, and Auxiliary Diagnostics}\label{app:repro}
+\setcounter{table}{0}
 %%=============================================================%%
 
 \subsection{Training Hyperparameters, Scenarios, and Reproducibility}
@@ -698,7 +718,7 @@ Trace & Scale & p50 / p95 / max & Zero (\%) & OOO (\%) & UQ $-$ Direct & UQ $-$ 
 
 Table~\ref{tab:app_pickcube} documents why PickCube lacked discriminative headroom across delay-compensation rules, while Table~\ref{tab:app_timing} summarizes synchronized CUDA execution times measured on an NVIDIA Tesla T4.
 
-\begin{table}[h]
+\begin{table*}[tp]
 \caption{PickCube ceiling diagnostic (2 training seeds, 20 episodes per seed, percentage points).}\label{tab:app_pickcube}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrr}
 \toprule
@@ -711,10 +731,11 @@ OOD changepoint & Success once (\%) & 17.5 & 97.5 & 100.0 & 100.0 \\
  & Post-change occupancy (pp) & 4.10 & 27.20 & 36.03 & 36.33 \\
 \botrule
 \end{tabular*}
-\end{table}
+\end{table*}
 
-\begin{table}[h]
+\begin{table*}[tp]
 \caption{Synchronized NVIDIA Tesla T4 per-step controller runtime latency (ms, median p50 / 95th percentile p95, seed 101).}\label{tab:app_timing}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrr}
 \toprule
 Task (Architecture) & Scenario & Direct & Post-Avg & In-Order & UQ(12, 0.90) \\
@@ -731,10 +752,11 @@ StackCube (DP) & Clean delay 0 & 0.05 / 768.7 & --- & --- & 0.84 / 779.2 \\
 \botrule
 \end{tabular*}
 \footnotetext{Note: On StackCube, p50 reflects non-replanning control steps (7 of every 8 steps) whereas p95 captures the eight-step diffusion sampling step.}
-\end{table}
+\end{table*}
 
 \end{appendices}
 
+\clearpage
 \bibliography{references}
 
 \end{document}
