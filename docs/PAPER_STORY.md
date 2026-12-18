@@ -2,7 +2,7 @@
 
 > 遵循写作规范：`paperwrite/skills/research-paper-story-writing/SKILL.md`、`paperwrite/templates/PAPER_STORY_TEMPLATE.md` 及 `docs/revision/GEMINI_PAPER_BRIEF.md`。
 >
-> **证据铁律**：本文与未来正文中的每一个数字均来自 §8 所列的已提交仓库结果文件，不引入未核实数值；所有文献仅引用 `paper/references.bib` 中经 Crossref / arXiv / DBLP 核实的条目，未核实条目一律写 `[CITE: …]`。
+> **证据铁律**：本文与未来正文中的每一个数字均来自 §8 所列的已提交仓库结果文件，不引入未核实数值；所有文献仅引用 `paper/references.bib` 中有元数据证据的条目（核验限制见 `paper/REVIEW_NOTES.md`），未核实条目一律写 `[CITE: …]`。
 >
 > **内部标签禁令**：正文中绝不出现 `E1–E6`、`P2a`、`P2b-1`、`T6`、`T10`、`D-M4′`、PR 编号或数据遗失经过；仅在本文 §8 证据索引与内部备注中用于定位仓库文件。
 
@@ -10,18 +10,23 @@
 
 ## 0. Target Venue Specification (*Arabian Journal for Science and Engineering*, Springer)
 
-经核对 Springer *Arabian Journal for Science and Engineering*（AJSE，Journal ID `13369`，ISSN `2193-567X` / `2191-4281`，中科院 3 区，SCIE 混合非强制 OA）官方投稿指南与 Springer Nature 官方 LaTeX 模板（v12 / `sn-jnl.cls` Version 3.1 Dec 2024），本文采用以下投稿规格：
+作者已将目标期刊从旧任务书 §2 的 Applied Intelligence 改为 AJSE。2026-12-17 直接读取 [AJSE 官方投稿指南][guide]。下表按 Research Article 核对。旧提纲中的字数目标属于写作偏好。
 
-| 规格项 | *Arabian Journal for Science and Engineering* 要求 | 本文执行口径 |
+| 项目 | 已核对的要求与本稿处理 | 来源 |
 |---|---|---|
-| **LaTeX 模板** | Springer Nature 官方模板 `\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}`，单文件 `.tex` 提交（不使用 `\input` 拆分），配套 `sn-jnl.cls`、`sn-mathphys-num.bst` 与 `.bib` | 直接在 `paper/manuscript.tex` 中撰写完整可编译 LaTeX，主文保持干净（中文提纲、角色标注与对抗自审放在独立审阅文档 `paper/REVIEW_NOTES.md`） |
-| **结构** | 标准工程与计算机科学期刊结构：Abstract → Keywords → Introduction → Related Work → Problem Formulation and Method → Experiments and Results → Discussion and Limitations → Conclusion → Declarations → Appendices → References | 按 SKILL 第 1 节顺序规划并定稿，Results 小节采用结论式小标题 |
-| **摘要（Abstract）** | **150–250 词**，单段自洽，不含未定义缩写、公式编号与参考文献 | 控制在 **200–230 词**，遵循 SKILL §4 通俗摘要规范，至多 ~6 个关键数字，不用内部符号 |
-| **关键词（Keywords）** | **4–6 个**，通过 `\keywords{...}` 声明 | 5 个精准关键词（见 §3） |
-| **Highlights** | AJSE 不强制要求 Highlights | 不单列 Highlights，聚焦摘要与图文清晰度 |
-| **正文篇幅与可读性** | 无硬性页数上限，强调工程严谨性与可读性 | 遵循 SKILL §8 可读性预算：平均句长 $\le 25$ 词（目标 20–23），$>35$ 词句子 $<5\%$（上限 $\le 15\%$），Results/Discussion 术语标签 $\le 2$/百词，Results 数字 $\le 8\text{–}12$/百词 |
-| **参考文献格式** | Springer Math & Physical Sciences 数字方括号顺序引用（`sn-mathphys-num.bst`，`[1]`、`[2, 3]`） | 全部来自核实后的 `paper/references.bib`（37 条，兼容 `doi`、`eprint`、`archivePrefix`） |
-| **强制声明（Declarations）** | 参考文献前无编号 `\section*{Declarations}` 列出：*Funding*、*Conflict of interest / Competing interests*、*Ethics approval and consent to participate*、*Consent for publication*、*Data availability*、*Materials availability*、*Code availability*、*Author contribution*（不适用项写 `Not applicable`） | 在 `paper/manuscript.tex` 末尾按 `sn-jnl` 模板完整列出全部 8 项声明 |
+| 语言与结构 | 全文英语，统一英式或美式拼写。原创论文包括摘要（目的、方法、结果、结论）、引言、实验方法、结果与讨论、致谢、参考文献、图注和表。本文另设相关工作与结论。 | [Editorial Procedure / Types of Papers][guide] |
+| 标题页 | 标题、作者姓名、所属机构与所在地、通讯作者和有效邮箱，有 ORCID 时列出。致谢放在标题页，资助机构写全称。作者信息待补。 | [Title Page / Text][guide] |
+| 摘要与关键词 | 150–250 词，避免未定义缩写和未说明的引用，关键词 4–6 个。现稿 247 词，5 个关键词。 | [Abstract / Keywords][guide] |
+| 排版与提交 | 推荐 Springer Nature 模板和 `iicol` 双栏。十进制标题层级最多三级。提交可编辑源码、样式、图件及编译好的 PDF。现稿采用 `[pdflatex,iicol,sn-mathphys-num]`。单一主文件及具体 BST 属模板选择。 | [Text][guide] · [官方模板][template] |
+| 引用 | 正文用数字方括号，文末顺序编号，仅列正文引用的已发表或已接收作品。可用 DOI 写成完整链接。预印本资格须由作者确认。 | [References][guide] |
+| 图表 | 表格按阿拉伯数字编号、依次引用，附表题和表下注。图件另交高质量原件。现稿按作者指定为各附录表加字母前缀，六幅图尚为占位。 | [Tables / Artwork / Types of Papers][guide] |
+| 声明 | 以 “Statements and Declarations” 为标题，列明适用声明，披露利益冲突及资助。现稿保留八个项目，未确认所有稿件均须八项齐全。 | [Title Page / Competing Interests][guide] |
+| 推荐审稿人 | 准备四名具博士学位的国际专家，机构和国家互异，来自作者所在国以外，无利益冲突、近两年无合作，提供姓名、院系、单位及机构邮箱。 | [Suggested Reviewers][guide] |
+
+未核实原创研究稿件的页数上限、Highlights 要求、强制单段摘要、固定章节顺序及投稿系统的目录限制。四页上限仅适用于 Technical Notes。可读性预算来自写作技能 §8，见 `paper/REVIEW_NOTES.md`。
+
+[guide]: https://link.springer.com/journal/13369/submission-guidelines
+[template]: https://www.springernature.com/gp/authors/campaigns/latex-author-support
 
 ---
 

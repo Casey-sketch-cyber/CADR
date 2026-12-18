@@ -4,45 +4,56 @@
 
 - **Target journal**: *Arabian Journal for Science and Engineering* (AJSE, Springer, Journal ID `13369`, SCIE hybrid/subscription track)
 - **Official template installed**: Springer Nature LaTeX Authoring Template v12 (`paper/sn-jnl.cls`, Version 3.1 Dec 2024; `paper/sn-mathphys-num.bst`)
-- **Authoritative manuscript**: `paper/manuscript.tex` (single self-contained `.tex` file, no `\input`, `\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}`)
-- **Bibliography**: `paper/references.bib` (37 verified entries, all 37 cited in `paper/manuscript.tex`)
+- **Authoritative manuscript**: `paper/manuscript.tex` (single self-contained `.tex` file, no `\input`, `\documentclass[pdflatex,iicol,sn-mathphys-num]{sn-jnl}`)
+- **Bibliography**: `paper/references.bib` (37 entries checked with limitations below, all 37 cited in `paper/manuscript.tex`)
 
 ---
 
-## 1. Automated Verification Summary
+## 1. Proof and evidence checks (2026-12-17)
 
-### 1.1 Format, Syntax, Citations, Cross-References & Policy Checks
+### 1.1 AJSE and rendered proof
 
-| Check | Result | Details |
-|---|---|---|
-| Abstract word count | **PASS (230 words)** | Strictly $\le 250$ words (AJSE limit); unstructured single paragraph; 0 citations, 0 equations, 0 undefined abbreviations |
-| Keywords | **PASS (5 keywords)** | Within AJSE 4–6 range |
-| Citations (`\cite`) vs `paper/references.bib` | **PASS (37 / 37)** | 0 missing keys, 0 uncited entries |
-| Labels & cross-references (`\ref`, `\eqref`) | **PASS (57 unique)** | 0 duplicate labels, 0 undefined refs; all equations (1)–(9), Prop. 1, Alg. 1, Figs. 1–6, Tables 1–4, and Appendix Tables A1–A2, B1–B4, C1–C2 are referenced |
-| LaTeX environments / braces / inline `$` / tabular columns | **PASS (0 errors)** | Every `\begin`–`\end`, `{}` pair, inline `$`, and column count across all 12 tables verified via Python parser |
-| Springer `sn-jnl.cls` conventions | **PASS** | Uses `\botrule` (0 `\bottomrule`), `\backmatter`, `\bmhead{Acknowledgements}`, all 8 mandatory Declarations, `\begin{appendices}`, `\footnotesize` (`7pt` in `sn-jnl.cls`) on wide portrait tables, and official `\begin{sidewaystable}` + `\textheight` for 8–9 column Appendix B tables (since single-column `sn-jnl` textwidth is `31pc` $\approx 131\text{ mm}$) |
-| Internal IDs / forbidden words scan | **PASS (0 leaks)** | 0 occurrences of `E1–E6`, `P0–P2`, `T0/T6/T10`, `D-M4`/`dm4`, `SC-H`/`SC-E6`, `PR #`, `novel`/`unprecedented`/`state-of-the-art`, `Applied Intelligence`, or StackCube data-loss/retraining narrative |
-| StackCube reproducibility rule (`GEMINI_PAPER_BRIEF.md` §1.4) | **PASS** | Exact sentence `"The StackCube dynamics models were trained on replayed official ManiSkill demonstrations."` appears once in Appendix C only |
-| **Local PDF compilation (`pdflatex` + `bibtex`)** | **NOT RUN LOCALLY** | No TeX distribution (`pdflatex`/`xelatex`/`bibtex`/`tectonic`) is installed in the Windows workspace; PDF compilation and visual overflow check must be run on Overleaf or a TeX-equipped machine before submission |
+The [AJSE guide](https://link.springer.com/journal/13369/submission-guidelines) recommends two columns. The abstract has 247 words and the paper has five keywords. See `docs/PAPER_STORY.md` §0 for the full checklist and unresolved requirements. The committed class and style blobs match the [official v12 ZIP](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12) byte for byte. The class retains CR-only endings. A Windows checkout can expand LF in the BST.
 
-### 1.2 Prose Readability Report (`SKILL.md` §8 Budget, Adapted to LaTeX Prose)
+| Test | Result |
+|---|---|
+| Tectonic 0.15.0 (XeTeX, integrated BibTeX), isolated build | 25 pages, 0 errors, 0 undefined citations or references, 0 overfull horizontal or vertical boxes, 0 PDF `??` markers |
+| Structure | 57 distinct labels, 37 bibliography entries rendered. Numeric sequences match row by row across all 12 tables against a408a44. |
+| Visual inspection of all pages | Proposition 1 on p. 5, Algorithm 1 on p. 7, six figure placeholders, Tables 1–4 on pp. 10, 12–14 including the rightmost contrast in Table 3. References on pp. 23–25. |
+| Appendix destinations checked in PDF | A1–A2 on pp. 16–17, B1–B4 on pp. 18–21, C1–C2 on p. 22. B1, B2 and B4 rotate. |
+| Remaining diagnostics | Underfull boxes, font substitutions, bookmark and empty-anchor warnings, and repeated PDF object messages. All 12 table destinations resolve to the correct pages. No local pdfLaTeX run. |
 
-Excludes tables, captions, display equations, algorithms, proposition/proof boxes, and citations. Technical label list matches `docs/PAPER_STORY.md` §6 (`CADR, IQL, DP, UQ, MAP, ACK, EM, OOD, MSE, LQG, RL, VLA, DFBT, DT-CORL, ACDA, RTC, NCS, Post-Avg, In-Order, Oracle-Age`).
+### 1.2 Readability
 
-| Section | Words | Mean SL ($\le 25$) | Max SL ($\le 40\text{–}50$) | Share $>35\text{w}$ ($\le 15\%$, aim $<5\%$) | Num / 100w (Results $\le 8\text{–}12$) | Labels / 100w (Res/Disc $\le 2.0$) |
-|---|---:|---:|---:|---:|---:|---:|
-| 1. Introduction | 626 | 18.9 | 31 | 0% | 1.6 | 0.0 |
-| 2. Related Work | 409 | 20.4 | 35 | 0% | 0.0 | 0.0 |
-| 3. Problem Formulation & Method | 1,921 | 18.3 | 34 | 0% | 6.0 | 0.3 |
-| 4. Experiments & Results | 1,938 | 19.0 | 34 | 0% | 10.9 | 0.0 |
-| 5. Discussion & Limitations | 485 | 18.1 | 31 | 0% | 1.4 | 0.0 |
-| 6. Conclusion | 122 | 20.0 | 33 | 0% | 1.6 | 0.0 |
-| **ALL MAIN PROSE** | **5,501** | **18.8** | **35** | **0%** | — | — |
+Adapted the paperwrite §8 sentence count to a clean prose export. Removed floats, headings, citations, reference numbers, display equations, declarations and TeX commands. Counted whitespace tokens, retained simple inline numbers and represented other inline math by one token. Labels count named abbreviations such as UQ, MAP, OOD and Post-Avg. The results are diagnostic and depend on sentence splitting.
 
-- Sentences $> 35$ words: **0**
-- Sentences with $> 1$ bracketed confidence interval: **0**
+| Section | Words | Sentences | Mean | Max | >35 | Numbers/100 | Labels/100 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Abstract | 247 | 10 | 24.7 | 34 | 0.0% | 1.6 | 0.0 |
+| 1 | 593 | 32 | 18.5 | 31 | 0.0% | 0.7 | 0.0 |
+| 2 | 409 | 20 | 20.4 | 35 | 0.0% | 0.0 | 0.0 |
+| 3 | 1833 | 95 | 19.3 | 41 | 3.2% | 1.4 | 0.5 |
+| 4 | 1839 | 100 | 18.4 | 34 | 0.0% | 6.3 | 0.1 |
+| 5 | 508 | 29 | 17.5 | 31 | 0.0% | 0.0 | 0.0 |
+| 6 | 148 | 8 | 18.5 | 36 | 12.5% | 0.7 | 0.0 |
+| A | 123 | 4 | 30.8 | 52 | 25.0% | 6.5 | 0.8 |
+| B | 45 | 1 | 45.0 | 45 | 100.0% | 0.0 | 0.0 |
+| C | 287 | 12 | 23.9 | 66 | 25.0% | 14.6 | 1.4 |
 
----
+Across 6,032 words and 311 sentences, mean length is 19.4 words and 9 sentences (2.9%) exceed 35 words. Each main section meets the mean and long-sentence limits. Appendices A and B exceed the mean target. A, B and C exceed the long-sentence share, with just one sentence in B. Author review is appropriate before any prose changes.
+
+### 1.3 Bibliographic evidence
+
+Checked 22 original DOI records against Crossref and 15 arXiv records (two overlaps). Used published versions for differences in author order, names or title, including [Bouteiller](https://dblp.org/rec/conf/iclr/BouteillerRBPB21.html), RSS 2023/2025 and [Zhan](https://proceedings.iclr.cc/paper_files/paper/2026/hash/da1131a86ac3c70e0b7cae89c3d4df22-Abstract-Conference.html). Checked [Karamzade 2024](https://dblp.org/rec/conf/rlc/Karamzade0KF24.html), [L4DC 2026](https://proceedings.mlr.press/v331/karamzade26a.html) and [IQL](https://openreview.net/forum?id=68n2s9ZJWF8). Added volumes and pages for [Wu](https://proceedings.mlr.press/v267/wu25ag.html), [Wikman](https://proceedings.mlr.press/v306/wikman26a.html) and [Black](https://proceedings.neurips.cc/paper_files/paper/2025/hash/300ccb2187dedd4edcc07f7e76d8e553-Abstract-Conference.html), including the NeurIPS DOI. PAM now prints Springer, Cham. Five miscellaneous entries now show arXiv links.
+
+[Holm](https://www.jstor.org/stable/i412579) was checked against the issue contents. [Smith 1957](https://scispace.com/papers/closer-control-of-loops-with-dead-time-15zeldgtua) has secondary support only. No DOI was established for either. No pagination or DOI was inferred for records without those fields. Confirm acceptance or obtain editorial guidance for Georges, Lee, Mednikov, Wafi and Younis, currently cited as preprints.
+
+### 1.4 Numerical checks against a408a44
+
+- Re-ran `scripts/revision/age_posterior_check.py` with seed 0. Each distribution uses 200,000 steps including initialization. All five A1 pairs match. Lines 194 and 303 describe the selected long-delay rows. Other printed bounds include legacy TV 0 and 0.206, so the range does not cover every bound.
+- The three local 5G CSV hashes match `E5/plan/manifest.json`. The AT&T inferred outage starts 1,000 ms after the preceding sample. The design note `gemini_e4e5_design.md` line 219 and converter lines 164, 250–251 specify (1,000, 5,000] ms. The manifest confirms half RTT, 50 ms and scales 1 and 4. No original converter invocation was retained in E5.
+- Checked T6 paired returns and PickCube, P2a hit rates, E1 offsets, E3 absolute, paired and decomposition rows, E4 pooled, paired and timing rows, E5 scaled contrasts, E6 calibration and held-out results and StackCube v2 main and calibration results. The six E3 oracle-gap fractions span 34.10%–69.57%. The calibrated HalfCheetah gain rounds to 621.7 and the StackCube oracle difference to 0.44 pp.
+- **Scope for author review, manuscript line 444.** Walker2d priority scenarios support the stated median ranges. Including IID in-support in `E4/timing.csv` lowers the UQ minimum to 3.09 ms and Post-Avg to 3.17 ms. Table C2 shows selected scenarios. The manuscript values remain unchanged.
 
 ## 2. Chinese Outline & Paragraph Flow Map (`Opening Link → Closing Takeaway`)
 
@@ -83,7 +94,7 @@ Excludes tables, captions, display equations, algorithms, proposition/proof boxe
 ### 2. Clarity
 - **Reproducibility from text?** Every equation (exact age, feasible bound, right-censored EM, discrete hazard, telescoping posterior, quantile rule, rollout clip, calibration formula), hyperparameters, seed splits, and scenario definitions are specified in §3 and Appendix C. *Status*: **Supported**.
 - **Every module motivated & consistent terminology?** Yes: fast forgetting $\tau=12$ targets M3, single-age choice targets M1, upper quantile $\alpha$ targets M2, local calibration targets the HalfCheetah boundary. Exact terms match `docs/PAPER_STORY.md` §6 throughout. *Status*: **Supported**.
-- **Headline numbers paired with comparators & readability budget?** Every headline metric cites its exact comparator and direction; readability audit passes all budgets with 0% sentences $>35$ words and 0 multi-CI sentences. *Status*: **Supported**.
+- **Headline numbers paired with comparators & readability budget?** Every headline metric cites its exact comparator and direction; see §1.2 for measured sentence lengths and appendix exceptions. *Status*: **Supported**.
 
 ### 3. Strength of Results
 - **Meaningful gains, not marginal?** Over posterior averaging: up to +1,133.3 (Hopper held-out), +934.7 (4× real 5G/WiFi), +445.3 (Walker2d), +176.9 (HalfCheetah calibrated), +4.82 pp / +3.01 pp (StackCube held-out). Over in-order arrival: +323.3 / +323.6 on Hopper held-out priority shifts, +262.4 on high-reordering `5g_tmobile` 4×, +608.6 on HalfCheetah calibrated. *Status*: **Supported**.
@@ -124,11 +135,7 @@ All six figures are sequentially ordered 1–6 matching both `paper/manuscript.t
 
 ## 6. Author & Pre-Submission Action Items (Before Uploading to AJSE)
 
-1. **Author metadata (`paper/manuscript.tex` L49–53)**: Replace `[First Author]`, `[Second Author]`, emails, and `\affil*` placeholders with final author names, ORCIDs (optional), and affiliations.
-2. **Declarations (`paper/manuscript.tex` L525, L531–532)**: Fill in `Funding`, `Code availability` public repository URL (or archival DOI), and `Author contribution` (CRediT roles).
-3. **Insert rendered Figures 1–6**: Place Claude's vector PDFs in `paper/figures/`, uncomment `\includegraphics`, and remove the `\fbox` placeholder blocks.
-4. **Full TeX compile & visual proof**: Compile `pdflatex -> bibtex -> pdflatex -> pdflatex` (e.g., on Overleaf or TeX Live) and visually inspect:
-   - zero undefined citations/refs or `??` markers;
-   - zero overfull `\hbox` warnings on portrait Tables 1–4 and rotated Appendix Tables B1, B2, B4;
-   - clean rendering of `sn-mathphys-num.bst` bibliography (especially DOI/arXiv entries) and Algorithm 1 / Proposition 1 layout.
-5. **AJSE submission reminder**: Upload a single flattened LaTeX source (all `.tex`, `.bib`, `.cls`, `.bst`, and vector figures in one flat folder or matching AJSE's Editorial Manager LaTeX bundle rules).
+1. Fill in names, affiliations, corresponding email and any ORCIDs. Complete funding, WiFi access, repository URL and author contributions.
+2. Resolve the scope and preprint questions above. Confirm the four suggested reviewers and the submission system’s file layout.
+3. Replace all six placeholders with the final vector artwork and supply the original graphics separately.
+4. Rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes after inserting artwork. Recheck float placement, hyperlinks, declarations and bibliography before submission.
