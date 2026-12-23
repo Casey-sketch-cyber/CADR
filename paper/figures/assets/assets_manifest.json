@@ -1,0 +1,2198 @@
+{
+  "images": [
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0225.png",
+      "step": 225,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0225.png",
+      "step": 225,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0226.png",
+      "step": 226,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0226.png",
+      "step": 226,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0227.png",
+      "step": 227,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0227.png",
+      "step": 227,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0228.png",
+      "step": 228,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0228.png",
+      "step": 228,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0229.png",
+      "step": 229,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0229.png",
+      "step": 229,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0230.png",
+      "step": 230,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0230.png",
+      "step": 230,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0231.png",
+      "step": 231,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0231.png",
+      "step": 231,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0232.png",
+      "step": 232,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0232.png",
+      "step": 232,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0233.png",
+      "step": 233,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0233.png",
+      "step": 233,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/neutral_0234.png",
+      "step": 234,
+      "colour": "#5b6470",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "hopper_strip",
+      "file": "paper/figures/assets/hopper_strip/ours_0234.png",
+      "step": 234,
+      "colour": "#1f55b0",
+      "task": "hopper",
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          3.413033433602383,
+          0,
+          0.839622641509434
+        ],
+        "size": [
+          1100,
+          1050
+        ],
+        "ground_row": 970,
+        "metres_per_pixel": 0.0018867924528301887,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "stackcube",
+      "file": "paper/figures/assets/portraits/stackcube.png",
+      "background": "transparent",
+      "task": "stackcube",
+      "training_seed": 103,
+      "colour": "natural",
+      "camera": {
+        "projection": "orthographic",
+        "eye": [
+          -0.395,
+          -5,
+          0.7828947368421053
+        ],
+        "lookat": [
+          -0.395,
+          0,
+          0.7828947368421053
+        ],
+        "size": [
+          660,
+          1290
+        ],
+        "ground_row": 1240,
+        "metres_per_pixel": 0.0013157894736842105,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.5.2",
+        "gymnasium": "0.29.1",
+        "Pillow": "12.3.0",
+        "mani_skill": "3.0.1",
+        "sapien": "3.0.3",
+        "diffusers": "0.35.2",
+        "pytorch_kinematics": "0.7.6"
+      },
+      "episode": 3,
+      "environment_seed": 51300016,
+      "step": 94,
+      "success_step": 101,
+      "cube_offset": [
+        0.023066259920597076,
+        -0.0007693544030189514,
+        0.05222354456782341
+      ],
+      "checkpoint": "artifacts/remote/formal_v1_dp_stackcube_seed103/checkpoints/best_eval_success_once.pt",
+      "checkpoint_sha256": "0cc20086d24af8f3bd28d13df4a741515e32052fb4625643cbe7938b2c9e2b36"
+    },
+    {
+      "set": "stackcube",
+      "file": "paper/figures/assets/portraits/stackcube_white.png",
+      "background": "white",
+      "task": "stackcube",
+      "training_seed": 103,
+      "colour": "natural",
+      "camera": {
+        "projection": "orthographic",
+        "eye": [
+          -0.395,
+          -5,
+          0.7828947368421053
+        ],
+        "lookat": [
+          -0.395,
+          0,
+          0.7828947368421053
+        ],
+        "size": [
+          660,
+          1290
+        ],
+        "ground_row": 1240,
+        "metres_per_pixel": 0.0013157894736842105,
+        "supersampling": 4
+      },
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.5.2",
+        "gymnasium": "0.29.1",
+        "Pillow": "12.3.0",
+        "mani_skill": "3.0.1",
+        "sapien": "3.0.3",
+        "diffusers": "0.35.2",
+        "pytorch_kinematics": "0.7.6"
+      },
+      "episode": 3,
+      "environment_seed": 51300016,
+      "step": 94,
+      "success_step": 101,
+      "cube_offset": [
+        0.023066259920597076,
+        -0.0007693544030189514,
+        0.05222354456782341
+      ],
+      "checkpoint": "artifacts/remote/formal_v1_dp_stackcube_seed103/checkpoints/best_eval_success_once.pt",
+      "checkpoint_sha256": "0cc20086d24af8f3bd28d13df4a741515e32052fb4625643cbe7938b2c9e2b36"
+    },
+    {
+      "set": "portraits",
+      "file": "paper/figures/assets/portraits/hopper.png",
+      "task": "hopper",
+      "step": 127,
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          1.3317020275672413,
+          0,
+          0.7828947368421053
+        ],
+        "size": [
+          577,
+          1290
+        ],
+        "ground_row": 1240,
+        "metres_per_pixel": 0.0013157894736842105,
+        "supersampling": 4
+      },
+      "colour": "#5b6470",
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed103/checkpoint.pt",
+      "checkpoint_sha256": "5fd89798ef4b9b2c03b8ead52eaf7f83d0ec93f10b14ab5770445478bdcb85e7"
+    },
+    {
+      "set": "portraits",
+      "file": "paper/figures/assets/portraits/walker2d.png",
+      "task": "walker2d",
+      "step": 242,
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          6.2571754527245345,
+          0,
+          0.7828947368421053
+        ],
+        "size": [
+          797,
+          1290
+        ],
+        "ground_row": 1240,
+        "metres_per_pixel": 0.0013157894736842105,
+        "supersampling": 4
+      },
+      "colour": "#5b6470",
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_walker2d_seed103/checkpoint.pt",
+      "checkpoint_sha256": "35df52b2fadf493e4da7a7be2674760fcd5475e0bed3a9b422a421b29aa8f4d8"
+    },
+    {
+      "set": "portraits",
+      "file": "paper/figures/assets/portraits/halfcheetah.png",
+      "task": "halfcheetah",
+      "step": 380,
+      "training_seed": 103,
+      "episode": 0,
+      "environment_seed": 31000001,
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          266.1382151274129,
+          0,
+          0.7828947368421053
+        ],
+        "size": [
+          1274,
+          1290
+        ],
+        "ground_row": 1240,
+        "metres_per_pixel": 0.0013157894736842105,
+        "supersampling": 4
+      },
+      "colour": "#5b6470",
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0+cu128",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_halfcheetah_seed103/checkpoint.pt",
+      "checkpoint_sha256": "c2b8c5cd8e32f88bf5a55b92c268ea76d3a53a7db84f011c053c63da54bec856"
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0600.png",
+      "step": 600,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.747476878269477,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0610.png",
+      "step": 610,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          13.053855675986362,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0620.png",
+      "step": 620,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          13.422096918052702,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0630.png",
+      "step": 630,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          13.793810656613758,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0640.png",
+      "step": 640,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          14.205403851392695,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0650.png",
+      "step": 650,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          14.595062500341378,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0660.png",
+      "step": 660,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          14.965801440033236,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0675_fall.png",
+      "step": 675,
+      "colour": "#e39a2d",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          15.464878103262922,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 15,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/full_hazard_0675_fall_neutral.png",
+      "step": 675,
+      "colour": "#5b6470",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          15.464878103262922,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 15,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "full_hazard",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0600.png",
+      "step": 600,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          11.346871187724972,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0610.png",
+      "step": 610,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          11.556254048527528,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0620.png",
+      "step": 620,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          11.789666827232221,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0630.png",
+      "step": 630,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          11.956898528919318,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0640.png",
+      "step": 640,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.189928408450207,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0650.png",
+      "step": 650,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.436774751002599,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0660.png",
+      "step": 660,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.659492532340828,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/in_order_age_0919_fall.png",
+      "step": 919,
+      "colour": "#1f9680",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          19.857298072199974,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 15,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "in_order_age",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0600.png",
+      "step": 600,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          11.709007695449234,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0610.png",
+      "step": 610,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          11.946036931314953,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0620.png",
+      "step": 620,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.187130647286935,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0630.png",
+      "step": 630,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.35634398882311,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0640.png",
+      "step": 640,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.606309245352765,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0650.png",
+      "step": 650,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          12.848454898841236,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0660.png",
+      "step": 660,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          13.092545575337681,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0675_neutral.png",
+      "step": 675,
+      "colour": "#5b6470",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          13.464513181883945,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 0,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    },
+    {
+      "set": "qualitative",
+      "file": "paper/figures/assets/qualitative/upper_quantile_0904_fall.png",
+      "step": 904,
+      "colour": "#1f55b0",
+      "camera": {
+        "projection": "orthographic",
+        "azimuth": 90,
+        "elevation": 0,
+        "distance": 5,
+        "lookat": [
+          19.67886665268123,
+          0,
+          0.896797153024911
+        ],
+        "size": [
+          600,
+          600
+        ],
+        "ground_row": 552,
+        "metres_per_pixel": 0.0035587188612099642,
+        "supersampling": 4
+      },
+      "extra_steps": 15,
+      "task": "hopper",
+      "training_seed": 104,
+      "episode": 16,
+      "method": "upper_quantile",
+      "environment_seed": 32600049,
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.8.0",
+        "numpy": "2.3.2",
+        "gymnasium": "1.3.0",
+        "Pillow": "12.3.0",
+        "mujoco": "3.2.3"
+      },
+      "checkpoint": "artifacts/remote/formal_v1_iql_hopper_seed104/checkpoint.pt",
+      "checkpoint_sha256": "51a8836482f14c1831ae93d43b185d6d824dfd506dd4d28c12e6ab04467bebed",
+      "dynamics": {
+        "checkpoint": "artifacts/remote/formal_v1_cadr_hopper_seed104/dynamics_checkpoint.pt",
+        "checkpoint_sha256": "48d200ca4e2a9b465235fb28cd4a4a048e0f0f93a2e93f515d59ec89d4237dab"
+      }
+    }
+  ],
+  "hopper_strip": {
+    "scenario": "clean_delay_0",
+    "camera": "world-fixed",
+    "projection": "orthographic",
+    "azimuth": 90,
+    "elevation": 0,
+    "distance": 5,
+    "lookat": [
+      3.413033433602383,
+      0,
+      0.839622641509434
+    ],
+    "size": [
+      1100,
+      1050
+    ],
+    "ground_row": 970,
+    "metres_per_pixel": 0.0018867924528301887,
+    "supersampling": 4
+  },
+  "qualitative": {
+    "rank": 30,
+    "training_seed": 104,
+    "episode": 16,
+    "returns": {
+      "full_hazard": 2560.886792634431,
+      "in_order_age": 3361.339807503487,
+      "upper_quantile": 3328.96128011739
+    },
+    "lengths": {
+      "full_hazard": 660,
+      "in_order_age": 904,
+      "upper_quantile": 889
+    },
+    "local_minus_archived_mean": {
+      "full_hazard": -10.637583991250002,
+      "in_order_age": 20.420867514385105,
+      "upper_quantile": -16.164879733230787
+    },
+    "scenario": "ood_changepoint",
+    "shared_steps": [
+      600,
+      610,
+      620,
+      630,
+      640,
+      650,
+      660
+    ],
+    "fall_steps": {
+      "full_hazard": 675,
+      "in_order_age": 919,
+      "upper_quantile": 904
+    },
+    "extra_steps": {
+      "full_hazard": 15,
+      "in_order_age": 15,
+      "upper_quantile": 15
+    },
+    "tracking_offset_m": -0.24880824141383417,
+    "ground_row": 552,
+    "metres_per_pixel": 0.0035587188612099642,
+    "episode_index_base": 0,
+    "step": "Completed transitions. Row t shows action inputs at t-1 and the resulting pose at t.",
+    "in_order_posterior": "Diagnostic hazard posterior at tau 48. Unused by the controller."
+  },
+  "portraits": {
+    "scenario": "clean_delay_0",
+    "ground_row": 1240,
+    "metres_per_pixel": 0.0013157894736842105
+  },
+  "stackcube": {
+    "scenario": "clean_delay_0",
+    "sim_backend": "physx_cpu",
+    "inverse_kinematics": "ManiSkill PyTorch solver on CPU tensors"
+  }
+}

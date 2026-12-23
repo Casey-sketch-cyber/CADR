@@ -1,0 +1,86 @@
+{
+  "ground_row": 970,
+  "metres_per_pixel": 0.0018867924528301887,
+  "frames": [
+    {
+      "step": 225,
+      "torso_x": 3.861089625536072,
+      "torso_z": 1.1632554352517765,
+      "torso_pitch": 0.029533173170365846,
+      "neutral": "neutral_0225.png",
+      "ours": "ours_0225.png"
+    },
+    {
+      "step": 226,
+      "torso_x": 3.886875395823518,
+      "torso_z": 1.1672080013121608,
+      "torso_pitch": 0.05921032859723312,
+      "neutral": "neutral_0226.png",
+      "ours": "ours_0226.png"
+    },
+    {
+      "step": 227,
+      "torso_x": 3.9128349015278165,
+      "torso_z": 1.1766259516408641,
+      "torso_pitch": 0.08560947691190392,
+      "neutral": "neutral_0227.png",
+      "ours": "ours_0227.png"
+    },
+    {
+      "step": 228,
+      "torso_x": 3.9385553636902224,
+      "torso_z": 1.1903322258869589,
+      "torso_pitch": 0.10698809828292366,
+      "neutral": "neutral_0228.png",
+      "ours": "ours_0228.png"
+    },
+    {
+      "step": 229,
+      "torso_x": 3.9637044091461275,
+      "torso_z": 1.2072438979954394,
+      "torso_pitch": 0.12329096150249795,
+      "neutral": "neutral_0229.png",
+      "ours": "ours_0229.png"
+    },
+    {
+      "step": 230,
+      "torso_x": 3.987879828055936,
+      "torso_z": 1.226309341312292,
+      "torso_pitch": 0.13422263134158186,
+      "neutral": "neutral_0230.png",
+      "ours": "ours_0230.png"
+    },
+    {
+      "step": 231,
+      "torso_x": 4.010484116700614,
+      "torso_z": 1.2464673378467976,
+      "torso_pitch": 0.13710289691721453,
+      "neutral": "neutral_0231.png",
+      "ours": "ours_0231.png"
+    },
+    {
+      "step": 232,
+      "torso_x": 4.030936098255631,
+      "torso_z": 1.2667801698146015,
+      "torso_pitch": 0.12779078707918395,
+      "neutral": "neutral_0232.png",
+      "ours": "ours_0232.png"
+    },
+    {
+      "step": 233,
+      "torso_x": 4.049012934154875,
+      "torso_z": 1.286645693896037,
+      "torso_pitch": 0.1048674087525888,
+      "neutral": "neutral_0233.png",
+      "ours": "ours_0233.png"
+    },
+    {
+      "step": 234,
+      "torso_x": 4.064763417338042,
+      "torso_z": 1.3054837662528291,
+      "torso_pitch": 0.07007195035832338,
+      "neutral": "neutral_0234.png",
+      "ours": "ours_0234.png"
+    }
+  ]
+}
