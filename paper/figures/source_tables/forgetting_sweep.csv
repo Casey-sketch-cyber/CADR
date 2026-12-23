@@ -1,0 +1,9 @@
+scenario,window,tau,changed_steps,posterior_mode_hit,bias_steps_alpha_060
+iid_in_support,stationary,8,5593,0.86,0.0
+iid_in_support,stationary,12,5593,0.87,-0.03
+iid_in_support,stationary,24,5593,0.88,-0.08
+iid_in_support,stationary,48,5593,0.88,-0.11
+ood_changepoint,60 steps after changepoint,8,200,0.72,0.17
+ood_changepoint,60 steps after changepoint,12,200,0.67,-0.14
+ood_changepoint,60 steps after changepoint,24,200,0.56,-1.18
+ood_changepoint,60 steps after changepoint,48,200,0.36,-2.98

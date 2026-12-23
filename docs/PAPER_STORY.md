@@ -8,6 +8,23 @@
 
 ---
 
+## 0.1 2026-12-23 修订（Claude；与下文冲突时以此为准）
+
+第二轮审稿改了正文的口径，`paper/manuscript.tex` 是唯一准绳。下文是起草阶段的记录，保留不删，但以下说法已经作废：
+
+| 下文的旧说法 | 现在的说法 | 依据 |
+|---|---|---|
+| 后验平均“控得更差”，不限定范围 | 只在 Hopper 上测过：6 个随机场景中 3 个明显更差，没有一个明显更好 | `results/revision/T6/paired_hopper.csv` |
+| “安全持平（safe parity）” | 写“没有触发有害检验”，并说明这不等于证明两者等效；同时给出合并差值和区间 | 正文 §3.5 |
+| Walker2d、StackCube 迁移“通过” | 没有达到预先定好的优效标准。Walker2d 对按顺序到达 1/4（需要 2），对后验平均 2/4（需要 3）；StackCube 分别是 1/3 和 0/3（各需要 2）。合并差值为正 | `results/revision/E4/decision.json`、`results/revision/StackCube_v2/main/decision.json` |
+| 实测轨迹“全部通过” | 三条预设标准都满足，但 4× 档有两条轨迹相对按顺序到达为负（−176.1、−165.3，区间上沿刚过零） | `results/revision/E5/paired_by_trace.csv` |
+| “旧后验平均”“legacy” | 统一叫 posterior averaging，慢遗忘是它的默认设置 | 正文 §3.5 |
+| HalfCheetah“不会摔倒” | “回合不会提前结束”；同时说明即使知道真实年龄，回报也只有无时延时的约五分之一 | `results/revision/E4/absolute.csv` |
+| 代价比校准普遍有效 | 四个任务的排序符合预测，但只有 HalfCheetah 因下调 $\alpha$ 受益，其余三个任务没有改进 | `results/revision/E6/holdout/pooled.csv`、`results/revision/StackCube_v2/e6/holdout/pooled.csv` |
+| 单取后验最大值即可避免失真 | 只在 2 个预设场景和固定 4 步时延上明显更好，在 IID 和分布内突变上明显更差，所以不是通用办法 | `results/revision/E3/paired.csv`（H3 行，5 个训练种子） |
+
+---
+
 ## 0. Target Venue Specification (*Arabian Journal for Science and Engineering*, Springer)
 
 作者已将目标期刊从旧任务书 §2 的 Applied Intelligence 改为 AJSE。2026-12-17 直接读取 [AJSE 官方投稿指南][guide]。下表按 Research Article 核对。旧提纲中的字数目标属于写作偏好。
@@ -214,18 +231,20 @@ AJSE 不要求单独提交 Highlights（已确认）。
 
 ## 5. Figures and Tables
 
-> **分工约定（按任务书第 5 节）**：全部插图由 **Claude** 依据下表内容与数据文件绘制（框架图采用 FigGenie / PowerPoint、顶会配色、几乎不放文字、不放解释句与数字；数据图由脚本从已提交 CSV 直接生成）。正文写作阶段使用 `Figure N` 占位。
+> **分工约定（按任务书第 5 节）**：插图由 **Claude** 绘制，仿真渲染素材由 **Codex** 提供。框架图用 FigGenie，几乎不放文字。
 
-### Main Figures（6 张，建议由 Claude 绘制）
+### Main Figures（Claude 绘制，2026-12-23）
 
-| Figure | Content & Visual Spec | Exact Source File(s) |
+数据图由 `paper/figures/src/make_data_figures.py` 直接读结果文件生成。离散方法之间的比较一律用分组柱状图，纵轴从 0 开始，并画 95% 区间；只有年龄偏移和遗忘常数这类有序变量才用折线。每种方法全文固定一种颜色。
+
+| Figure | 内容 | 数据来源 |
 |---|---|---|
-| **Figure 1** | **Framework & key-idea overview（主框架/预告图）**：左栏展示云端冻结策略 + 无时间戳观测 + 延迟 ACK 回路；中栏用灰白弱化常规“后验动作平均（混叠失效）”，用高亮色突出本文核心创新——“快遗忘离散风险率后验 → 单年龄 $\alpha$-上分位数选点（$\alpha=1$ 为按顺序到达，$\alpha$ 由代价比决定）→ 单年龄动力学前向重构 → 冻结策略（IQL / DP）”。严格遵循 SKILL §6：仅短名词标签与色块箭头，**不放解释性句子与数字**。 | 概念图（对应 `src/dt_corl_delay/delay_belief.py`、`upper_quantile.py`、`controllers.py`、`maniskill_diffusion.py`） |
-| **Figure 2** | **Three-mechanism diagnostic panel on Hopper（三联机制图）**：(a) 推断命中率（MAP vs. In-Order）与闭环回报对比的剪刀差（突出“推得更准、控得更差”）；(b) 首包后年龄偏移 $\delta \in \{-2,-1,0,+1,+2\}$ 收益曲线（清晰呈现 $-1$ 悬崖与 $+2$ 下滑的碗形不对称）；(c) 突变后 60 步窗口内 $\tau \in \{8, 12, 24, 48\}$ 的 MAP 命中率与平均偏差。 | `docs/revision/notes/P2a_decision.md` §2（`age_error_direction.py`）、`results/revision/T6/paired_hopper.csv`、`results/revision/E1/offset_summary/absolute.csv`、`results/revision/E1/offset_summary/paired.csv`、`results/revision/E2/discussion/estimator_quantile_sweep_seed101_8ep.txt` |
-| **Figure 3** | **Deployment-state dynamics error diagnostic（分布外状态诊断图，紧凑单栏/双联，`figures/fig3_ood_diag.pdf`）**：对比离线数据、无时延在线、8/16 步时延全回合与提前终止前 32 步的 16 步开环状态 MSE 及归一化状态范数 $\|z\|_2$ p95，直观解释为何长时延下连真实年龄上界也无法达到无时延回报。 | `results/revision/E2/dm4prime/open_loop_mse.csv`、`results/revision/E2/dm4prime/step_metrics.csv`、`results/revision/E2/dm4prime/report.md`、`results/revision/E1/dynamics/dynamics_horizon_mse.csv` |
-| **Figure 4** | **Four-stage decomposition and held-out Hopper performance（核心机制拆解与留出主图，`figures/fig4_hopper_holdout.pdf`）**：(a) 留出种子上四阶演进配对增益阶梯/森林图（`full_hazard(48)` → `full_hazard(12)` → `ack_map(12)` → `upper_quantile(12, 0.90)`），按固定时延与随机压力场景分组；(b) 6 个随机时延场景的绝对回报对比柱状/哑铃图（`Direct`、`Posterior-Avg(48)`、`In-Order`、`Upper-Quantile(12, 0.90)`、`Oracle-Age`）。 | `results/revision/E3/decomposition.csv`、`results/revision/E3/absolute.csv`、`results/revision/E3/paired.csv` |
-| **Figure 5** | **Real-network replay and fixed-quantile cross-task transfer（实测网络与固定分位数迁移双联图，`figures/fig5_transfer.pdf`）**：(a) 5 条实测 5G/WiFi 轨迹在原生与 4× 加速下的配对回报差森林图（`Upper-Quantile` vs. `Direct`、`Posterior-Avg(48)`、`In-Order`，含零线与 −100 无害带）；(b) 固定 $\alpha=0.90$ 跨任务对比（左子图：Hopper / Walker2d / HalfCheetah 归一化增益递减柱图 + HalfCheetah 相对平均法为负；右子图：StackCube 重点场景成功占用率对比）。 | `results/revision/E5/paired_by_scale.csv`、`results/revision/E5/paired_by_trace.csv`、`results/revision/E4/pooled.csv`、`results/revision/E4/decision.json`、`results/revision/StackCube_v2/main/absolute.csv`、`results/revision/StackCube_v2/main/pooled.csv` |
-| **Figure 6** | **Cross-task cost-ratio calibration spectrum and held-out reversal（全篇高潮图：四任务代价比谱系与留出检验，`figures/fig6_calibration.pdf`）**：(a) 4 个任务（HalfCheetah、StackCube、Walker2d、Hopper）的局部 $\pm 1$ 低估/高估相对代价条与对应锁定 $\hat{\alpha}$ 阶梯（0.40 < 0.50 < 0.65 < 0.75，横跨 IQL 与 DP）；(b) 独立留出种子+新评测种子上的配对差森林图（分 MuJoCo Return 与 StackCube pp 两子面板，突出 HalfCheetah **+622** 扭转与全部四任务相对旧平均法均显著为正）。 | `results/revision/E6/calibration/costs.csv`、`results/revision/StackCube_v2/e6/calibration/scene_costs.csv`、`results/revision/E6/holdout/pooled.csv`、`results/revision/StackCube_v2/e6/holdout/pooled.csv` |
+| **Figure 1** | 框架图：同一个年龄未知的旧观测，上路按后验对所有年龄做动作平均，下路只取一个上分位年龄再查询冻结策略。只给本文方法上色 | 后验柱子为真实数值：`paper/figures/source_tables/posterior_example.csv` |
+| **Figure 2** | 机制图：(a) 两种规则的年龄估计有多少准确、偏老、偏新；(b) 对应的闭环回报与配对差；(c) 年龄偏移 −2 到 +2 的回报；(d) 遗忘常数对命中率的影响 | `source_tables/{age_hit_rate,age_offset_curve,forgetting_sweep}.csv`、`T6/{absolute,paired}_hopper.csv` |
+| **Figure 3** | 单栏诊断图：已知真实年龄时的开环误差和状态范数 | `E2/dm4prime/{open_loop_mse,step_metrics}.csv` |
+| **Figure 4** | Hopper 留出结果：(a) 6 个随机场景的回报；(b) 每次只改一处的消融，按固定时延和随机场景合并 | `E3/absolute.csv`、`source_tables/ablation_pooled.csv` |
+| **Figure 5** | 迁移：(a, b) 实测轨迹原生档与 4× 档；(c–e) Walker2d、HalfCheetah、StackCube 的重点场景 | `E5/absolute.csv`、`E4/absolute.csv`、`StackCube_v2/main/absolute.csv` |
+| **Figure 6** | 校准：(a) 四个任务的一步误差代价占比与 $\hat{\alpha}$；(b, c) 固定 0.90 与校准值相对后验平均的配对增益 | `E6/calibration/costs.csv`、`E6/holdout/pooled.csv`、`StackCube_v2/e6/` 下对应文件 |
 
 ### Main & Supplementary Tables
 

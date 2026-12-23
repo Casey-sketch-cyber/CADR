@@ -9,19 +9,19 @@
 
 ---
 
-## 1. Proof and evidence checks (2026-12-17)
+## 1. Proof and evidence checks (2026-12-17, updated 2026-12-23)
 
 ### 1.1 AJSE and rendered proof
 
-The [AJSE guide](https://link.springer.com/journal/13369/submission-guidelines) recommends two columns. The abstract has 247 words and the paper has five keywords. See `docs/PAPER_STORY.md` §0 for the full checklist and unresolved requirements. The committed class and style blobs match the [official v12 ZIP](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12) byte for byte. The class retains CR-only endings. A Windows checkout can expand LF in the BST.
+The [AJSE guide](https://link.springer.com/journal/13369/submission-guidelines) recommends two columns and an abstract of 150–250 words. The abstract has 249 words and the paper has five keywords. See `docs/PAPER_STORY.md` §0 for the full checklist and unresolved requirements. The committed class and style blobs match the [official v12 ZIP](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12) byte for byte. The class retains CR-only endings. A Windows checkout can expand LF in the BST.
 
-| Test | Result |
+| Test (2026-12-23) | Result |
 |---|---|
-| Tectonic 0.15.0 (XeTeX, integrated BibTeX), isolated build | 25 pages, 0 errors, 0 undefined citations or references, 0 overfull horizontal or vertical boxes, 0 PDF `??` markers |
-| Structure | 57 distinct labels, 37 bibliography entries rendered. Numeric sequences match row by row across all 12 tables against a408a44. |
-| Visual inspection of all pages | Proposition 1 on p. 5, Algorithm 1 on p. 7, six figure placeholders, Tables 1–4 on pp. 10, 12–14 including the rightmost contrast in Table 3. References on pp. 23–25. |
-| Appendix destinations checked in PDF | A1–A2 on pp. 16–17, B1–B4 on pp. 18–21, C1–C2 on p. 22. B1, B2 and B4 rotate. |
-| Remaining diagnostics | Underfull boxes, font substitutions, bookmark and empty-anchor warnings, and repeated PDF object messages. All 12 table destinations resolve to the correct pages. No local pdfLaTeX run. |
+| Tectonic 0.15.0 (XeTeX, integrated BibTeX), isolated build | 26 pages, 0 errors, 0 undefined citations or references, 0 overfull boxes |
+| Main floats | Fig. 1 p. 3, Fig. 2 p. 9, Table 1 p. 10, Fig. 3 p. 11, Fig. 4 and Table 2 p. 12, Fig. 5 p. 13, Table 3 p. 14, Fig. 6 and Table 4 p. 15 |
+| Appendix tables | A1–A2 p. 18, B1–B4 pp. 19–22, C1–C2 p. 23. B1, B2 and B4 rotate. |
+| Bibliography | 37 entries, all cited |
+| Not run | A local pdfLaTeX build |
 
 ### 1.2 Readability
 
@@ -29,18 +29,16 @@ Adapted the paperwrite §8 sentence count to a clean prose export. Removed float
 
 | Section | Words | Sentences | Mean | Max | >35 | Numbers/100 | Labels/100 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstract | 247 | 10 | 24.7 | 34 | 0.0% | 1.6 | 0.0 |
-| 1 | 593 | 32 | 18.5 | 31 | 0.0% | 0.7 | 0.0 |
-| 2 | 409 | 20 | 20.4 | 35 | 0.0% | 0.0 | 0.0 |
-| 3 | 1833 | 95 | 19.3 | 41 | 3.2% | 1.4 | 0.5 |
-| 4 | 1839 | 100 | 18.4 | 34 | 0.0% | 6.3 | 0.1 |
-| 5 | 508 | 29 | 17.5 | 31 | 0.0% | 0.0 | 0.0 |
-| 6 | 148 | 8 | 18.5 | 36 | 12.5% | 0.7 | 0.0 |
-| A | 123 | 4 | 30.8 | 52 | 25.0% | 6.5 | 0.8 |
-| B | 45 | 1 | 45.0 | 45 | 100.0% | 0.0 | 0.0 |
-| C | 287 | 12 | 23.9 | 66 | 25.0% | 14.6 | 1.4 |
+| Abstract | 249 | 12 | 20.8 | 33 | 0.0% | 1.6 | 0.0 |
+| 1 | 644 | 37 | 17.4 | 30 | 0.0% | 0.6 | 0.0 |
+| 2 | 409 | 21 | 19.5 | 35 | 0.0% | 0.0 | 0.0 |
+| 3 | 1965 | 119 | 16.5 | 46 | 0.8% | 1.6 | 0.4 |
+| 4 | 2036 | 120 | 17.0 | 35 | 0.0% | 7.1 | 0.0 |
+| 5 | 624 | 32 | 19.5 | 31 | 0.0% | 0.5 | 0.0 |
+| 6 | 160 | 7 | 22.9 | 28 | 0.0% | 1.2 | 0.0 |
+| Appendices | 472 | 19 | 24.8 | 57 | 26.3% | 7.8 | 0.4 |
 
-Across 6,032 words and 311 sentences, mean length is 19.4 words and 9 sentences (2.9%) exceed 35 words. Each main section meets the mean and long-sentence limits. Appendices A and B exceed the mean target. A, B and C exceed the long-sentence share, with just one sentence in B. Author review is appropriate before any prose changes.
+Measured on 2026-12-23 after the second review. One main-text sentence exceeds 35 words (trace discretization, 46 words). The appendices keep long sentences because they list settings.
 
 ### 1.3 Bibliographic evidence
 
@@ -53,7 +51,30 @@ Checked 22 original DOI records against Crossref and 15 arXiv records (two overl
 - Re-ran `scripts/revision/age_posterior_check.py` with seed 0. Each distribution uses 200,000 steps including initialization. All five A1 pairs match. Lines 194 and 303 describe the selected long-delay rows. Other printed bounds include legacy TV 0 and 0.206, so the range does not cover every bound.
 - The three local 5G CSV hashes match `E5/plan/manifest.json`. The AT&T inferred outage starts 1,000 ms after the preceding sample. The design note `gemini_e4e5_design.md` line 219 and converter lines 164, 250–251 specify (1,000, 5,000] ms. The manifest confirms half RTT, 50 ms and scales 1 and 4. No original converter invocation was retained in E5. Failed WiFi pings also map to the maximum delay (`src/dt_corl_delay/wifi_traces.py` line 83), and the manuscript now says so.
 - Checked T6 paired returns and PickCube, P2a hit rates, E1 offsets, E3 absolute, paired and decomposition rows, E4 pooled, paired and timing rows, E5 scaled contrasts, E6 calibration and held-out results and StackCube v2 main and calibration results. The six E3 oracle-gap fractions span 34.10%–69.57%. The calibrated HalfCheetah gain rounds to 621.7 and the StackCube oracle difference to 0.44 pp.
-- **Walker2d timing scope (resolved).** The runtime sentence now names the four priority Walker2d scenarios. Over those, `E4/timing.csv` gives UQ 3.40–15.78 ms and Post-Avg 3.45–16.27 ms. Including IID in-support would lower the minima to 3.09 and 3.17 ms. Table C2 shows three of the four priority scenarios.
+- **Walker2d timing scope (resolved).** The runtime sentence now names the four priority Walker2d scenarios. Over those, `E4/timing.csv` gives UQ 3.40–15.78 ms and Post-Avg 3.45–16.27 ms. Including IID in-support would lower the minima to 3.09 and 3.17 ms. Table C2 now shows all four priority scenarios.
+
+### 1.5 Second review (Claude, 2026-12-23)
+
+The first review checked numbers and format. This one asked whether each claim is as strong as its evidence. The table compares `paper/manuscript.tex` at 8f700fb with the current text.
+
+| # | At 8f700fb | Now |
+|---|---|---|
+| 1 | The abstract and §1 said that sharper inference with averaging "degrades control" and scores "far worse", without limits. The test covers Hopper, where averaging is clearly worse than In-Order in 3 of 6 stochastic regimes and clearly better in none. | The abstract, §1 and §4.1 name the task and give these counts. |
+| 2 | §3.5 named Rüger tests but not how many scenarios had to pass, and gave one margin for all locomotion studies. | §3.5 gives the required counts and the margin of each study. |
+| 3 | For Walker2d and StackCube, §4.3 said the criteria were "not met on every stress regime" and called the verdict "safe parity". Neither task met either superiority criterion. | §4.3 opens with this and gives the counts: Walker2d 1 of 4 against In-Order (2 needed) and 2 of 4 against Post-Avg (3 needed), StackCube 1 of 3 and 0 of 3 (2 needed). The heading says "partly". |
+| 4 | "Safe parity" and "matches in-order arrival safely" read a passed harm check as equivalence. | §3.5 says that passing does not show equivalence. Pooled intervals are given instead. |
+| 5 | On measured traces only the average against In-Order was discussed. At 4× two traces have negative point estimates (−176.1 and −165.3). | §4.3 reports the split. Table B4 has intervals against In-Order. |
+| 6 | §4.1 showed only the two scenarios of the prespecified test, where the posterior mode helps. Over all 12 it is clearly better in 3 and clearly worse in 2. | §4.1 says the mode is not a general remedy. Table 1 shows both adverse rows. |
+| 7 | §4.2 ended with "Every component is therefore necessary". Fast forgetting alone lowers mean fixed-delay return by 588.5 points, and on the selection seeds it adds little once α = 0.90. | §4.2 says which change carries the gain under fixed and under stochastic delays. |
+| 8 | HalfCheetah gains were discussed without absolute levels: 2,109.9 of 10,620.0 with the true age, 475.5 of 9,845.8 for the calibrated controller. | §4.3, §4.4 and §5.4 give them. The result shows which way to move α, not a working controller. |
+| 9 | The cost-ratio check was called "zero-tuning". Its settings are choices, and lowering α helped on HalfCheetah only. | §3.4 says the settings were fixed before the runs. The abstract, §4.4 and §6 say that the other three tasks did not improve. |
+| 10 | §5.3 cited the StackCube comparison that favours the method (+4.82 pp) and left out the inconclusive five-seed one (+2.06 pp [−2.50, 6.53]). | Both are mentioned. |
+| 11 | StackCube occupancy at fixed delay 4 exceeds zero delay by 6.09 pp [0.96, 11.68]. The table showed this without comment. | Table B3 note states it as unexplained. |
+| 12 | Trace replay equates one environment step with 50 ms, whatever the simulator step. This was not stated. | Stated in §3.5. |
+| 13 | The ethics statement called all traces public. The two WiFi traces are the authors' own recordings. | Corrected. How to obtain them is an author item. |
+| 14 | The runtime sentence covers four Walker2d scenarios, but Table C2 listed three. | Drifting delay added. |
+| 15 | Appendix C mentioned Holm checks "where applicable". | It now says the correction applies to the Walker2d test against In-Order, which failed with and without it. |
+| 16 | Two limitations were missing: only three held-out training seeds, and no comparison with methods that retrain the policy. | Added to §5.4. |
 
 ## 2. Chinese Outline & Paragraph Flow Map (`Opening Link → Closing Takeaway`)
 
@@ -75,11 +96,11 @@ Checked 22 original DOI records against Crossref and 15 arXiv records (two overl
   - §3.5 平台、基线与统计口径：4 任务、5 条实测轨迹、6 方法统一命名、Tesla T4 配对评测、10,000 次层次 bootstrap、选参/留出种子严格隔离、如实披露后续校准研究及 $+10^7$ 平移评测种子。
 - **Section 4（实验与结果，4 结论式小节，每节由上一节答案自然引出问题）**
   - §4.1 精确后验为何在闭环失效（Fig. 2–3, Table 1）：先呈现剪刀差与右删失无独立增益 → 逐项隔离 M1 动作平均、M2 $\pm 1/\pm 2$ 代价不对称、M3 遗忘惯性 → 末尾用部署态 OOD 误差放大 13–21× 解释与真实年龄上界的剩余差距（不做单向因果断言）。
-  - §4.2 留出运动策略上验证全组件（Fig. 4, Table 2, Table B1）：选参种子锁定 $(\tau=12,\alpha=0.90)$ → 留出种子四阶拆解证明每个模块不可或缺 → 留出主结果全面通过预注册检验（补回 34%–70% oracle 差距）。
-  - §4.3 实测 5G/WiFi 与跨任务零调参迁移及边界（Fig. 5, Table 3, Tables B2–B4, C1–C2）：实测无线轨迹全部通过（解释原生持平源于 82.6%–99.6% 零时延）→ Walker2d 与 DP StackCube 安全持平偏正 → HalfCheetah 暴露无终止动力学边界（相对平均法 −341.6）→ 简报毫秒级 T4 耗时与 PickCube 天花板核验。
-  - §4.4 局部代价比校准与留出扭转（Fig. 6, Table 4）：明确交代后续研究防泄漏设计 → 4 任务全部通过方向性检验并呈现 $0.40 < 0.50 < 0.65 < 0.75$ → HalfCheetah 留出扭转 +621.7 且反超平均法 +176.9 → 如实报告其余三任务相对 0.90 点估计偏负、未确立非劣性，并给出探索性非线性悬崖解释。
+  - §4.2 留出运动策略上验证全组件（Fig. 4, Table 2, Table B1）：选参种子锁定 $(\tau=12,\alpha=0.90)$ → 留出主结果满足两条预设优效标准（点估计补回 34%–70% oracle 差距）→ 逐项消融说明固定时延靠单年龄、随机时延靠上分位数，快遗忘单独作用有限。
+  - §4.3 实测 5G/WiFi 与跨任务零调参迁移及边界（Fig. 5, Table 3, Tables B2–B4, C1–C2）：实测无线轨迹满足三条预设标准，但对按顺序到达只是平均持平、逐条有正有负 → Walker2d 与 DP StackCube 未达到预设优效标准，合并差值为正 → HalfCheetah 上固定 0.90 不如平均法（−341.6），且所有方法绝对回报都低→ 简报毫秒级 T4 耗时与 PickCube 天花板核验。
+  - §4.4 局部代价比校准与留出扭转（Fig. 6, Table 4）：明确交代后续研究防泄漏设计 → 4 任务排序符合预测（$0.40 < 0.50 < 0.65 < 0.75$）→ HalfCheetah 留出扭转 +621.7 且反超平均法 +176.9 → 其余三任务相对 0.90 点估计为负、未确立非劣性，因此只作为诊断手段，并注明原因解释尚未检验。
 - **Section 5（讨论与局限，4 小节）**
-  - §5.1 核心认知收束 → §5.2 相对经典控制与延迟 RL 定位 → §5.3 两步工程部署指引 → §5.4 四条简洁边界（局部线性校准局限、相对按顺序到达空间、仿真与无损 1 步 ACK 假设、OOD 状态动力学误差）。
+  - §5.1 核心认知收束 → §5.2 相对经典控制与延迟 RL 定位 → §5.3 两步工程部署指引 → §5.4 五条边界（局部线性校准局限、相对按顺序到达空间、仿真与无损 1 步 ACK 假设及 3 个留出种子、OOD 状态动力学误差、未与重训类方法比较）。
 - **Section 6（结论，1 精炼段）** + **Declarations（8 项完整）** + **Appendices A–C（8 张附录表）**。
 
 ---
@@ -88,7 +109,7 @@ Checked 22 original DOI records against Crossref and 15 arXiv records (two overl
 
 ### 1. Contribution
 - **What new knowledge do readers gain?** Hidden-age delay compensation for frozen nonlinear policies is governed by asymmetric decision loss rather than posterior calibration alone; eliminating cross-age action averaging and biasing single-age selection to a cost-aligned upper quantile resolves the inference–control paradox. *Status*: **Supported** (`results/revision/T6`, `E1`, `E3`, `E6`).
-- **Is the failure meaningful and non-trivial?** Yes: replacing legacy CDF truncation with an exact discrete-hazard posterior cuts TV error to $\le 0.003$ and beats in-order arrival on exact-age accuracy by +12 to +24 pp, yet still loses up to 985.5 return points under posterior averaging. *Status*: **Supported**.
+- **Is the failure meaningful and non-trivial?** Yes: replacing the unconditional-CDF approximation with an exact discrete-hazard posterior cuts TV error to $\le 0.003$ and beats in-order arrival on exact-age accuracy by +12 to +35 pp, yet averaging over it still loses up to 985.5 return points to in-order arrival on Hopper. *Status*: **Supported**.
 - **Is the idea non-obvious, and what novelty type is claimed?** We claim an **insight + design-choice extension** (explicitly avoiding "first/novel"): extending Smith-predictor dead-time conservatism and Gneiting quantile optimality to hidden un-timestamped ages and frozen learned policies, unifying the strong in-order heuristic at $\alpha = 1$. *Status*: **Supported**.
 
 ### 2. Clarity
@@ -98,10 +119,10 @@ Checked 22 original DOI records against Crossref and 15 arXiv records (two overl
 
 ### 3. Strength of Results
 - **Meaningful gains, not marginal?** Over posterior averaging: up to +1,133.3 (Hopper held-out), +934.7 (4× real 5G/WiFi), +445.3 (Walker2d), +176.9 (HalfCheetah calibrated), +4.82 pp / +3.01 pp (StackCube held-out). Over in-order arrival: +323.3 / +323.6 on Hopper held-out priority shifts, +262.4 on high-reordering `5g_tmobile` 4×, +608.6 on HalfCheetah calibrated. *Status*: **Supported**.
-- **Adverse & exploratory results visible in proportion?** Yes: (a) right-censoring ablation null effect in §4.1 & Table 1; (b) fixed $\alpha=0.90$ failure on HalfCheetah (−341.6 vs Post-Avg) highlighted as a structural boundary in §4.3 & Table 3; (c) safe-parity outcome on Walker2d, StackCube, and native wireless traces stated plainly in §4.3 & §5.4; (d) non-inferiority of $\hat{\alpha}$ vs 0.90 explicitly stated as *not established* on Hopper and StackCube in §4.4 & §5.4, with the nonlinear multi-step cliff rationale explicitly tagged as exploratory. *Status*: **Supported**.
+- **Adverse & exploratory results visible in proportion?** Yes: (a) right-censoring ablation null effect in §4.1 & Table 1; (b) fixed $\alpha=0.90$ loses to Post-Avg on HalfCheetah (−341.6), stated in the abstract, §4.3 & Table 3; (c) unmet superiority criteria on Walker2d and StackCube, and the two traces with negative point estimates, stated in §4.3 & §5.4; (d) non-inferiority of $\hat{\alpha}$ vs 0.90 explicitly stated as *not established* on Hopper and StackCube in §4.4 & §5.4, with the nonlinear multi-step cliff rationale explicitly tagged as exploratory. *Status*: **Supported**.
 
 ### 4. Completeness
-- **Key baselines, ablations, secondary metrics, runtime?** Includes Direct, Post-Avg (legacy & fast), MAP, In-Order, UQ (fixed & calibrated), Oracle-Age; four-stage decomposition across all 12 Hopper scenarios (Table B1); secondary StackCube metrics (Table B3); per-trace wireless distribution audit (Table B4); PickCube ceiling check (Table C1); Tesla T4 runtime latency (Table C2). *Status*: **Supported**.
+- **Key baselines, ablations, secondary metrics, runtime?** Includes Direct, Post-Avg (slow & fast forgetting), MAP, In-Order, UQ (fixed & calibrated), Oracle-Age; four-stage decomposition across all 12 Hopper scenarios (Table B1); secondary StackCube metrics (Table B3); per-trace wireless distribution audit (Table B4); PickCube ceiling check (Table C1); Tesla T4 runtime latency (Table C2). *Status*: **Supported**.
 
 ### 5. Soundness
 - **Leakage prevention & follow-up disclosure?** Selection/calibration seeds (`101–102`) are strictly disjoint from held-out seeds (`103–105`). The follow-up nature of the cost-ratio calibration study is explicitly disclosed in §3.5 and §4.4, along with the $+10{,}000{,}000$ evaluation seed shift. *Status*: **Supported**.
@@ -118,18 +139,22 @@ Checked 22 original DOI records against Crossref and 15 arXiv records (two overl
 
 ---
 
-## 5. Figure Handoff Spec for Claude (`paper/figures/`)
+## 5. Figures
 
-All six figures are sequentially ordered 1–6 matching both `paper/manuscript.tex` and `docs/PAPER_STORY.md` §5. Replace the `\fbox` placeholder in `paper/manuscript.tex` by uncommenting the matching `\includegraphics` line once rendered:
+Claude draws the figures. Codex supplies simulator renders. Data figures come straight from the result files, so a changed result needs only a rerun. Paths below are relative to `paper/figures/`.
 
-| Fig | `\label` | Expected File | Exact Source Files | Visual Spec |
+| Fig | Label | File | Content | Sources |
 |---|---|---|---|---|
-| **Fig. 1** | `fig:framework` | `figures/fig1_framework.pdf` | Conceptual (`src/dt_corl_delay/{delay_belief,upper_quantile,controllers,maniskill_diffusion}.py`) | Top-tier vector diagram, minimal noun labels, **no explanatory sentences or numbers**: muted posterior-averaging path vs. highlighted fast-decaying hazard posterior → single-age $\alpha$-quantile (showing $\alpha=1$ = In-Order and $\hat{\alpha}$ guide) → dynamics rollout → frozen IQL / DP |
-| **Fig. 2** | `fig:mechanisms` | `figures/fig2_mechanisms.pdf` | `docs/revision/notes/P2a_decision.md`, `results/revision/T6/paired_hopper.csv`, `results/revision/E1/offset_summary/{absolute,paired}.csv`, `results/revision/E2/discussion/estimator_quantile_sweep_seed101_8ep.txt` | 3-panel Hopper mechanism figure: (a) accuracy vs. closed-loop return scissor gap; (b) $\delta \in \{-2,-1,0,+1,+2\}$ asymmetric cost bowl; (c) post-changepoint 60-step accuracy & bias across $\tau \in \{8,12,24,48\}$ |
-| **Fig. 3** | `fig:ood_diag` | `figures/fig3_ood_diag.pdf` | `results/revision/E2/dm4prime/{open_loop_mse,step_metrics}.csv`, `results/revision/E1/dynamics/dynamics_horizon_mse.csv` | Compact 2-panel deployment-state diagnostic: 16-step open-loop MSE & $\|z\|_2$ p95 across offline, clean online, full delayed, and pre-fall 32-step windows (`fixed_delay_8/16`) |
-| **Fig. 4** | `fig:hopper_holdout` | `figures/fig4_hopper_holdout.pdf` | `results/revision/E3/{decomposition,absolute,paired}.csv` | 2-panel Hopper held-out (`103–105`): (a) 4-stage decomposition paired gains; (b) 6 stochastic regimes absolute return (`Direct`, `Post-Avg(48)`, `In-Order`, `UQ(12,0.90)`, `Oracle-Age`) |
-| **Fig. 5** | `fig:transfer` | `figures/fig5_transfer.pdf` | `results/revision/E5/{paired_by_scale,paired_by_trace}.csv`, `results/revision/E4/{pooled.csv,decision.json}`, `results/revision/StackCube_v2/main/{absolute,pooled}.csv` | 2-panel transfer figure: (a) 5 measured 5G/WiFi traces (native & $4\times$) paired forest plot with $-100$ safety band; (b) clean-normalized gain ordering + HalfCheetah vs Post-Avg negative contrast + StackCube priority occupancy |
-| **Fig. 6** | `fig:calibration` | `figures/fig6_calibration.pdf` | `results/revision/E6/calibration/costs.csv`, `results/revision/E6/holdout/pooled.csv`, `results/revision/StackCube_v2/e6/calibration/scene_costs.csv`, `results/revision/StackCube_v2/e6/holdout/pooled.csv` | 2-panel calibration climax: (a) 4-task relative local costs & $\hat{\alpha}$ step (`0.40 < 0.50 < 0.65 < 0.75`); (b) held-out shifted-seed forest plots (MuJoCo return & StackCube pp) highlighting HalfCheetah $+621.7$ reversal & all-4-task gains vs legacy Post-Avg |
+| 1 | `fig:framework` | `fig1_framework.pdf` (in progress) | One stale observation of unknown age, two ways to use the same age posterior: average over ages, or commit to one upper-quantile age. | `source_tables/posterior_example.csv` for the posterior bars; simulator renders for the robots |
+| 2 | `fig:mechanisms` | `fig2_mechanisms.pdf` | (a) exact, older and younger age estimates; (b) return of the two rules and the paired gap; (c) return against a fixed age offset; (d) hit rate against τ | `source_tables/{age_hit_rate,age_offset_curve,forgetting_sweep}.csv`, `results/revision/T6/{absolute,paired}_hopper.csv` |
+| 3 | `fig:ood_diag` | `fig3_ood_diag.pdf` | Open-loop error and state norm when the true age is known | `results/revision/E2/dm4prime/{open_loop_mse,step_metrics}.csv` |
+| 4 | `fig:hopper_holdout` | `fig4_hopper_holdout.pdf` | (a) return under six stochastic regimes; (b) ablation that changes one part at a time | `results/revision/E3/absolute.csv`, `source_tables/ablation_pooled.csv` |
+| 5 | `fig:transfer` | `fig5_transfer.pdf` | (a, b) five traces at native scale and 4×; (c–e) Walker2d, HalfCheetah and StackCube | `results/revision/E5/absolute.csv`, `results/revision/E4/absolute.csv`, `results/revision/StackCube_v2/main/absolute.csv` |
+| 6 | `fig:calibration` | `fig6_calibration.pdf` | (a) split of the one-step error cost and α̂; (b, c) paired gain over posterior averaging at α = 0.90 and at α̂ | `results/revision/E6/{calibration/costs,holdout/pooled}.csv`, `results/revision/StackCube_v2/e6/{calibration/scene_costs,holdout/pooled}.csv` |
+
+- **Rebuild.** Run `python make_data_figures.py` in `src/` (needs matplotlib and Arial). It writes the PDFs and 300 dpi PNGs in `preview/`.
+- **Tables in `source_tables/`.** `src/prepare_figure_data.py` derives them. The age tables replay the delay channel without a policy. The pooled intervals of `ablation_pooled.csv` and `age_offset_curve.csv` need the archived per-episode run summaries, which are not in the repository. `tests/test_paper_figure_data.py` checks the tables against the published results.
+- **Conventions.** Figures are drawn at final size (160 mm across both columns, 76 mm in one) in Arial at 7.5–8 pt. Each method keeps one colour throughout. Bar axes start at zero. Error bars are 95% hierarchical bootstrap intervals. Every figure was also checked in grayscale.
 
 ---
 
@@ -137,5 +162,5 @@ All six figures are sequentially ordered 1–6 matching both `paper/manuscript.t
 
 1. Fill in names, affiliations, corresponding email and any ORCIDs. Complete funding, WiFi access, repository URL and author contributions.
 2. Resolve the scope and preprint questions above. Confirm the four suggested reviewers and the submission system’s file layout.
-3. Replace all six placeholders with the final vector artwork and supply the original graphics separately.
-4. Rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes after inserting artwork. Recheck float placement, hyperlinks, declarations and bibliography before submission.
+3. Supply the original figure files separately (`paper/figures/*.pdf`).
+4. Rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes. All checks here used Tectonic (XeTeX), so recheck float placement, hyperlinks, declarations and bibliography before submission.

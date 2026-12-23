@@ -1,0 +1,11 @@
+scenario,offset,mean,ci95_low,ci95_high
+drifting_to_long_delay,-2,1438.928,1331.449,1600.5921
+drifting_to_long_delay,-1,1728.0155,1494.5648,2025.2724
+drifting_to_long_delay,0,3619.1402,3607.182,3635.823
+drifting_to_long_delay,1,3109.1366,2786.1,3369.4376
+drifting_to_long_delay,2,2084.8098,1778.4684,2339.1095
+fixed_delay_2,-2,533.3109,272.7591,773.5542
+fixed_delay_2,-1,1312.7388,1064.9845,1641.8085
+fixed_delay_2,0,3575.4774,3470.4958,3632.8932
+fixed_delay_2,1,3048.5395,2815.8854,3273.133
+fixed_delay_2,2,949.4631,564.0555,1301.4816
