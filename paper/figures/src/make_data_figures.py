@@ -6,10 +6,12 @@ Usage: python paper/figures/src/make_data_figures.py [figure names]
 from __future__ import annotations
 
 import csv
+import json
 import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 
 from style import (
     COLUMN_WIDTH, DIRECT, FIGURES, FULL_WIDTH, IN_ORDER, INK, INK_SOFT, LABEL, MM, POST_AVG,
@@ -18,6 +20,7 @@ from style import (
 
 RESULTS = FIGURES.parents[1] / "results" / "revision"
 TABLES = FIGURES / "source_tables"
+ASSETS = FIGURES / "assets"
 NUMERIC = ("mean", "ci95_low", "ci95_high")
 
 STOCHASTIC = {
@@ -257,14 +260,94 @@ def fig4_hopper_holdout() -> None:
 
 
 # --------------------------------------------------------------------------- Fig. 5
+AGE_USED = {"full_hazard": "posterior_mean_age", "in_order_age": "selected_age", "upper_quantile": "selected_age"}
+
+
+def robot(axis, path, x, height, ground, color, *, centred=False) -> None:
+    """Place a simulator render with its ground line at y = 0. `height` is the size of the full square frame."""
+    image = np.array(Image.open(path).convert("RGBA"))
+    image[image[..., 3] == 0, :3] = [int(color[i:i + 2], 16) for i in (1, 3, 5)]  # no dark fringe after resampling
+    scale = height / image.shape[0]
+    rows, columns = np.nonzero(image[..., 3])
+    top, bottom, left, right = rows.min(), rows.max() + 1, columns.min(), columns.max() + 1
+    middle = (left + right) / 2 if centred else image.shape[1] / 2
+    axis.imshow(image[top:bottom, left:right], interpolation="lanczos", zorder=3, extent=(
+        x + (left - middle) * scale, x + (right - middle) * scale, (ground - bottom) * scale, (ground - top) * scale))
+
+
+def fig5_episode() -> None:
+    """One replayed episode, fixed by rank before any pose was seen: ages used, then the poses before the first fall."""
+    episode = json.loads((ASSETS / "assets_manifest.json").read_text(encoding="utf-8"))["qualitative"]
+    steps, last = episode["shared_steps"], episode["lengths"]
+    height, row, gap, pitch = 66, 16, 2, 9.4
+    strip_left, strip_width, fall = 79.5, 80.5, 74.3
+    figure = plt.figure(figsize=(FULL_WIDTH, height * MM))
+    for index, (method, name, color) in enumerate(METHODS[1:]):
+        bottom = 9.5 + (2 - index) * (row + gap)
+        trace = read(TABLES / "qualitative_hopper_ood_changepoint.csv", method=method)
+        step = np.array([int(line["step"]) for line in trace])
+        error = np.array([float(line[AGE_USED[method]]) - int(line["true_age"]) for line in trace])
+        a = axes(figure, 26, bottom, 48, row)
+        a.bar(step, error, width=1.0, color=color, linewidth=0, zorder=3)
+        a.axhline(0, color=INK, linewidth=0.6, zorder=4)
+        a.axvline(250, color=INK_SOFT, linewidth=0.7, linestyle=(0, (3, 2)), zorder=2)
+        a.set(xlim=(230, steps[-1]), ylim=(-8.5, 8.5), xticks=(250, 350, 450, 550, 650), yticks=(-6, 0, 6))
+        a.set_yticklabels(["\N{MINUS SIGN}6", "0", "+6"])
+        figure.text(0, (bottom + row / 2) / height, name, ha="left", va="center", fontsize=LABEL, fontweight="bold")
+
+        b = axes(figure, strip_left, bottom, strip_width, row)
+        for column, moment in enumerate(steps):
+            robot(b, ASSETS / "qualitative" / f"{method}_{moment:04}.png", pitch * (column + 0.5), row, episode["ground_row"], color)
+        fallen = ASSETS / "qualitative" / f"{method}_{episode['fall_steps'][method]:04}_fall.png"
+        robot(b, fallen, fall, row, episode["ground_row"], color, centred=True)
+        b.text(fall, 9.6, f"step {last[method]}", ha="center", va="center", fontsize=LABEL)
+        for left, right in ((0, pitch * len(steps)), (fall - 5.6, fall + 5.6)):
+            b.plot([left, right], [0, 0], color="#9aa1ab", linewidth=0.7, zorder=1)
+        b.set(xlim=(0, strip_width), ylim=(-0.06 * row, 0.94 * row), aspect="auto")
+        b.axis("off")
+        if index == 0:
+            a.text(steps[-1], 8.2, "too old", ha="right", va="top", fontsize=TICK)
+            a.text(steps[-1], -8.2, "too young", ha="right", va="bottom", fontsize=TICK)
+            a.text(250, 9.2, "delay jump", ha="center", va="bottom", fontsize=TICK)
+            b.text(pitch * len(steps) / 2, 16.4, "Last 60 steps before the first fall", ha="center", va="bottom", fontsize=LABEL)
+            b.text(fall, 16.4, "Fall", ha="center", va="bottom", fontsize=LABEL)
+            panel(figure, a, "a", dx=-25.8, dy=0.8)
+            panel(figure, b, "b", dx=-2, dy=0.8)
+        if index == 1:
+            a.set_ylabel("Age error (steps)")
+        if index == 2:
+            a.set_xlabel("Control step")
+            for column, moment in enumerate(steps):
+                b.text(pitch * (column + 0.5), -2.2, f"{moment}", ha="center", va="top", fontsize=TICK)
+        else:
+            a.set_xticklabels([])
+    figure.text((strip_left + pitch * len(steps) / 2) / 160, 2.35 / height, "Control step", ha="center", va="center", fontsize=LABEL)
+    save(figure, "fig5_episode")
+
+
+# --------------------------------------------------------------------------- Fig. 6
 TRACES = {"wifi_gateway": "WiFi\ngateway", "wifi_internet": "WiFi\ninternet", "5g_tmobile": "5G\nT-Mobile",
           "5g_atnt": "5G\nAT&T", "5g_verizon": "5G\nVerizon"}
 SHORT = {"markov_switching": "Markov", "drifting_to_long_delay": "Drift", "ood_drifting": "Drift",
          "ood_support_shift": "OOD\nshift", "ood_changepoint": "OOD\nchange"}
 
 
-def fig5_transfer() -> None:
-    figure = plt.figure(figsize=(FULL_WIDTH, 104 * MM))
+def portrait(axis, task, *, height) -> None:
+    """A simulator render of the task to the left of the panel title, `height` millimetres tall. Not to one scale."""
+    image = np.array(Image.open(ASSETS / "portraits" / f"{task}.png").convert("RGBA"))
+    rows, columns = np.nonzero(image[..., 3])
+    image = image[rows.min():rows.max() + 1, columns.min():columns.max() + 1]
+    if task != "stackcube":
+        image[image[..., 3] == 0, :3] = [int(INK_SOFT[i:i + 2], 16) for i in (1, 3, 5)]
+    figure, width = axis.figure, height * image.shape[1] / image.shape[0]
+    title = axis.title.get_window_extent().transformed(figure.dpi_scale_trans.inverted())
+    inset = axes(figure, title.x0 / MM - 2 - width, title.y0 / MM - 0.4, width, height)
+    inset.imshow(image, interpolation="lanczos", aspect="auto")
+    inset.axis("off")
+
+
+def fig6_transfer() -> None:
+    figure = plt.figure(figsize=(FULL_WIDTH, 110 * MM))
     traces = RESULTS / "E5" / "absolute.csv"
 
     def trace_row(scale):
@@ -275,7 +358,7 @@ def fig5_transfer() -> None:
 
     top = []
     for left, scale, title in ((13, "native", "Hopper, measured traces"), (91.5, "x4", "Hopper, traces scaled 4\N{MULTIPLICATION SIGN}")):
-        axis = axes(figure, left, 59.5, 67.5, 34)
+        axis = axes(figure, left, 64, 67.5, 34)
         grouped(axis, list(TRACES), trace_row(scale))
         axis.set(ylim=(0, 4000), yticks=range(0, 4001, 1000))
         axis.set_xticklabels(TRACES.values())
@@ -306,14 +389,17 @@ def fig5_transfer() -> None:
         bottom.append(axis)
     bottom[0].set_ylabel("Closed-loop return")
     bottom[2].set_ylabel("Success occupancy (pp)")
-    legend(figure, [(swatch(color), name) for _, name, color in METHODS] + [(oracle_handle(), "Oracle-Age (c\N{EN DASH}e)")], 101.5)
+    legend(figure, [(swatch(color), name) for _, name, color in METHODS] + [(oracle_handle(), "Oracle-Age (c\N{EN DASH}e)")], 108.2)
     for axis, letter in zip(top + bottom, "abcde", strict=True):
         panel(figure, axis, letter, dx=-12.5 if letter in "ac" else -8, dy=1)
-    save(figure, "fig5_transfer")
+    figure.canvas.draw()  # places the titles
+    for axis, task, size in ((top[0], "hopper", 8), (bottom[0], "walker2d", 8), (bottom[1], "halfcheetah", 5.5), (bottom[2], "stackcube", 7.5)):
+        portrait(axis, task, height=size)
+    save(figure, "fig6_transfer")
 
 
-# --------------------------------------------------------------------------- Fig. 6
-def fig6_calibration() -> None:
+# --------------------------------------------------------------------------- Fig. 7
+def fig7_calibration() -> None:
     figure = plt.figure(figsize=(FULL_WIDTH, 55 * MM))
     costs = {}
     for task in ("halfcheetah", "walker2d", "hopper"):
@@ -362,12 +448,12 @@ def fig6_calibration() -> None:
     panel(figure, a, "a", dx=-19.5, dy=4)
     panel(figure, b, "b", dx=-13, dy=4)
     panel(figure, c, "c", dx=-10, dy=4)
-    save(figure, "fig6_calibration")
+    save(figure, "fig7_calibration")
 
 
 FIGURE_FUNCTIONS = {
     "fig2": fig2_mechanisms, "fig3": fig3_ood_diag, "fig4": fig4_hopper_holdout,
-    "fig5": fig5_transfer, "fig6": fig6_calibration,
+    "fig5": fig5_episode, "fig6": fig6_transfer, "fig7": fig7_calibration,
 }
 
 if __name__ == "__main__":

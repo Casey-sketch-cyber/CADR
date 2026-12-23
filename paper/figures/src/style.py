@@ -75,7 +75,7 @@ def swatch(color, *, hatch=None):
 def save(figure, name: str) -> None:
     PREVIEW.mkdir(parents=True, exist_ok=True)
     metadata = {"Creator": None, "Producer": None, "CreationDate": None}
-    figure.savefig(FIGURES / f"{name}.pdf", metadata=metadata)
+    figure.savefig(FIGURES / f"{name}.pdf", dpi=600, metadata=metadata)  # the resolution matters only for renders
     figure.savefig(PREVIEW / f"{name}.png", dpi=300, metadata={"Software": None})
     plt.close(figure)
     print(name)

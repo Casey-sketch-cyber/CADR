@@ -80,15 +80,8 @@ In this paper, we introduce a single-age upper-quantile decision framework built
 
 \begin{figure*}[t]
 \centering
-%% Source modules for Claude vector rendering:
-%%   src/dt_corl_delay/{delay_belief,upper_quantile,controllers,maniskill_diffusion}.py
-%% Uncomment once final vector figure is supplied:
-%% \includegraphics[width=0.96\textwidth]{figures/fig1_framework.pdf}
-\fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2em}
-\textbf{[Figure 1 Placeholder --- Framework Overview]}\\[0.4em]
-\small Left: remote frozen policy loop with un-timestamped delayed observations and one-step delayed acknowledgements. Center (muted): conventional posterior action averaging fails under action blending and underestimation lag. Center (highlighted): fast-decaying discrete-hazard posterior $\rightarrow$ single-age $\alpha$-quantile selection (unifying in-order arrival at $\alpha = 1$ and guided by local cost ratio $\hat{\alpha}$) $\rightarrow$ single-age dynamics rollout $\rightarrow$ frozen offline actor or diffusion policy.
-\vspace{1.2em}}}
-\caption{Overview of single-age upper-quantile delay compensation for frozen policies. Unlike posterior averaging across multiple candidate ages, the wrapper computes a fast-decaying discrete-hazard posterior over feasible ages $k \in \{0, \dots, K_t\}$, selects a single cost-aligned quantile age $k_t(\alpha)$, rolls a five-member incremental dynamics ensemble forward from the latest received observation, and queries the frozen policy once at that age.}\label{fig:framework}
+\includegraphics[width=\textwidth]{figures/fig1_framework.pdf}
+\caption{Acting on an observation of unknown age. Delayed acknowledgements give a posterior over the feasible ages (bars: a real example ten steps after a delay jump), and a learned dynamics model can advance the observation by any candidate age. Averaging over ages queries the frozen policy at every candidate state and mixes the actions. Our rule commits to one deliberately old age, the $\alpha$-quantile $k_t(\alpha)$, and queries the policy once; $\alpha = 1$ gives in-order arrival. The robots are simulator renders that stand for state vectors, with successive poses spread out for legibility. The two on the right show the same moment of the episode in Fig.~\ref{fig:episode}, 15 steps after the averaging run ended; our run fell later}\label{fig:framework}
 \end{figure*}
 
 We evaluate this framework through prespecified held-out studies across four locomotion and manipulation benchmarks, two policy families, and five measured wireless traces. Our main contributions are threefold:
@@ -372,6 +365,14 @@ On the three held-out seeds, the locked controller met both prespecified superio
 
 Which change carries the gain? Figure~\ref{fig:hopper_holdout}b alters one part of the rule at a time, with per-scenario values in Table~\ref{tab:app_hopper_full}. Under fixed delays, averaging is the problem. Faster forgetting alone lowers the mean return there by 588.5 points ($[440.5, 727.7]$), and replacing averaging with the posterior mode then raises it by 1,026.3 ($[593.9, 1{,}401.2]$). Under the six stochastic regimes, neither step has a clear effect. The gain comes from moving to the $\alpha = 0.90$ quantile, which adds 575.2 points ($[396.3, 759.4]$). Fast forgetting matters less once the quantile is high: on the selection seeds, $\tau = 48$ with $\alpha = 0.90$ already gained 249.0 points over in-order arrival, against 280.7 at $\tau = 12$ (Table~\ref{tab:app_grid}). Single-age selection thus protects fixed delays, and the upper quantile carries the gains under stochastic ones.
 
+What does the difference look like in a single run? Figure~\ref{fig:episode} replays one held-out episode under the out-of-distribution changepoint, the median case by gain over averaging. The age is uncertain only when a new observation arrives (Section~\ref{subsec:interface}). After the delay jump, the averaging posterior still trusts the short delays it has seen. Its mean age falls short by up to seven steps at first, and this shortfall takes about 100 steps to fade. The two single-age rules show no such lag. Upper-quantile control is also less conservative than in-order arrival: between the jump and the first fall, it assigns too old an age to 29\% of the new observations, against 52\%. The averaging robot falls first. All three fall eventually, and here in-order arrival even outlasts our rule. Across the 60 held-out pairs of this regime, our rule returns more than in-order arrival in 43 and more than averaging in 51. The episode illustrates how the rules behave; it does not establish what caused the fall.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_episode.pdf}
+\caption{One held-out Hopper episode under the out-of-distribution changepoint, replayed with the same delays for all three rules. (a)~Age used minus true age at each control step. Post-Avg mixes actions instead of picking an age, so its row uses the mean of its posterior. The dashed line marks the jump from delays of 0--2 steps to delays of 5, 8 or 11 steps. (b)~Simulator renders at one scale from the last 60 steps before the first fall. The right column gives the step at which each episode ended and the pose 15 steps later. We ranked a re-simulation of the 60 held-out pairs by the return gain of UQ over Post-Avg and fixed the lower-median case before viewing any pose}\label{fig:episode}
+\end{figure*}
+
 \begin{table*}[t]
 \caption{Held-out Hopper evaluation on independent training seeds 103--105 (20 paired episodes per seed and scenario, raw return).}\label{tab:hopper_holdout}
 \footnotesize
@@ -404,8 +405,8 @@ Does the locked setting ($\tau = 12$, $\alpha = 0.90$) carry over without retuni
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig5_transfer.pdf}
-\caption{Transfer of the locked setting ($\tau = 12$, $\alpha = 0.90$) without retuning (five training seeds; higher is better). (a,\,b)~Hopper return on five measured wireless traces, at native scale and with delays multiplied by four. (c,\,d)~Return on Walker2d and HalfCheetah and (e)~success occupancy on StackCube under the priority delay regimes. Black lines give the oracle-age reference, which was not run on the traces. Error bars are 95\% hierarchical bootstrap intervals of each mean. Paired contrasts are in Table~\ref{tab:transfer}}\label{fig:transfer}
+\includegraphics[width=\textwidth]{figures/fig6_transfer.pdf}
+\caption{Transfer of the locked setting ($\tau = 12$, $\alpha = 0.90$) without retuning (five training seeds; higher is better). (a,\,b)~Hopper return on five measured wireless traces, at native scale and with delays multiplied by four. (c,\,d)~Return on Walker2d and HalfCheetah and (e)~success occupancy on StackCube under the priority delay regimes. Black lines give the oracle-age reference, which was not run on the traces. Error bars are 95\% hierarchical bootstrap intervals of each mean. Paired contrasts are in Table~\ref{tab:transfer}. The robots are simulator renders of the four tasks, not to one scale}\label{fig:transfer}
 \end{figure*}
 
 \textbf{Walker2d and diffusion-policy StackCube.} Applied unchanged to these two tasks, the locked setting did not meet the prespecified superiority criteria, but its pooled gains over in-order arrival are positive on both (Table~\ref{tab:transfer}). On Walker2d, two of the four priority regimes show clear gains over posterior averaging, where three were required, and one shows a clear gain over in-order arrival, where two were required. Pooled over the four regimes, it gains 445.3 points ($[195.6, 681.2]$) over averaging and 156.4 ($[14.6, 300.4]$) over in-order arrival. On StackCube, one of the three priority regimes shows a clear gain over in-order arrival and none over averaging, where two were required for each. Pooled occupancy rises by 10.59\,pp ($[3.81, 17.26]$) over direct control and by 1.81\,pp ($[0.19, 3.57]$) over in-order arrival. The difference from averaging is inconclusive (2.06\,pp, $[-2.50, 6.53]$). Neither task triggered the harm check, and actions at zero delay match direct control exactly.
@@ -441,7 +442,7 @@ Can a short local check tell when $\alpha$ should be lowered? We designed this e
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig6_calibration.pdf}
+\includegraphics[width=\textwidth]{figures/fig7_calibration.pdf}
 \caption{Local cost-ratio calibration. (a)~Split of the one-step error cost between underestimating and overestimating age on the calibration seeds, with the resulting quantile $\hat{\alpha}$. The dashed line marks equal costs. (b,\,c)~Paired gain over posterior averaging on held-out seeds with new episode seeds, for fixed $\alpha = 0.90$ and for $\hat{\alpha}$ (zero means no difference; higher is better). Gains average the priority regimes of each task. Error bars are 95\% hierarchical bootstrap intervals}\label{fig:calibration}
 \end{figure*}
 
@@ -675,6 +676,8 @@ Trace & Scale & p50 / p95 / max & Zero (\%) & OOO (\%) & UQ $-$ Direct & UQ $-$ 
 \textbf{Synthetic delay scenarios.} On MuJoCo locomotion ($D_{\max} = 32$, $T = 1{,}000$), the twelve regimes comprise six fixed delays ($0, 1, 2, 4, 8, 16$), IID in-support ($\{0, 1, 2\}$ with weights $0.65, 0.25, 0.10$), Markov switching between $\{0, 1, 2\}$ and $\{3, 5, 7\}$ (self-transition probabilities $0.96$ and $0.90$), in-support changepoint at step 250 ($\{0, 1, 2\} \to \{2, 3, 5\}$), linear drifting across $\{0, 1, 2, 5, 8\}$ over 1,000 steps, out-of-distribution support shift ($\{8, 12, 16\}$ with weights $0.20, 0.45, 0.35$), and out-of-distribution changepoint at step 250 ($\{0, 1, 2\} \to \{5, 8, 11\}$). On StackCube ($D_{\max} = 8$, $T = 200$), priority scenarios comprise Markov switching ($\{0, 1\} \leftrightarrow \{2, 3, 5\}$, self-transitions $0.97, 0.88$), out-of-distribution changepoint at step 50 ($\{0, 1\} \to \{4, 6, 8\}$), and linear drifting across $\{0, 1, 2, 4, 6, 8\}$ over 200 steps.
 
 \textbf{Statistical protocol.} All 95\% confidence intervals use 10,000 paired hierarchical bootstrap draws (seed 20261124), resampling training seeds with replacement first and paired episodes within each drawn seed second. Multiple priority-scenario hypotheses apply R\"uger's rule~\cite{ruger1978maximale}. The Walker2d test against in-order arrival was planned within a two-task family, so it first applies this rule to 97.5\% intervals (Holm step-down~\cite{holm1979simple}). It did not pass at either level.
+
+\textbf{Episode replay.} The episode in Fig.~\ref{fig:episode} comes from a re-simulation of the 60 held-out episodes per rule on a different GPU. Its mean returns differ from the reported ones by 10.6 to 20.4 points, and no result table uses it.
 
 \subsection{Auxiliary Diagnostics: PickCube Saturation and Runtime Latency}\label{app:diagnostics}
 

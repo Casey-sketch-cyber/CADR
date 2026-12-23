@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -14,6 +15,7 @@ sys.path.insert(0, str(ROOT / "paper" / "figures" / "src"))
 import prepare_figure_data as figure_data  # noqa: E402
 
 TABLES = ROOT / "paper" / "figures" / "source_tables"
+ASSETS = ROOT / "paper" / "figures" / "assets"
 RESULTS = ROOT / "results" / "revision"
 
 
@@ -68,6 +70,81 @@ class PaperFigureDataTest(unittest.TestCase):
             if row["offset"] != "0":  # offset 0 comes from the oracle-age runs
                 for key in ("mean", "ci95_low", "ci95_high"):
                     self.assertAlmostEqual(float(row[key]), float(published[row["scenario"], row["offset"]][key]), places=3)
+
+
+class EpisodeFigureTest(unittest.TestCase):
+    """The replayed episode follows its selection rule, and the text about it matches the trace."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.manifest = json.loads((ASSETS / "assets_manifest.json").read_text(encoding="utf-8"))
+        cls.episode = cls.manifest["qualitative"]
+        cls.returns = read(TABLES / "qualitative_replay_returns.csv")
+        cls.trace = {method: [] for method in cls.episode["lengths"]}
+        for row in read(TABLES / "qualitative_hopper_ood_changepoint.csv"):
+            cls.trace[row["method"]].append(row)
+        cls.text = (ROOT / "paper" / "manuscript.tex").read_text(encoding="utf-8")
+
+    def pairs(self, column: str) -> dict:
+        pairs: dict = {}
+        for row in self.returns:
+            pairs.setdefault((int(row["training_seed"]), int(row["episode"])), {})[row["method"]] = float(row[column])
+        self.assertEqual(len(pairs), 60)
+        return pairs
+
+    def test_episode_is_the_lower_median_gain_over_averaging(self) -> None:
+        pairs = self.pairs("local_return")
+        ranked = sorted(pairs, key=lambda key: (pairs[key]["upper_quantile"] - pairs[key]["full_hazard"], *key))
+        self.assertEqual(ranked[29], (self.episode["training_seed"], self.episode["episode"]))
+        self.assertEqual(pairs[ranked[29]], self.episode["returns"])
+
+    def test_archived_returns_are_the_published_ones(self) -> None:
+        published = {(row["method"], row["tau"]): float(row["mean"])
+                     for row in read(RESULTS / "E3" / "absolute.csv") if row["scenario"] == "ood_changepoint"}
+        gaps = []
+        for method, tau in (("full_hazard", "48"), ("in_order_age", "48"), ("upper_quantile", "12")):
+            archived, local = ([pair[method] for pair in self.pairs(column).values()] for column in ("archived_return", "local_return"))
+            self.assertAlmostEqual(sum(archived) / 60, published[method, tau], places=6)
+            gaps.append(abs(sum(local) - sum(archived)) / 60)
+        self.assertIn(f"by {min(gaps):.1f} to {max(gaps):.1f} points", self.text)
+
+    def test_win_counts_in_the_text(self) -> None:
+        pairs = self.pairs("archived_return").values()
+        in_order, averaging = (sum(pair["upper_quantile"] > pair[other] for pair in pairs) for other in ("in_order_age", "full_hazard"))
+        self.assertIn(f"returns more than in-order arrival in {in_order} and more than averaging in {averaging}", self.text)
+
+    def test_age_statements_in_the_text(self) -> None:
+        first = min(self.episode["lengths"].values())
+        used = {"full_hazard": "posterior_mean_age", "in_order_age": "selected_age", "upper_quantile": "selected_age"}
+        errors = {}
+        for method, rows in self.trace.items():
+            self.assertEqual(len(rows), self.episode["lengths"][method])
+            self.assertEqual(rows[-1]["terminated"], "1")
+            errors[method] = {}
+            for row in rows[250:first]:
+                error = float(row[used[method]]) - int(row["true_age"])
+                if row["observation_changed"] == "1":
+                    errors[method][int(row["step"])] = error
+                else:
+                    self.assertEqual(error, 0)
+        too_old = {method: 100 * sum(error > 0 for error in values.values()) / len(values) for method, values in errors.items()}
+        self.assertIn(f"too old an age to {too_old['upper_quantile']:.0f}\\% of the new observations, "
+                      f"against {too_old['in_order_age']:.0f}\\%", self.text)
+        self.assertEqual(round(min(errors["full_hazard"].values())), -7)
+        self.assertLess(min(error for step, error in errors["full_hazard"].items() if 330 < step <= 350), -3)
+        self.assertGreater(min(error for step, error in errors["full_hazard"].items() if step > 350), -2.1)
+        self.assertEqual(min(errors["in_order_age"].values()), 0)
+        self.assertEqual([error for error in errors["upper_quantile"].values() if error < 0], [-1])
+
+    def test_every_render_is_listed_and_used(self) -> None:
+        listed = {ROOT / image["file"] for image in self.manifest["images"]}
+        self.assertEqual(listed, set(ASSETS.rglob("*.png")))
+        first = min(self.episode["lengths"].values())
+        self.assertEqual(self.episode["shared_steps"], list(range(first - 60, first + 1, 10)))
+        for method in self.trace:
+            self.assertEqual(self.episode["extra_steps"][method], 15)
+            for step in self.episode["shared_steps"]:
+                self.assertIn(ASSETS / "qualitative" / f"{method}_{step:04}.png", listed)
 
 
 if __name__ == "__main__":
