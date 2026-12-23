@@ -75,7 +75,8 @@ The first review checked numbers and format. This one asked whether each claim i
 | 13 | The ethics statement called all traces public. The two WiFi traces are the authors' own recordings. | Corrected. How to obtain them is an author item. |
 | 14 | The runtime sentence covers four Walker2d scenarios, but Table C2 listed three. | Drifting delay added. |
 | 15 | Appendix C mentioned Holm checks "where applicable". | It now says the correction applies to the Walker2d test against In-Order, which failed with and without it. |
-| 16 | Two limitations were missing: only three held-out training seeds, and no comparison with methods that retrain the policy. | Added to §5.4. |
+| 16 | Proposition 1 assumes independent delays, but delays under Markov switching are correlated. This was not discussed. | §3.2 says that the posterior is then an approximation. |
+| 17 | Two limitations were missing: only three held-out training seeds, and no comparison with methods that retrain the policy. | Added to §5.4. |
 
 ## 2. Chinese Outline & Paragraph Flow Map (`Opening Link → Closing Takeaway`)
 

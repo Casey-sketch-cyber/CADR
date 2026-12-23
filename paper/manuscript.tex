@@ -191,7 +191,7 @@ For every $j$ with $S_t(j) > 0$, Eq.~\eqref{eq:hazard} implies $1 - h_t(j) = (S_
 $\prod_{j=0}^{k-1}(1 - h_t(j)) = S_t(k)/S_t(0)$. Multiplying by $h_t(k) = q_t(k)/S_t(k)$ cancels $S_t(k)$, leaving $q_t(k)/S_t(0)$. Normalizing over $k \in \{0, \dots, K_t\}$ cancels $S_t(0)$ and yields Eq.~\eqref{eq:hazard_posterior}. Appendix~\ref{app:derivation} reports empirical verification.
 \end{proof}
 
-Proposition~\ref{prop:hazard} yields two direct benefits. First, it removes the truncation bias of older unconditional-CDF approximations. On long-delay distributions, total variation error against empirical age distributions falls from 0.33--0.66 to $\le 0.003$ (Appendix~\ref{app:derivation}). Second, its closed form shows why slow forgetting hurts after a delay jump. Because $p_t(k)$ is proportional to $q_t(k)$ inside $\{0, \dots, K_t\}$, stale mass on small pre-shift delays pulls the posterior straight toward underestimating age.
+Proposition~\ref{prop:hazard} yields two direct benefits. First, it removes the truncation bias of older unconditional-CDF approximations. On long-delay distributions, total variation error against empirical age distributions falls from 0.33--0.66 to $\le 0.003$ (Appendix~\ref{app:derivation}). Second, its closed form shows why slow forgetting hurts after a delay jump. Because $p_t(k)$ is proportional to $q_t(k)$ inside $\{0, \dots, K_t\}$, stale mass on small pre-shift delays pulls the posterior straight toward underestimating age. The result assumes independent delays. Under Markov switching consecutive delays are correlated, and the posterior is then an approximation that relies on fast forgetting to follow the current regime.
 
 \subsection{Single-Age Cost-Asymmetric Upper-Quantile Decision Rule}\label{subsec:quantile}
 
