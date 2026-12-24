@@ -21,6 +21,8 @@ https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper
 
 ## 2. 目标期刊
 
+**2026-12-17 更新：作者决定改投 Arabian Journal for Science and Engineering（AJSE，Springer），稿件用 Springer Nature LaTeX 模板写在 `paper/manuscript.tex`（PR #92）。AJSE 的作者指南需要登录才能查看，具体格式要求待核实。** 以下为原计划。
+
 首选 **Applied Intelligence**（Springer，中科院 3 区，非 OA）。请按该刊最新作者指南确定结构、字数、摘要格式和参考文献格式（SKILL 第 10 节没有收录这本刊，请核对官网后在 PAPER_STORY 中写明）。
 
 ## 3. 建议的核心故事（供你在关键内容图中细化，可以提出更好的版本）

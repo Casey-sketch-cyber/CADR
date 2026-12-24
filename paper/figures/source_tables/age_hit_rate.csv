@@ -1,0 +1,7 @@
+scenario,episodes,changed_steps,in_order_hit,in_order_under,in_order_over,posterior_mode_hit,posterior_mode_under,posterior_mode_over
+iid_in_support,20,11816,0.677387,0.0,0.322613,0.869922,0.130078,0.0
+markov_switching,20,10107,0.629465,0.0,0.370535,0.745028,0.246364,0.008608
+changepoint_in_support,20,9500,0.537368,0.0,0.462632,0.666421,0.097263,0.236316
+drifting_to_long_delay,20,7239,0.418428,0.0,0.581572,0.712529,0.211493,0.075977
+ood_support_shift,20,6115,0.41946,0.0,0.58054,0.773017,0.003925,0.223058
+ood_changepoint,20,7215,0.478448,0.0,0.521552,0.719612,0.071518,0.20887
