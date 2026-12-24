@@ -1,4 +1,4 @@
-"""Derive the small tables behind Figures 1, 2 and 4 from archived runs.
+"""Derive the small tables behind Figures 1, 2, 3 and 5.
 
 Everything else in the data figures is read directly from results/revision.
 Without arguments the script rebuilds the tables that need no archived runs.
@@ -30,7 +30,7 @@ from dt_corl_delay.channel import DelayedObservationChannel  # noqa: E402
 from dt_corl_delay.delay_belief import (  # noqa: E402
     CensoredAckDelayEstimator, ContentConditionedAgePosterior,
 )
-from dt_corl_delay.delay_process import build_delay_process  # noqa: E402
+from dt_corl_delay.delay_process import TraceDelay, build_delay_process  # noqa: E402
 from dt_corl_delay.upper_quantile import upper_age_quantile  # noqa: E402
 
 RESULTS = ROOT / "results" / "revision"
@@ -77,33 +77,36 @@ def returns(directory: Path, pattern: str, seed: int, scenarios: tuple[str, ...]
     return np.asarray(rows, dtype=float)
 
 
-def replay(scene: str, episode: int, tau: float):
-    """Replay the delay channel without a policy; yield (step, true age, oldest feasible age, posterior) on changes.
-
-    Same estimator settings and seeds as scripts/revision/age_error_direction.py, 1,000 steps per episode.
-    """
-    scenario = {item["name"]: item for item in json.loads(CONFIG.read_text(encoding="utf-8"))["scenarios"]}[scene]
-    channel = DelayedObservationChannel(
-        build_delay_process(scenario), random.Random(1001 + 100_003 * episode), ack_lag=1)
+def follow(delay_process, seed: int, tau: float, steps: int):
+    """Run the delay channel without a policy; yield (step, packet in use, changed, latest acknowledged packet, posterior)."""
+    channel = DelayedObservationChannel(delay_process, random.Random(seed), ack_lag=1)
     channel.reset(np.array([0.0]))
     estimator = CensoredAckDelayEstimator(max_delay=32, ack_lag=1, memory_steps=128, decay_time=tau, prior_strength=2.0)
     estimator.reset()
     posterior = ContentConditionedAgePosterior(32, "hazard")
     posterior.reset(np.array([0.0]))
-    latest, previous = 0, np.array([0.0])
-    for step_index in range(1000):
+    latest = 0
+    for step_index in range(steps):
         step = channel.advance(step_index)
         acks = step.policy_input.acknowledgements
         generation = step.selected_packet.generated_step
-        observation = np.array([float(generation)])
         latest = max([latest, *(int(ack.generated_step) for ack in acks)])
         delay = estimator.update(step_index, acks)
-        belief, _, _ = posterior.probabilities(
-            observation, step_index, acks, estimator.effective_age_probabilities(step_index), delay)
-        if not np.array_equal(observation, previous):
-            yield step_index, step_index - generation, min(32, max(0, step_index - latest - 1)), belief
-        previous = observation
+        belief, _, changed = posterior.probabilities(
+            np.array([float(generation)]), step_index, acks, estimator.effective_age_probabilities(step_index), delay)
+        yield step_index, generation, changed, latest, belief
         channel.send(np.array([float(step_index + 1)]), generated_step=step_index + 1)
+
+
+def replay(scene: str, episode: int, tau: float):
+    """Replay one evaluation scenario; yield (step, true age, oldest feasible age, posterior) on changes.
+
+    Same estimator settings and seeds as scripts/revision/age_error_direction.py, 1,000 steps per episode.
+    """
+    scenario = {item["name"]: item for item in json.loads(CONFIG.read_text(encoding="utf-8"))["scenarios"]}[scene]
+    for step, generation, changed, latest, belief in follow(build_delay_process(scenario), 1001 + 100_003 * episode, tau, 1000):
+        if changed:
+            yield step, step - generation, min(32, max(0, step - latest - 1)), belief
 
 
 def age_errors(scene: str) -> dict:
@@ -132,6 +135,19 @@ def posterior_example() -> None:
          "is_in_order_age": int(age == in_order)}
         for age, value in enumerate(belief)
     ])
+
+
+def timing_example() -> None:
+    """Made-up delays for the schematic of the hidden age, run through the same channel and age rules as the experiments."""
+    delays = (0, 2, 5, 6, 2, 3, 2)  # packet 0 arrives at reset
+    process = TraceDelay(delays[1:], random_start=False)
+    rows = []
+    for step, generation, changed, latest, belief in follow(process, 0, 12.0, len(delays)):
+        feasible = np.flatnonzero(belief)
+        rows.append({"step": step, "delay_of_packet_sent": delays[step], "packet_in_use": generation,
+                     "observation_changed": int(changed), "latest_acknowledged_packet": latest, "true_age": step - generation,
+                     "youngest_feasible_age": int(feasible[0]), "oldest_feasible_age": int(feasible[-1])})
+    write("timing_example.csv", rows)
 
 
 def age_hit_rate() -> None:
@@ -217,6 +233,7 @@ def main() -> None:
     forgetting_sweep()
     age_hit_rate()
     posterior_example()
+    timing_example()
     if arguments.baseline_runs and arguments.holdout_runs:
         offset_curve(arguments.baseline_runs)
         ablation_ladder(arguments.baseline_runs, arguments.holdout_runs)

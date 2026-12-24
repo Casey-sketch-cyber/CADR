@@ -29,7 +29,8 @@ class PaperFigureDataTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, mock.patch.object(figure_data, "TABLES", Path(directory)):
             figure_data.posterior_example()
             figure_data.forgetting_sweep()
-            for name in ("posterior_example.csv", "forgetting_sweep.csv"):
+            figure_data.timing_example()
+            for name in ("posterior_example.csv", "forgetting_sweep.csv", "timing_example.csv"):
                 self.assertEqual(read(Path(directory) / name), read(TABLES / name))
 
     def test_posterior_example_separates_the_three_rules(self) -> None:
@@ -41,6 +42,31 @@ class PaperFigureDataTest(unittest.TestCase):
         self.assertLess(int(mode["age"]), chosen)
         self.assertLess(chosen, in_order)
         self.assertEqual(in_order, len(rows) - 1)
+
+    def test_timing_example_matches_its_caption(self) -> None:
+        rows = [{key: int(value) for key, value in row.items()} for row in read(TABLES / "timing_example.csv")]
+        for row in rows:
+            if row["observation_changed"]:
+                self.assertEqual((row["youngest_feasible_age"], row["oldest_feasible_age"]),
+                                 (0, row["step"] - row["latest_acknowledged_packet"] - 1))
+                self.assertLessEqual(row["true_age"], row["oldest_feasible_age"])
+            else:
+                self.assertEqual({row["youngest_feasible_age"], row["oldest_feasible_age"]}, {row["true_age"]})
+        last = rows[-1]
+        now, used, known = last["step"], last["packet_in_use"], last["latest_acknowledged_packet"]
+        overtaken = [sent for sent in range(known + 1, used) if sent + rows[sent]["delay_of_packet_sent"] > now]
+        held = [row["step"] for row in rows if row["packet_in_use"] == known and not row["observation_changed"]]
+        oldest, youngest = now - last["oldest_feasible_age"], now - last["youngest_feasible_age"]
+        text = (ROOT / "paper" / "manuscript.tex").read_text(encoding="utf-8")
+        caption = text[text.index("Why the age of an observation is hidden"):text.index("\\label{fig:timing}")]
+        self.assertEqual(last["true_age"], 2)
+        for statement in (
+                "Packet {} overtakes packets {} and {}, so the new observation at step {} is two steps old".format(used, *overtaken, now),
+                f"Packet {known} is the latest one acknowledged",
+                f"any of packets {oldest} to {youngest}, and its age lies between 0 and $K_{now} = {last['oldest_feasible_age']}$",
+                f"In-order arrival assumes the oldest of these, packet {oldest}",
+                "as at steps {} and {}".format(*held)):
+            self.assertIn(statement, caption)
 
     def test_in_order_rule_never_underestimates_age(self) -> None:
         rows = read(TABLES / "age_hit_rate.csv")

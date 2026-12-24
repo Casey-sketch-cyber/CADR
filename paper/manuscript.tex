@@ -117,7 +117,13 @@ We consider a remote controller running a frozen pretrained policy over a networ
 
 \subsection{Hidden-Age Networked Deployment Interface}\label{subsec:interface}
 
-A realistic remote wrapper must enforce strict causality so no privileged delay information leaks into current control decisions. At each discrete control step $t \in \{0, 1, \dots, T-1\}$, the plant emits a sensor packet containing state $s_t$ with unknown integer delay $d_t \in \{0, 1, \dots, D_{\max}\}$, delivering it at step $t + d_t$. The application layer exposes only the freshest delivered packet, $o_t = s_{g_t^*}$, without source timestamps or sequence numbers. Consequently, its true observation age $a_t = t - g_t^*$ remains hidden from the controller.
+A realistic remote wrapper must enforce strict causality so no privileged delay information leaks into current control decisions. At each discrete control step $t \in \{0, 1, \dots, T-1\}$, the plant emits a sensor packet containing state $s_t$ with unknown integer delay $d_t \in \{0, 1, \dots, D_{\max}\}$, delivering it at step $t + d_t$. The application layer exposes only the freshest delivered packet, $o_t = s_{g_t^*}$, without source timestamps or sequence numbers. Consequently, its true observation age $a_t = t - g_t^*$ remains hidden from the controller (Fig.~\ref{fig:timing}a).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_timing.pdf}
+\caption{Why the age of an observation is hidden, in a constructed example. Packets carry no time stamp. Their numbers, which give the step at which each was sent, are for the reader only. (a)~Packet 4 overtakes packets 2 and 3, so the new observation at step 6 is two steps old. (b)~The server sees only that the observation has changed. Packet 1 is the latest one acknowledged, so the new observation can be any of packets 2 to 6, and its age lies between 0 and $K_6 = 4$. In-order arrival assumes the oldest of these, packet 2. While the observation stays the same, as at steps 4 and 5, its age is known exactly. The robot is a simulator render from the StackCube task}\label{fig:timing}
+\end{figure*}
 
 To monitor network conditions without revealing $a_t$ at step $t$, the transport layer supplies packet acknowledgements with a fixed lag $\ell \ge 1$ ($\ell = 1$ throughout). When a packet generated at step $g$ arrives at step $g + d_g$, its acknowledgement record $(g, d_g)$ becomes visible at step $g + d_g + \ell$. Let $\mathcal{A}_t$ denote the acknowledgements revealed at step $t$, and define
 \begin{equation}
@@ -126,7 +132,7 @@ G_t = \max\Bigl(\{0\} \cup \bigl\{g : (g, d_g) \in \bigcup_{j=0}^{t} \mathcal{A}
 \end{equation}
 as the latest generation step confirmed up to step $t$, initialized at $G_0 = 0$ because $s_0$ arrives at reset.
 
-Comparing the current observation $o_t$ against the previous observation $o_{t-1}$ yields two exact structural regimes for $t \ge 1$:
+Comparing the current observation $o_t$ against the previous observation $o_{t-1}$ yields two exact structural regimes for $t \ge 1$ (Fig.~\ref{fig:timing}b):
 \begin{itemize}
 \item \textbf{Unchanged observation ($o_t = o_{t-1}$):} No fresher packet arrived at step $t$. Because $\ell = 1$, the packet held at step $t-1$ is already acknowledged by step $t$, so its generation step equals $G_t$ and the exact age is
 \begin{equation}
@@ -299,7 +305,7 @@ Does a more accurate age posterior lead to better control? The discrete-hazard p
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_mechanisms.pdf}
+\includegraphics[width=\textwidth]{figures/fig3_mechanisms.pdf}
 \caption{Why sharper age inference does not improve control on Hopper. (a)~How often the in-order rule and the mode of the age posterior ($\tau = 48$) give the exact age, an older one or a younger one when the observation changes, from policy-free replays of the delay channel. Numbers give the exact share. (b)~Closed-loop return when acting on the in-order age or averaging actions over that posterior (higher is better; five training seeds, 20 episodes each). The right column gives the paired gap, Post-Avg minus In-Order, in bold where its 95\% interval excludes zero. (c)~Return when the controller receives the true age plus a fixed offset (two selection seeds). (d)~Hit rate of the posterior mode against the forgetting constant $\tau$, over the 60 steps after an out-of-distribution changepoint and under a stationary delay. Error bars are 95\% hierarchical bootstrap intervals}\label{fig:mechanisms}
 \end{figure*}
 
@@ -347,7 +353,7 @@ A gap remains even without age error: the oracle-age controller still trails zer
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig3_ood_diag.pdf}
+\includegraphics[width=\columnwidth]{figures/fig4_ood_diag.pdf}
 \caption{Dynamics error on Hopper when the controller knows the true age. (a)~Open-loop prediction error of the dynamics ensemble by horizon (lower is better). The curves for no delay and for all steps at delay 8 nearly coincide. (b)~95th percentile of the normalized state norm $\|z\|_2$. ``Before a fall'' covers the last 32 steps of episodes that ended early. Values pool two selection seeds with 20 episodes each}\label{fig:ood_diag}
 \end{figure}
 
@@ -359,7 +365,7 @@ On the three held-out seeds, the locked controller met both prespecified superio
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig4_hopper_holdout.pdf}
+\includegraphics[width=\textwidth]{figures/fig5_hopper_holdout.pdf}
 \caption{Held-out results on Hopper (training seeds 103--105, 20 paired episodes per seed and regime; higher is better). (a)~Closed-loop return under the six stochastic delay regimes. Asterisks mark the four prespecified priority regimes, and black lines give the oracle-age reference. (b)~Ablation that changes one part of the rule at a time, from slow to fast forgetting, from averaging to the posterior mode, and from the mode to the $\alpha = 0.90$ quantile, averaged over three fixed delays or six stochastic regimes. Error bars are 95\% hierarchical bootstrap intervals of each mean. Paired contrasts are in Table~\ref{tab:hopper_holdout} and the text}\label{fig:hopper_holdout}
 \end{figure*}
 
@@ -369,7 +375,7 @@ What does the difference look like in a single run? Figure~\ref{fig:episode} rep
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig5_episode.pdf}
+\includegraphics[width=\textwidth]{figures/fig6_episode.pdf}
 \caption{One held-out Hopper episode under the out-of-distribution changepoint, replayed with the same delays for all three rules. (a)~Age used minus true age at each control step. Post-Avg mixes actions instead of picking an age, so its row uses the mean of its posterior. The dashed line marks the jump from delays of 0--2 steps to delays of 5, 8 or 11 steps. (b)~Simulator renders at one scale from the last 60 steps before the first fall. The right column gives the step at which each episode ended and the pose 15 steps later. We ranked a re-simulation of the 60 held-out pairs by the return gain of UQ over Post-Avg and fixed the lower-median case before viewing any pose}\label{fig:episode}
 \end{figure*}
 
@@ -405,7 +411,7 @@ Does the locked setting ($\tau = 12$, $\alpha = 0.90$) carry over without retuni
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig6_transfer.pdf}
+\includegraphics[width=\textwidth]{figures/fig7_transfer.pdf}
 \caption{Transfer of the locked setting ($\tau = 12$, $\alpha = 0.90$) without retuning (five training seeds; higher is better). (a,\,b)~Hopper return on five measured wireless traces, at native scale and with delays multiplied by four. (c,\,d)~Return on Walker2d and HalfCheetah and (e)~success occupancy on StackCube under the priority delay regimes. Black lines give the oracle-age reference, which was not run on the traces. Error bars are 95\% hierarchical bootstrap intervals of each mean. Paired contrasts are in Table~\ref{tab:transfer}. The robots are simulator renders of the four tasks, not to one scale}\label{fig:transfer}
 \end{figure*}
 
@@ -442,7 +448,7 @@ Can a short local check tell when $\alpha$ should be lowered? We designed this e
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig7_calibration.pdf}
+\includegraphics[width=\textwidth]{figures/fig8_calibration.pdf}
 \caption{Local cost-ratio calibration. (a)~Split of the one-step error cost between underestimating and overestimating age on the calibration seeds, with the resulting quantile $\hat{\alpha}$. The dashed line marks equal costs. (b,\,c)~Paired gain over posterior averaging on held-out seeds with new episode seeds, for fixed $\alpha = 0.90$ and for $\hat{\alpha}$ (zero means no difference; higher is better). Gains average the priority regimes of each task. Error bars are 95\% hierarchical bootstrap intervals}\label{fig:calibration}
 \end{figure*}
 

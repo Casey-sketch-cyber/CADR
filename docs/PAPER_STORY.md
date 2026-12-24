@@ -152,6 +152,7 @@ AJSE 不要求单独提交 Highlights（已确认）。
   - *动机*：云端/跨网策略执行时，应用层读到最新到达观测但缺乏可靠源时间戳，仅能从延迟 $\ell = 1$ 步的传输层 ACK 获知历史包的生成与送达步。
   - *设计*：形式化通道模型（`DelayedObservationChannel`）、保留已确认最新生成步 $G_t$、基于观测内容变化的二分支约束：观测未变化时精确锁定当前年龄 $a_t = \min(D_{\max}, t - G_t)$；观测变化时给出严格可行年龄上界 $K_t = \min(D_{\max}, t - G_t - 1)$。指出无时延（$d_t \equiv 0$）时因 $a_t \equiv 0$ 跳过动力学展开，**按构造保证与原策略逐位一致**（作为结构性质陈述，不夸大为实验亮点）。
   - *优势*：严格隔离特权信息，且“按顺序到达”基线直接由 $K_t$ 给出，成为零统计参照。
+  - *支撑图/表*：**Figure 1**（见 3.0）、**Figure 2**（年龄未知的时序示意图）。
 - **3.2 Fast-decaying delay estimation and exact discrete-hazard age posterior（快遗忘估计与精确风险率后验）**：
   - *动机*：旧式无条件 CDF 截断后验丢弃了“较新包在 $t-1$ 步前尚未到达”的逐包存活信息，导致分布全变差误差高达 0.33–0.66；同时长遗忘窗口（$\tau = 48$）在非平稳切换后残留旧分布质量，导致持续低估。
   - *设计*：滑动记忆窗口内采用指数遗忘（权重 $\exp(-(t-g)/\tau)$，默认锁定 $\tau = 12$）的右删失 EM 时延分布估计 $q_t(d)$（`\cite{dempster1977em,kaplan1958nonparametric}`）；在观测变化事件下，利用离散风险率 $h_t(k) = q_t(k)/\sum_{j \ge k} q_t(j)$ 给出条件到达后验 $P(a_t = k \mid \text{change}, a_t \le K_t) \propto h_t(k)\prod_{j < k}(1 - h_t(j))$，并写出关键的**望远镜化简性质**：存活因子逐项相消，归一化后精确化简为可行区间上的截断分布 $p_t(k) \propto q_t(k)\mathbf{1}[k \le K_t]$（无质量时退回均匀分布）。
@@ -172,22 +173,22 @@ AJSE 不要求单独提交 Highlights（已确认）。
 ### 4. Results（按故事逻辑排序，采用结论式小标题；每段主结论优先、数字克制、精确明细进表）
 
 - **4.1 Accurate Bayesian age inference degrades closed-loop control through three coupled mechanisms**
-  - *支撑图/表*：**Figure 2**（三联机制图：a. 推断命中率 vs. 闭环回报反差；b. $\pm 1/\pm 2$ 步偏移非对称代价曲线；c. 遗忘时间常数 $\tau$ 突变后滞后对比）、**Figure 3**（分布外部署状态 16 步误差诊断图）、**Table 1**（诊断指标摘要）。
+  - *支撑图/表*：**Figure 3**（三联机制图：a. 推断命中率 vs. 闭环回报反差；b. $\pm 1/\pm 2$ 步偏移非对称代价曲线；c. 遗忘时间常数 $\tau$ 突变后滞后对比）、**Figure 4**（分布外部署状态 16 步误差诊断图）、**Table 1**（诊断指标摘要）。
   - *核心段落与关键数字*：
     - P1（反直觉现象）：精确风险率后验显著降低了后验全变差误差（长时延下从 0.33–0.66 降至 $\le 0.003$），且在所有随机时延场景中 MAP 命中率均大幅高于按顺序到达（IID 87% vs. 68%；Markov 75% vs. 63%；OOD 变点 72% vs. 48%）；但在 Hopper 5-seed 闭环控制中，基于同一后验的动作平均法却大幅落后于按顺序到达（Markov −985 [−1,270, −686]；OOD 变点 −413 [−664, −178]），而右删失项本身在长时延控制上未带来可辨回报增益（三长时延场景区间均跨零）。
     - P2（机理 M1 — 动作平均失真）：固定使用同一风险率后验（$\tau = 48$），仅把多候选年龄动作平均替换为单年龄 MAP 选择，就在 5-seed 合并评测中显著挽回回报（固定 8 步时延 +947 [391, 1,470]；OOD 支撑偏移 +432 [229, 636]），直接隔离出动作平均的破坏作用。
     - P3（机理 M2 — 代价不对称与过度高估界限）：在首包到达后施加无截断年龄偏移，低估 1 步比高估 1 步多损失 **1,736 回报** [−2,024, −1,432]（固定 2 步时延）与 **1,381 回报** [−1,815, −866]（漂移时延）；但高估 2 步时性能也急剧下跌（固定 2 步时延降至 949），说明决策应“适度偏旧”而非盲目取最大。
-    - P4（机理 M3 — 估计器惯性，附 OOD 状态残差说明）：在突变后的 60 步过渡窗内，$\tau = 48$ 使 MAP 命中率跌至 36%–37%、MAP 平均偏差达 −3.3 步（低分位数 $\alpha = 0.6$ 偏差 −2.98 步），而快遗忘 $\tau = 12$ 将 MAP 命中率拉回 67%–69%、MAP 偏差收窄至 −0.2 至 +0.05 步（$\alpha = 0.6$ 偏差 −0.14 步），且不损害平稳场景。收尾简要交代与真实年龄上界的剩余差距（**Figure 3**）：离线与无时延下 16 步开环动力学误差极小（MSE 0.0057–0.0060），但在时延控制提前摔倒前 32 步内急剧放大 13–21 倍（0.080–0.128），与状态偏离训练分布（$\|z\|_2$ p95 由 4.6 升至 6.7–6.9）伴生。
+    - P4（机理 M3 — 估计器惯性，附 OOD 状态残差说明）：在突变后的 60 步过渡窗内，$\tau = 48$ 使 MAP 命中率跌至 36%–37%、MAP 平均偏差达 −3.3 步（低分位数 $\alpha = 0.6$ 偏差 −2.98 步），而快遗忘 $\tau = 12$ 将 MAP 命中率拉回 67%–69%、MAP 偏差收窄至 −0.2 至 +0.05 步（$\alpha = 0.6$ 偏差 −0.14 步），且不损害平稳场景。收尾简要交代与真实年龄上界的剩余差距（**Figure 4**）：离线与无时延下 16 步开环动力学误差极小（MSE 0.0057–0.0060），但在时延控制提前摔倒前 32 步内急剧放大 13–21 倍（0.080–0.128），与状态偏离训练分布（$\|z\|_2$ p95 由 4.6 升至 6.7–6.9）伴生。
 
 - **4.2 Single-age upper-quantile control resolves all three mechanisms on held-out locomotion policies**
-  - *支撑图/表*：**Figure 4**（a. 四阶机制拆解阶梯图；b. Hopper 留出种子上各随机时延场景绝对回报与 oracle 差距补回）、**Figure 5**（单回合对比）、**Table 2**（Hopper 留出 12 场景与四阶拆解结果，完整 12 场景与拆解明细见附录 Table B1）。
+  - *支撑图/表*：**Figure 5**（a. 四阶机制拆解阶梯图；b. Hopper 留出种子上各随机时延场景绝对回报与 oracle 差距补回）、**Figure 6**（单回合对比）、**Table 2**（Hopper 留出 12 场景与四阶拆解结果，完整 12 场景与拆解明细见附录 Table B1）。
   - *核心段落与关键数字*：
     - P1（选参锁定与机制呼应）：在独立选参种子（`101–102`）的 $3 \times 3$ 网格中，预注册可行性过滤自然淘汰全部 $\alpha = 0.60$ 组合（印证低估代价惨重），锁定 $\tau = 12, \alpha = 0.90$。
     - P2（留出四阶拆解）：在留出种子（`103–105`）上，从旧平均法到本方法的四步演进清晰验证每一环节：① 快遗忘（$\tau: 48 \to 12$）改善突变与切换（Markov +304、OOD 变点 +255），却加重固定时延下的动作平均损失（−486 至 −725）；② 切换单年龄 MAP 立刻消除固定时延损失（+614 至 +1,464），但在随机时延上因偏新而掉分（分布内变点 −353）；③ 切换至 $\alpha = 0.90$ 上分位数在五项随机时延上大幅跃升（+487 至 +831），并在 OOD 支撑偏移上进一步增加 +99（该场景在单年龄 MAP 步已提升 +379）。
     - P3（预注册主结果）：在留出种子上，单年龄上分位数满足全部预注册检验：相对按顺序到达在 2/4 个重点压力场景显著提升（漂移时延 **+323** [90, 568]；OOD 变点 **+324** [31, 616]），全部 6 个随机场景点估计均为正，全部 12 场景无一显著退化，固定与无时延下逐位一致，补回 34%–70% 的按顺序到达至真实年龄差距；相对旧后验平均法在 3/4 个重点场景显著胜出（Markov **+1,133** [713, 1,510]、OOD 支撑偏移 **+383** [135, 663]、OOD 变点 **+837** [539, 1,120]）。
 
 - **4.3 Fixed-quantile deployment generalizes to measured 5G/WiFi traces and transfers across tasks and architectures, while revealing non-terminating boundaries**
-  - *支撑图/表*：**Figure 6**（a. 实测 5G/WiFi trace 原生与 4× 加速配对差值图；b. 跨任务固定 $\alpha = 0.90$ 迁移与相对增益谱系图）、**Table 3**（实测网络 trace 与跨任务/跨架构主结果表）。
+  - *支撑图/表*：**Figure 7**（a. 实测 5G/WiFi trace 原生与 4× 加速配对差值图；b. 跨任务固定 $\alpha = 0.90$ 迁移与相对增益谱系图）、**Table 3**（实测网络 trace 与跨任务/跨架构主结果表）。
   - *核心段落与关键数字*：
     - P1（实测 5G 与 WiFi 网络轨迹）：在不重调任何参数的前提下，Hopper 5-seed 在 5 条真实轨迹上全部通过外部验证：原生与 4× 档均大幅超越无补偿直连（**+864** [752, 978] 与 **+2,182** [2,010, 2,340]），在 4× 高压档大幅超越旧后验平均法（**+935** [817, 1,046]；原生档亦高出 +347），10 个轨迹×缩放组合无一触发无害红线；整体与按顺序到达持平（原生 −26、4× −8，单条高乱序轨迹 `5g_tmobile_x4` 达 +262 [100, 426]），原因在于 5 条原生轨迹中有 4 条（3 条 5G 与本地 WiFi 网关）82.6%–99.6% 的步数为零时延（p95 $\le 1$ 步），此时两种单年龄规则几乎重合。
     - P2（跨任务与跨架构零重调参迁移 — Walker2d 与 Diffusion Policy StackCube）：将同一锁定的 $\tau = 12, \alpha = 0.90$ 零调参迁移到 Walker2d（IQL）与 StackCube（8 步动作块 Diffusion Policy），均未触发任何无害或退化红线，呈现“相对按顺序到达安全持平且倾向正向、相对直连与平均法保持优势”：Walker2d 4 重点场景合并相对按顺序到达为 +156 [15, 300]（OOD 支撑偏移 +295 [22, 581]），相对旧平均法为 +445 [196, 681]；StackCube 3 重点场景合并相对无补偿直连提升 **+10.59 pp** [3.81, 17.26]，相对按顺序到达为 +1.81 pp [0.19, 3.57]（OOD 变点显著提升 **+3.99 pp** [0.31, 8.59]），且与真实年龄上界仅差 0.44 pp。
@@ -195,7 +196,7 @@ AJSE 不要求单独提交 Highlights（已确认）。
     - P4（收尾稳健性与延迟注记）：简要说明 PickCube 因直连成功率已近天花板而缺乏分辨力（详情入附录），并报告 T4 实测推理耗时：IQL 上每步中位延迟 3.1–15.8 ms（与 `full_hazard` 基本持平，无时延旁路仅 1.3 ms）；Diffusion Policy 上每步动力学展开中位 2.9–9.5 ms，相对单次 8 步扩散重规划（p95 ≈ 773–808 ms）占比极低。
 
 - **4.4 Local cost-ratio calibration aligns conservatism across tasks and reverses the non-terminating failure**
-  - *支撑图/表*：**Figure 7**（a. 4 个任务的局部 $\pm 1$ 低估/高估代价与校准 $\hat{\alpha}$ 谱系图；b. 4 个任务留出种子与新评测种子上 $\hat{\alpha}$ vs. 固定 $0.90$ vs. 旧平均法的配对森林图）、**Table 4**（四任务代价比校准与独立留出验证汇总表）。
+  - *支撑图/表*：**Figure 8**（a. 4 个任务的局部 $\pm 1$ 低估/高估代价与校准 $\hat{\alpha}$ 谱系图；b. 4 个任务留出种子与新评测种子上 $\hat{\alpha}$ vs. 固定 $0.90$ vs. 旧平均法的配对森林图）、**Table 4**（四任务代价比校准与独立留出验证汇总表）。
   - *核心段落与关键数字*：
     - P1（四任务代价比谱系与预注册方向性检验全通过，如实交代后续实验性质）：该校准验证是在观察到固定 $\alpha=0.90$ 在 HalfCheetah 上失效之后提出的预注册后续研究，为杜绝数据窥探，严格采用独立校准种子（`101–102`）锁定 $\hat{\alpha}$ 后在独立留出种子（`103–105`）与全新平移评测种子（`+10,000,000`）上验证。首包门控 $\pm 1$ 偏移均实现 0% 截断，确定性公式给出的 $\hat{\alpha}$ 满足两项预注册方向性检验（$\hat{\alpha}_{\text{HalfCheetah}} < \min(\hat{\alpha}_{\text{Walker2d}}, \hat{\alpha}_{\text{Hopper}})$ 且 $0.40 < \hat{\alpha}_{\text{StackCube}} \le 0.75$），实证排序为：**HalfCheetah 0.40**（低估 282.5 < 高估 385.4）< **StackCube 0.50**（13.54 pp vs. 13.06 pp，双向几乎对称）< **Walker2d 0.65**（3,423.5 vs. 1,903.8）< **Hopper 0.75**（2,323.7 vs. 820.5）。
     - P2（HalfCheetah 留出扭转 — 核心确证）：在独立留出种子（`103–105`）与全新平移评测种子上，采用校准分位数 $\hat{\alpha} = 0.40$ 后，HalfCheetah 相对固定 $\alpha = 0.90$ 暴涨 **+622** [485, 762]，相对按顺序到达提升 **+609** [451, 765]，并且**显著反超旧后验平均法 `full_hazard(48)` +177 [28, 331]**（相对同遗忘速度 `full_hazard(12)` 亦为正 +162 [−22, 341]），彻底扭转固定 0.90 的失效。
@@ -233,19 +234,20 @@ AJSE 不要求单独提交 Highlights（已确认）。
 
 > **分工约定（按任务书第 5 节）**：插图由 **Claude** 绘制，仿真渲染素材由 **Codex** 提供。框架图用 FigGenie，几乎不放文字。
 
-### Main Figures（Claude 绘制，2026-12-23）
+### Main Figures（Claude 绘制，2026-12-24）
 
 数据图由 `paper/figures/src/make_data_figures.py` 直接读结果文件生成。离散方法之间的比较一律用分组柱状图，纵轴从 0 开始，并画 95% 区间；只有年龄偏移和遗忘常数这类有序变量才用折线。每种方法全文固定一种颜色。
 
 | Figure | 内容 | 数据来源 |
 |---|---|---|
 | **Figure 1** | 框架图：同一个年龄未知的旧观测，上路按后验对所有年龄做动作平均，下路只取一个上分位年龄再查询冻结策略。只给本文方法上色 | 后验柱子为真实数值：`paper/figures/source_tables/posterior_example.csv`；机器人为仿真渲染：`paper/figures/assets/` |
-| **Figure 2** | 机制图：(a) 两种规则的年龄估计有多少准确、偏老、偏新；(b) 对应的闭环回报与配对差；(c) 年龄偏移 −2 到 +2 的回报；(d) 遗忘常数对命中率的影响 | `source_tables/{age_hit_rate,age_offset_curve,forgetting_sweep}.csv`、`T6/{absolute,paired}_hopper.csv` |
-| **Figure 3** | 单栏诊断图：已知真实年龄时的开环误差和状态范数 | `E2/dm4prime/{open_loop_mse,step_metrics}.csv` |
-| **Figure 4** | Hopper 留出结果：(a) 6 个随机场景的回报；(b) 每次只改一处的消融，按固定时延和随机场景合并 | `E3/absolute.csv`、`source_tables/ablation_pooled.csv` |
-| **Figure 5** | 单回合对比（OOD 变点）：(a) 三种规则每一步所用年龄与真实年龄之差；(b) 第一次摔倒前 60 步的渲染画面与各自摔倒的步数。回合按固定规则选取：60 对留出回合按“本方法 − 后验平均”的回报差排序，取下中位数。三种规则最终都摔倒，按顺序到达比本方法多撑 15 步，不得换成更好看的回合 | `source_tables/qualitative_{hopper_ood_changepoint,replay_returns}.csv`、`paper/figures/assets/qualitative/` |
-| **Figure 6** | 迁移：(a, b) 实测轨迹原生档与 4× 档；(c–e) Walker2d、HalfCheetah、StackCube 的重点场景。标题旁为四个任务的仿真渲染 | `E5/absolute.csv`、`E4/absolute.csv`、`StackCube_v2/main/absolute.csv` |
-| **Figure 7** | 校准：(a) 四个任务的一步误差代价占比与 $\hat{\alpha}$；(b, c) 固定 0.90 与校准值相对后验平均的配对增益 | `E6/calibration/costs.csv`、`E6/holdout/pooled.csv`、`StackCube_v2/e6/` 下对应文件 |
+| **Figure 2** | 示意图（§3.1）：观测年龄为什么未知。(a) 实际发生的事：4 号包超过还在路上的 2、3 号包；(b) 服务器每一步知道的事：观测变化时只知道年龄范围，不变时知道准确年龄。例子是编的，图注写明 | `source_tables/timing_example.csv`（用项目自己的时延信道和年龄规则算出）；机械臂为 StackCube 仿真渲染 |
+| **Figure 3** | 机制图：(a) 两种规则的年龄估计有多少准确、偏老、偏新；(b) 对应的闭环回报与配对差；(c) 年龄偏移 −2 到 +2 的回报；(d) 遗忘常数对命中率的影响 | `source_tables/{age_hit_rate,age_offset_curve,forgetting_sweep}.csv`、`T6/{absolute,paired}_hopper.csv` |
+| **Figure 4** | 单栏诊断图：已知真实年龄时的开环误差和状态范数 | `E2/dm4prime/{open_loop_mse,step_metrics}.csv` |
+| **Figure 5** | Hopper 留出结果：(a) 6 个随机场景的回报；(b) 每次只改一处的消融，按固定时延和随机场景合并 | `E3/absolute.csv`、`source_tables/ablation_pooled.csv` |
+| **Figure 6** | 单回合对比（OOD 变点）：(a) 三种规则每一步所用年龄与真实年龄之差；(b) 第一次摔倒前 60 步的渲染画面与各自摔倒的步数。回合按固定规则选取：60 对留出回合按“本方法 − 后验平均”的回报差排序，取下中位数。三种规则最终都摔倒，按顺序到达比本方法多撑 15 步，不得换成更好看的回合 | `source_tables/qualitative_{hopper_ood_changepoint,replay_returns}.csv`、`paper/figures/assets/qualitative/` |
+| **Figure 7** | 迁移：(a, b) 实测轨迹原生档与 4× 档；(c–e) Walker2d、HalfCheetah、StackCube 的重点场景。标题旁为四个任务的仿真渲染 | `E5/absolute.csv`、`E4/absolute.csv`、`StackCube_v2/main/absolute.csv` |
+| **Figure 8** | 校准：(a) 四个任务的一步误差代价占比与 $\hat{\alpha}$；(b, c) 固定 0.90 与校准值相对后验平均的配对增益 | `E6/calibration/costs.csv`、`E6/holdout/pooled.csv`、`StackCube_v2/e6/` 下对应文件 |
 
 ### Main & Supplementary Tables
 
@@ -339,5 +341,5 @@ LABELS = [
 - **需 Claude 审阅与作者确认的事项（进入第 2 步逐节起草前）**：
   1. 确认核心故事五句话、关键内容图及四节 Results 排序是否契合作者“围绕一个突破点、弱项收归 Limitations”的偏好；
   2. 在 §3 的 3 个备选题目中选定工作标题（建议 Option 1）；
-  3. 确认 §5 的 7 张主图（由 Claude 负责绘制）和 4 张主表分工与信息密度；
+  3. 确认 §5 的 8 张主图（由 Claude 负责绘制）和 4 张主表分工与信息密度；
   4. 确认后进入任务书第 6 节第 2 步，按 SKILL 第 1 节顺序在 `paper/manuscript.md` 中逐节起草并分节开 PR（Methods → Results → Discussion → Introduction → Related Work → Abstract & Title → 对抗自审 + `readability_report.py` 终检）。

@@ -1,0 +1,8 @@
+step,delay_of_packet_sent,packet_in_use,observation_changed,latest_acknowledged_packet,true_age,youngest_feasible_age,oldest_feasible_age
+0,0,0,0,0,0,0,0
+1,2,0,0,0,1,1,1
+2,5,0,0,0,2,2,2
+3,6,1,1,0,2,0,2
+4,2,1,0,1,3,3,3
+5,3,1,0,1,4,4,4
+6,2,4,1,1,2,0,4

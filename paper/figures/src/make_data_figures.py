@@ -88,8 +88,8 @@ def thousands(axis, which="y") -> None:
     target.set_major_formatter(lambda value, _: f"{value:,.0f}".replace("-", "\N{MINUS SIGN}"))
 
 
-# --------------------------------------------------------------------------- Fig. 2
-def fig2_mechanisms() -> None:
+# --------------------------------------------------------------------------- Fig. 3
+def fig3_mechanisms() -> None:
     figure = plt.figure(figsize=(FULL_WIDTH, 114 * MM))
     order = list(STOCHASTIC)
     y = np.arange(len(order))
@@ -174,11 +174,11 @@ def fig2_mechanisms() -> None:
     panel(figure, b, "b", dx=-7, dy=1)
     panel(figure, c, "c", dx=-26, dy=2)
     panel(figure, d, "d", dx=-12, dy=2)
-    save(figure, "fig2_mechanisms")
+    save(figure, "fig3_mechanisms")
 
 
-# --------------------------------------------------------------------------- Fig. 3
-def fig3_ood_diag() -> None:
+# --------------------------------------------------------------------------- Fig. 4
+def fig4_ood_diag() -> None:
     figure = plt.figure(figsize=(COLUMN_WIDTH, 88 * MM))
     source = RESULTS / "E2" / "dm4prime" / "open_loop_mse.csv"
     groups = (
@@ -211,10 +211,10 @@ def fig3_ood_diag() -> None:
     b.grid(axis="x")
     panel(figure, a, "a", dx=-13.5)
     panel(figure, b, "b", dx=-33.5)
-    save(figure, "fig3_ood_diag")
+    save(figure, "fig4_ood_diag")
 
 
-# --------------------------------------------------------------------------- Fig. 4
+# --------------------------------------------------------------------------- Fig. 5
 def grouped(axis, groups, lookup, *, width=0.2, oracle=None) -> None:
     for index, (method, _, color) in enumerate(METHODS):
         positions = np.arange(len(groups)) + (index - 1.5) * (width + 0.015)
@@ -229,7 +229,7 @@ def grouped(axis, groups, lookup, *, width=0.2, oracle=None) -> None:
     thousands(axis)
 
 
-def fig4_hopper_holdout() -> None:
+def fig5_hopper_holdout() -> None:
     figure = plt.figure(figsize=(FULL_WIDTH, 68 * MM))
     source = RESULTS / "E3" / "absolute.csv"
     tau = {"direct": "48", "full_hazard": "48", "in_order_age": "48", "upper_quantile": "12"}
@@ -256,10 +256,10 @@ def fig4_hopper_holdout() -> None:
     legend(figure, [(swatch(color), name) for _, name, color in METHODS] + [(oracle_handle(), "Oracle-Age")], 60.5, x=0.345, columnspacing=1.1)
     panel(figure, a, "a", dx=-12.5, dy=4)
     panel(figure, b, "b", dx=-11.5, dy=4)
-    save(figure, "fig4_hopper_holdout")
+    save(figure, "fig5_hopper_holdout")
 
 
-# --------------------------------------------------------------------------- Fig. 5
+# --------------------------------------------------------------------------- Fig. 6
 AGE_USED = {"full_hazard": "posterior_mean_age", "in_order_age": "selected_age", "upper_quantile": "selected_age"}
 
 
@@ -275,7 +275,7 @@ def robot(axis, path, x, height, ground, color, *, centred=False) -> None:
         x + (left - middle) * scale, x + (right - middle) * scale, (ground - bottom) * scale, (ground - top) * scale))
 
 
-def fig5_episode() -> None:
+def fig6_episode() -> None:
     """One replayed episode, fixed by rank before any pose was seen: ages used, then the poses before the first fall."""
     episode = json.loads((ASSETS / "assets_manifest.json").read_text(encoding="utf-8"))["qualitative"]
     steps, last = episode["shared_steps"], episode["lengths"]
@@ -322,10 +322,10 @@ def fig5_episode() -> None:
         else:
             a.set_xticklabels([])
     figure.text((strip_left + pitch * len(steps) / 2) / 160, 2.35 / height, "Control step", ha="center", va="center", fontsize=LABEL)
-    save(figure, "fig5_episode")
+    save(figure, "fig6_episode")
 
 
-# --------------------------------------------------------------------------- Fig. 6
+# --------------------------------------------------------------------------- Fig. 7
 TRACES = {"wifi_gateway": "WiFi\ngateway", "wifi_internet": "WiFi\ninternet", "5g_tmobile": "5G\nT-Mobile",
           "5g_atnt": "5G\nAT&T", "5g_verizon": "5G\nVerizon"}
 SHORT = {"markov_switching": "Markov", "drifting_to_long_delay": "Drift", "ood_drifting": "Drift",
@@ -346,7 +346,7 @@ def portrait(axis, task, *, height) -> None:
     inset.axis("off")
 
 
-def fig6_transfer() -> None:
+def fig7_transfer() -> None:
     figure = plt.figure(figsize=(FULL_WIDTH, 110 * MM))
     traces = RESULTS / "E5" / "absolute.csv"
 
@@ -395,11 +395,11 @@ def fig6_transfer() -> None:
     figure.canvas.draw()  # places the titles
     for axis, task, size in ((top[0], "hopper", 8), (bottom[0], "walker2d", 8), (bottom[1], "halfcheetah", 5.5), (bottom[2], "stackcube", 7.5)):
         portrait(axis, task, height=size)
-    save(figure, "fig6_transfer")
+    save(figure, "fig7_transfer")
 
 
-# --------------------------------------------------------------------------- Fig. 7
-def fig7_calibration() -> None:
+# --------------------------------------------------------------------------- Fig. 8
+def fig8_calibration() -> None:
     figure = plt.figure(figsize=(FULL_WIDTH, 55 * MM))
     costs = {}
     for task in ("halfcheetah", "walker2d", "hopper"):
@@ -448,12 +448,12 @@ def fig7_calibration() -> None:
     panel(figure, a, "a", dx=-19.5, dy=4)
     panel(figure, b, "b", dx=-13, dy=4)
     panel(figure, c, "c", dx=-10, dy=4)
-    save(figure, "fig7_calibration")
+    save(figure, "fig8_calibration")
 
 
 FIGURE_FUNCTIONS = {
-    "fig2": fig2_mechanisms, "fig3": fig3_ood_diag, "fig4": fig4_hopper_holdout,
-    "fig5": fig5_episode, "fig6": fig6_transfer, "fig7": fig7_calibration,
+    "fig3": fig3_mechanisms, "fig4": fig4_ood_diag, "fig5": fig5_hopper_holdout,
+    "fig6": fig6_episode, "fig7": fig7_transfer, "fig8": fig8_calibration,
 }
 
 if __name__ == "__main__":

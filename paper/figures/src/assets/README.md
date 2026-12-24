@@ -3,8 +3,8 @@
 | Folder in `paper/figures/assets` | Content | Used in |
 |---|---|---|
 | `hopper_strip` | ten consecutive control steps of one hop without delay, from touchdown to push-off (steps 225-234) | Fig. 1 |
-| `qualitative` | one replayed episode: the 60 steps before the first of the three runs ends (one frame every 10 steps), the fall pose of each run, and one shared moment in neutral grey | Fig. 5, the grey pair in Fig. 1 |
-| `portraits` | one pose per task | Fig. 6 |
+| `qualitative` | one replayed episode: the 60 steps before the first of the three runs ends (one frame every 10 steps), the fall pose of each run, and one shared moment in neutral grey | Fig. 6, the grey pair in Fig. 1 |
+| `portraits` | one pose per task | Fig. 7, the StackCube arm also in Fig. 2 |
 
 `assets_manifest.json` records the checkpoint, seeds, step, camera and package versions of every image. The committed
 `qualitative` frames were rendered again from the saved rollouts in a second Python environment. Compared with the
