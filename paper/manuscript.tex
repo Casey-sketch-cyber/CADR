@@ -41,16 +41,18 @@
 
 \title[Cost-Asymmetric Quantile Age Decisions for Frozen Policies]{Cost-Asymmetric Quantile Age Decisions for Frozen Policies under Hidden Non-Stationary Observation Delays}
 
-%%=============================================================%%
-%% Author metadata placeholders: replace with final author     %%
-%% details before journal submission.                          %%
-%%=============================================================%%
+\author*[1,2]{\fnm{Zhantu} \sur{Liang}}\email{liangzhantu@szpu.edu.cn}
+\author[3]{\fnm{Shuaixian} \sur{Wang}}
+\author[4]{\fnm{Zhifeng} \sur{Wang}}
+\author[5]{\fnm{Nian} \sur{Cai}}
+\author[3]{\fnm{Jiancheng} \sur{Ji}}
+\author*[1,3]{\fnm{Tao} \sur{Gong}}\email{gongtao@szpu.edu.cn}
 
-\author*[1]{\fnm{[First} \sur{Author]}}\email{[corresponding@institution.edu]}
-
-\author[1]{\fnm{[Second} \sur{Author]}}\email{[coauthor@institution.edu]}
-
-\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \postcode{[Postcode]}, \country{[Country]}}}
+\affil*[1]{\orgdiv{Institute of Ultrasonic Technology}, \orgname{Shenzhen Polytechnic University}, \orgaddress{\city{Shenzhen}, \postcode{518055}, \country{China}}}
+\affil[2]{\orgdiv{Shenzhen Institutes of Advanced Technology}, \orgname{Chinese Academy of Sciences}, \orgaddress{\city{Shenzhen}, \postcode{518055}, \country{China}}}
+\affil[3]{\orgdiv{Institute of Intelligent Manufacturing Technology}, \orgname{Shenzhen Polytechnic University}, \orgaddress{\city{Shenzhen}, \postcode{518055}, \country{China}}}
+\affil[4]{\orgdiv{Guangdong Provincial Key Laboratory of Industrial Intelligent Inspection Technology}, \orgname{Foshan University}, \orgaddress{\city{Foshan}, \postcode{528000}, \country{China}}}
+\affil[5]{\orgdiv{School of Information Engineering}, \orgname{Guangdong University of Technology}, \orgaddress{\city{Guangzhou}, \postcode{510006}, \country{China}}}
 
 %%=============================================================%%
 %% Unstructured abstract (AJSE limit: <= 250 words; no cites,  %%
@@ -61,10 +63,10 @@
 
 \keywords{Delayed observation control, Frozen offline policies, Asymmetric decision loss, Quantile age estimation, Networked robotics}
 
+% Keep the full title block on its own page and start the body in two columns.
+\onecolumn
 \maketitle
-
-\bmhead{Acknowledgements}
-Not applicable.
+\twocolumn
 
 %%=============================================================%%
 \section{Introduction}\label{sec:intro}
@@ -504,14 +506,20 @@ We asked why accurate Bayesian age inference can still degrade control when it i
 \section*{Statements and Declarations}
 
 \begin{itemize}
-\item \textbf{Funding:} [To be completed by authors prior to submission.]
+\item \textbf{Funding:} This work was supported by the National Science and Technology Major Project of China (grant 2026ZD1609500), the Shenzhen Polytechnic University Research Fund (grants 6026310064K and 6026310066K) and the Department of Education of Guangdong Province (grant 2024GCZX014).
 \item \textbf{Conflict of interest / Competing interests:} The authors declare that they have no competing financial or personal interests that could have appeared to influence the work reported in this paper.
 \item \textbf{Ethics approval and consent to participate:} Not applicable. This study uses physics simulations, a public 5G latency dataset and two round-trip-time traces recorded by the authors; no human participants or animal subjects were involved.
 \item \textbf{Consent for publication:} Not applicable.
-\item \textbf{Data availability:} All locomotion datasets are publicly available via Minari (\texttt{mujoco/\{hopper,\allowbreak walker2d,\allowbreak halfcheetah\}/medium-v0}), robotic manipulation demonstrations are generated from official ManiSkill3 (\texttt{v3.0.1}) assets, and cellular latency traces originate from the public PAM 2025 multi-carrier 5G dataset~\cite{chen2025pam5g}. The two WiFi round-trip-time traces were recorded by the authors; [authors to state how these traces can be obtained]. Aggregated result tables and evaluation manifests are archived in the project repository.
+\item \textbf{Data availability:} All locomotion datasets are publicly available via Minari (\texttt{mujoco/\{hopper,\allowbreak walker2d,\allowbreak halfcheetah\}/medium-v0}), robotic manipulation demonstrations are generated from official ManiSkill3 (\texttt{v3.0.1}) assets, and cellular latency traces originate from the public PAM 2025 multi-carrier 5G dataset~\cite{chen2025pam5g}. The authors recorded the two WiFi round-trip-time traces. The project repository contains the aggregate results and evaluation manifests but does not include the raw WiFi traces.
 \item \textbf{Materials availability:} Not applicable.
-\item \textbf{Code availability:} The complete implementation, configuration generators, statistical aggregation scripts, and unit tests will be made publicly available upon publication at [repository URL].
-\item \textbf{Author contribution:} [To be completed by authors prior to submission using CRediT roles.]
+\item \textbf{Code availability:} The implementation, configuration generators, statistical aggregation scripts and unit tests for this study are available at \url{https://github.com/Casey-sketch-cyber/CADR}.
+\item \textbf{Author contributions (CRediT):}
+\textbf{Zhantu Liang:} Methodology, Software, Investigation, Data curation, Formal analysis, Visualization, Writing -- original draft.
+\textbf{Shuaixian Wang:} Software, Data curation.
+\textbf{Zhifeng Wang:} Investigation, Data curation.
+\textbf{Nian Cai:} Investigation, Data curation.
+\textbf{Jiancheng Ji:} Writing -- review \& editing, Supervision.
+\textbf{Tao Gong:} Supervision, Resources, Funding acquisition.
 \end{itemize}
 
 \begin{appendices}

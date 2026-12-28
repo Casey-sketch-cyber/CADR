@@ -167,7 +167,11 @@ Claude draws the figures. Codex supplies simulator renders. Data figures come st
 
 ## 6. Author & Pre-Submission Action Items (Before Uploading to AJSE)
 
-1. Fill in names, affiliations, corresponding email and any ORCIDs. Complete funding, WiFi access, repository URL and author contributions.
+The 2026-12-27 proof carries over the six authors, their order, five affiliations, CRediT roles and four grant numbers from the previous submission. Zhantu Liang and Tao Gong are the two corresponding authors. Jiancheng Ji remains fifth author. The [coauthors’ published funding statement](https://zhjc.cbpt.cnki.net/portal/journal/portal/client/paper/bdd5731c76eeb13da3a4eeffae92ac57) identifies grant 2026ZD1609500 as a National Science and Technology Major Project. Code availability links to the [current implementation](https://github.com/Casey-sketch-cyber/CADR).
+
+A local pdfLaTeX build with BibTeX and two further pdfLaTeX passes produced 28 pages. Page 1 contains both correspondence addresses and page 18 contains the declarations. All 37 references resolve. There are no blank pages, missing glyphs or overfull boxes.
+
+1. Confirm that the carried-over CRediT roles and funding apply to the revision. Add ORCIDs if available. Decide how readers may obtain the two original WiFi traces. Only aggregate results and manifests are in the repository for these traces.
 2. Resolve the scope and preprint questions above. Confirm the four suggested reviewers and the submission system’s file layout.
 3. Supply the original figure files separately (`paper/figures/*.pdf`).
-4. Rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes. All checks here used Tectonic (XeTeX), so recheck float placement, hyperlinks, declarations and bibliography before submission.
+4. After any final edits, rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes. Check the title page, float placement, hyperlinks, declarations and bibliography in the submission proof.

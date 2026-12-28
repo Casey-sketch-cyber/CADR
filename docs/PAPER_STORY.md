@@ -32,12 +32,12 @@
 | 项目 | 已核对的要求与本稿处理 | 来源 |
 |---|---|---|
 | 语言与结构 | 全文英语，统一英式或美式拼写。原创论文包括摘要（目的、方法、结果、结论）、引言、实验方法、结果与讨论、致谢、参考文献、图注和表。本文另设相关工作与结论。 | [Editorial Procedure / Types of Papers][guide] |
-| 标题页 | 标题、作者姓名、所属机构与所在地、通讯作者和有效邮箱，有 ORCID 时列出。致谢放在标题页，资助机构写全称。作者信息待补。 | [Title Page / Text][guide] |
-| 摘要与关键词 | 150–250 词，避免未定义缩写和未说明的引用，关键词 4–6 个。现稿 247 词，5 个关键词。 | [Abstract / Keywords][guide] |
+| 标题页 | 标题、作者姓名、所属机构与所在地、通讯作者和有效邮箱，有 ORCID 时列出。致谢放在标题页，资助机构写全称。已按原投稿记录列出六名作者、五个单位和两位通讯作者 Zhantu Liang、Tao Gong 的邮箱。 | [Title Page / Text][guide] |
+| 摘要与关键词 | 150–250 词，避免未定义缩写和未说明的引用，关键词 4–6 个。现稿 249 词，5 个关键词。 | [Abstract / Keywords][guide] |
 | 排版与提交 | 推荐 Springer Nature 模板和 `iicol` 双栏。十进制标题层级最多三级。提交可编辑源码、样式、图件及编译好的 PDF。现稿采用 `[pdflatex,iicol,sn-mathphys-num]`。单一主文件及具体 BST 属模板选择。 | [Text][guide] · [官方模板][template] |
 | 引用 | 正文用数字方括号，文末顺序编号，仅列正文引用的已发表或已接收作品。可用 DOI 写成完整链接。预印本资格须由作者确认。 | [References][guide] |
-| 图表 | 表格按阿拉伯数字编号、依次引用，附表题和表下注。图件另交高质量原件。现稿按作者指定为各附录表加字母前缀，七幅主图均已完成。 | [Tables / Artwork / Types of Papers][guide] |
-| 声明 | 以 “Statements and Declarations” 为标题，列明适用声明，披露利益冲突及资助。现稿保留八个项目，未确认所有稿件均须八项齐全。 | [Title Page / Competing Interests][guide] |
+| 图表 | 表格按阿拉伯数字编号、依次引用，附表题和表下注。图件另交高质量原件。现稿按作者指定为各附录表加字母前缀，八幅主图均已完成。 | [Tables / Artwork / Types of Papers][guide] |
+| 声明 | 以 “Statements and Declarations” 为标题，列明适用声明，披露利益冲突及资助。现稿保留八项声明，已补资助、作者贡献和代码地址。两条原始 WiFi 轨迹不在仓库中，获取方式尚待作者确认。 | [Title Page / Competing Interests][guide] |
 | 推荐审稿人 | 准备四名具博士学位的国际专家，机构和国家互异，来自作者所在国以外，无利益冲突、近两年无合作，提供姓名、院系、单位及机构邮箱。 | [Suggested Reviewers][guide] |
 
 未核实原创研究稿件的页数上限、Highlights 要求、强制单段摘要、固定章节顺序及投稿系统的目录限制。四页上限仅适用于 Technical Notes。可读性预算来自写作技能 §8，见 `paper/REVIEW_NOTES.md`。
