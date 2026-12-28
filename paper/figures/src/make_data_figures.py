@@ -1,4 +1,4 @@
-"""Draw the data figures of the manuscript. Every value is read from a result file.
+"""Draw the data figures of the manuscript. Every value is read from a table in source_tables/.
 
 Usage: python paper/figures/src/make_data_figures.py [figure names]
 """
@@ -14,45 +14,37 @@ import numpy as np
 from PIL import Image
 
 from style import (
-    COLUMN_WIDTH, DIRECT, FIGURES, FULL_WIDTH, IN_ORDER, INK, INK_SOFT, LABEL, MM, POST_AVG,
-    POST_AVG_TINT, TICK, UQ, UQ_TINT, bars, panel, save, swatch, use_style,
+    AVERAGING, AVERAGING_TINT, FIGURES, FULL_WIDTH, INK, INK_SOFT, LABEL, MM, NONE, OLD_SIDE, OLD_SIDE_TINT, OLDEST, TICK,
+    bars, panel, save, swatch, use_style,
 )
 
-RESULTS = FIGURES.parents[1] / "results" / "revision"
 TABLES = FIGURES / "source_tables"
 ASSETS = FIGURES / "assets"
-NUMERIC = ("mean", "ci95_low", "ci95_high")
 
-STOCHASTIC = {
-    "iid_in_support": "IID in-support", "markov_switching": "Markov switching",
-    "changepoint_in_support": "Changepoint (in)", "drifting_to_long_delay": "Drifting delay",
-    "ood_support_shift": "OOD support shift", "ood_changepoint": "OOD changepoint",
-}
-PRIORITY = ("markov_switching", "drifting_to_long_delay", "ood_support_shift", "ood_changepoint")
 METHODS = (
-    ("direct", "Direct", DIRECT), ("full_hazard", "Post-Avg", POST_AVG),
-    ("in_order_age", "In-Order", IN_ORDER), ("upper_quantile", "UQ (ours)", UQ),
+    ("none", "No compensation", NONE), ("averaging", "Averaging", AVERAGING),
+    ("oldest", "Oldest age", OLDEST), ("old_side", "Old side (ours)", OLD_SIDE),
 )
+PATTERNS = {
+    "iid_in_support": "Jitter", "markov_switching": "Switching", "changepoint_in_support": "Small\njump",
+    "drifting_to_long_delay": "Drift", "ood_support_shift": "Long\ndelay", "ood_changepoint": "Large\njump",
+}
+ROBOTS = {"hopper": "Hopper", "walker2d": "Walker2d", "stackcube": "StackCube"}
+NETWORKS = {"wifi_gateway": "WiFi\ngateway", "wifi_internet": "WiFi\ninternet", "5g_tmobile": "5G\nT-Mobile",
+            "5g_atnt": "5G\nAT&T", "5g_verizon": "5G\nVerizon"}
 
 
-TOO_OLD, TOO_YOUNG = "#d7dbe0", INK
-
-
-def read(path, **where) -> list[dict]:
-    with path.open(encoding="utf-8", newline="") as handle:
-        rows = [row for row in csv.DictReader(handle) if all(row[key] == value for key, value in where.items())]
-    if not rows:
-        raise ValueError(f"no rows in {path.name} for {where}")
+def read(name: str) -> list[dict]:
+    with (TABLES / name).open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
     for row in rows:
-        for key in NUMERIC:
-            if row.get(key) not in (None, ""):
-                row[key] = float(row[key])
+        for key, value in row.items():
+            if key.endswith(("mean", "ci95_low", "ci95_high")) and value:
+                row[key] = float(value)
     return rows
 
 
-def one(path, **where) -> dict:
-    (row,) = read(path, **where)
-    return row
+RESULTS = {(row["block"], row["delay_pattern"], row["method"]): row for row in read("results_by_pattern.csv")}
 
 
 def axes(figure, left, bottom, width, height, **options):
@@ -67,20 +59,17 @@ def legend(figure, entries, y, *, x=0.5, **options) -> None:
     figure.legend(handles, labels, loc="center", bbox_to_anchor=(x, y / height), ncol=len(entries), **options)
 
 
-def oracle_tick(axis, position, value, half_width) -> None:
+def method_entries() -> list:
+    return [(swatch(color, patterned=True), name) for _, name, color in METHODS]
+
+
+def reference_tick(axis, position, value, half_width) -> None:
     axis.plot([position - half_width, position + half_width], [value, value], color=INK, linewidth=1.3,
               solid_capstyle="butt", zorder=6)
 
 
-def oracle_handle():
+def reference_handle():
     return plt.Line2D([], [], color=INK, linewidth=1.3)
-
-
-def line_legend(axis, styles) -> None:
-    handles = [plt.Line2D([], [], color=color, linestyle=dash, marker=marker, markersize=4, linewidth=1.3,
-                          markeredgecolor="white", markeredgewidth=0.5) for _, _, color, dash, marker in styles]
-    axis.legend(handles, [label for _, label, *_ in styles], loc="upper center", bbox_to_anchor=(0.5, 1.2),
-                ncol=2, handlelength=2.2)
 
 
 def thousands(axis, which="y") -> None:
@@ -88,179 +77,118 @@ def thousands(axis, which="y") -> None:
     target.set_major_formatter(lambda value, _: f"{value:,.0f}".replace("-", "\N{MINUS SIGN}"))
 
 
-# --------------------------------------------------------------------------- Fig. 3
-def fig3_mechanisms() -> None:
-    figure = plt.figure(figsize=(FULL_WIDTH, 114 * MM))
-    order = list(STOCHASTIC)
-    y = np.arange(len(order))
-    height = 0.36
-
-    hits = {row["scenario"]: row for row in read(TABLES / "age_hit_rate.csv")}
-    a = axes(figure, 27, 62.5, 50, 41)
-    for shift, method, color in ((-0.2, "in_order", IN_ORDER), (0.2, "posterior_mode", POST_AVG)):
-        exact, old, young = (np.array([100 * float(hits[scene][f"{method}_{part}"]) for scene in order]) for part in ("hit", "over", "under"))
-        a.barh(y + shift, exact, height=height, color=color, linewidth=0, zorder=3)
-        a.barh(y + shift, old, left=exact, height=height, color=TOO_OLD, linewidth=0, zorder=3)
-        a.barh(y + shift, young, left=exact + old, height=height, color=TOO_YOUNG, linewidth=0, zorder=3)
-        for position, value in zip(y + shift, exact, strict=True):
-            a.text(value - 1.5, position, f"{value:.0f}", va="center_baseline", ha="right", fontsize=TICK, zorder=5)
-    a.set(xlim=(0, 100), ylim=(len(order) - 0.45, -0.55), yticks=y, xlabel="Share of observation changes (%)")
-    a.set_yticklabels(STOCHASTIC.values())
-    a.tick_params(axis="y", length=0)
-    a.legend([swatch(IN_ORDER), swatch(TOO_OLD), swatch(POST_AVG), swatch(TOO_YOUNG)],
-             ["In-Order, exact age", "Age too old", "Posterior mode, exact age", "Age too young"],
-             loc="lower center", bbox_to_anchor=(0.4, 1.02), ncol=2, columnspacing=1.0, labelspacing=0.3, fontsize=TICK)
-
-    b = axes(figure, 90, 62.5, 48, 41)
-    absolute = RESULTS / "T6" / "absolute_hopper.csv"
-    for shift, method, color in ((-0.2, "in_order_age", IN_ORDER), (0.2, "full_hazard", POST_AVG)):
-        rows = [one(absolute, scenario=scene, method=method, endpoint="raw_return", seed_count="5") for scene in order]
-        rows = [{**row, "mean": float(row["score"])} for row in rows]
-        bars(b, y + shift, rows, height, color, horizontal=True)
-    b.set(xlim=(0, 4000), ylim=a.get_ylim(), yticks=y, xlabel="Closed-loop return")
-    b.set_yticklabels([])
-    b.tick_params(axis="y", length=0)
-    b.grid(axis="x")
-    thousands(b, "x")
-    transform = b.get_yaxis_transform()
-    b.legend([swatch(IN_ORDER), swatch(POST_AVG)], ["In-Order", "Post-Avg"], loc="lower center",
-             bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=TICK)
-    b.text(1.19, -0.95, "Paired gap", transform=transform, ha="center", va="center", fontsize=TICK)
-    for position, scene in zip(y, order, strict=True):
-        row = one(RESULTS / "T6" / "paired_hopper.csv", scenario=scene, contrast="hazard_vs_in_order", endpoint="raw_return")
-        clear = row["ci95_low"] > 0 or row["ci95_high"] < 0
-        text = f"{float(row['delta']):+,.1f}".replace("-", "\N{MINUS SIGN}")
-        b.text(1.19, position, text, transform=transform, ha="center", va="center", fontsize=TICK,
-               fontweight="bold" if clear else "normal", color=INK if clear else INK_SOFT)
-
-    c = axes(figure, 27, 11, 50, 32)
-    c.axvspan(-2.4, 0, color="#f3f4f6", linewidth=0, zorder=0)
-    styles = (("fixed_delay_2", "Fixed delay 2", INK, "-", "o"), ("drifting_to_long_delay", "Drifting delay", INK_SOFT, (0, (4, 2)), "s"))
-    for scene, label, color, dash, marker in styles:
-        rows = sorted(read(TABLES / "age_offset_curve.csv", scenario=scene), key=lambda row: int(row["offset"]))
-        x = [int(row["offset"]) for row in rows]
-        means = np.array([row["mean"] for row in rows])
-        error = [means - [row["ci95_low"] for row in rows], np.array([row["ci95_high"] for row in rows]) - means]
-        c.errorbar(x, means, yerr=error, color=color, linestyle=dash, marker=marker, markersize=3.8, linewidth=1.3,
-                   elinewidth=0.7, capsize=1.5, capthick=0.7, label=label, markeredgecolor="white", markeredgewidth=0.5, zorder=4)
-    c.set(xlim=(-2.4, 2.4), ylim=(0, 4600), xticks=range(-2, 3), yticks=range(0, 4001, 1000),
-          xlabel="Age offset (steps)", ylabel="Closed-loop return")
-    c.set_xticklabels(["\N{MINUS SIGN}2", "\N{MINUS SIGN}1", "0", "+1", "+2"])
-    c.text(-1.2, 4500, "age too young", ha="center", va="top", fontsize=TICK)
-    c.text(1.2, 4500, "age too old", ha="center", va="top", fontsize=TICK)
-    c.grid(axis="y")
-    thousands(c)
-    line_legend(c, styles)
-
-    d = axes(figure, 94, 11, 62, 32)
-    sweep = read(TABLES / "forgetting_sweep.csv")
-    styles = (("ood_changepoint", "After changepoint", INK, "-", "o"), ("iid_in_support", "Stationary delay", INK_SOFT, (0, (4, 2)), "s"))
-    for scene, label, color, dash, marker in styles:
-        rows = sorted((row for row in sweep if row["scenario"] == scene), key=lambda row: int(row["tau"]))
-        values = [100 * float(row["posterior_mode_hit"]) for row in rows]
-        d.plot(range(len(rows)), values, color=color, linestyle=dash, marker=marker, markersize=4.2, linewidth=1.3,
-               label=label, markeredgecolor="white", markeredgewidth=0.5, zorder=4)
-        for index, value in enumerate(values):
-            below = scene == "ood_changepoint"
-            d.annotate(f"{value:.0f}", (index, value), (0, -5 if below else 5), textcoords="offset points",
-                       ha="center", va="top" if below else "bottom", fontsize=TICK)
-    d.set(xlim=(-0.4, 3.4), ylim=(0, 105), xticks=range(4), yticks=range(0, 101, 25),
-          xlabel="Forgetting constant \N{GREEK SMALL LETTER TAU} (steps)", ylabel="Exact-age hit rate (%)")
-    d.set_xticklabels(["8", "12", "24", "48"])
-    d.grid(axis="y")
-    line_legend(d, styles)
-
-    panel(figure, a, "a", dx=-26, dy=1)
-    panel(figure, b, "b", dx=-7, dy=1)
-    panel(figure, c, "c", dx=-26, dy=2)
-    panel(figure, d, "d", dx=-12, dy=2)
-    save(figure, "fig3_mechanisms")
-
-
-# --------------------------------------------------------------------------- Fig. 4
-def fig4_ood_diag() -> None:
-    figure = plt.figure(figsize=(COLUMN_WIDTH, 88 * MM))
-    source = RESULTS / "E2" / "dm4prime" / "open_loop_mse.csv"
-    groups = (
-        ("fixed_delay_16", "early_termination_last32", "Delay 16, before a fall", INK, "-"),
-        ("fixed_delay_8", "early_termination_last32", "Delay 8, before a fall", INK, (0, (4, 1.6))),
-        ("fixed_delay_16", "full", "Delay 16, all steps", "#8b939e", "-"),
-        ("fixed_delay_8", "full", "Delay 8, all steps", "#8b939e", (0, (4, 1.6))),
-        ("clean_delay_0", "full", "No delay", "#8b939e", (0, (1, 1.4))),
-    )
-    a = axes(figure, 14, 41, 60, 42)
-    for scene, scope, label, color, dash in groups:
-        rows = sorted(read(source, scenario=scene, scope=scope, training_seed="pooled"), key=lambda row: int(row["horizon"]))
-        a.plot([int(row["horizon"]) for row in rows], [float(row["ensemble_state_mean_mse"]) for row in rows],
-               color=color, linestyle=dash, linewidth=1.4, label=label, zorder=3)
-    a.set(xlim=(1, 16), ylim=(0, 0.14), xticks=(1, 4, 8, 12, 16), yticks=(0, 0.05, 0.10),
-          xlabel="Prediction horizon (steps)", ylabel="Normalized state MSE")
-    a.grid(axis="y")
-    a.legend(loc="upper left", bbox_to_anchor=(0.02, 1.04), handlelength=2.4, labelspacing=0.25, fontsize=TICK)
-
-    b = axes(figure, 34, 9, 40, 20)
-    norms = [float(one(RESULTS / "E2" / "dm4prime" / "step_metrics.csv", scenario=scene, scope=scope, training_seed="pooled")["state_z_l2_p95"])
-             for scene, scope, *_ in groups]
-    y = np.arange(len(groups))
-    b.barh(y, norms, height=0.62, color=[color for *_, color, _ in groups], linewidth=0, zorder=3)
-    for position, value in zip(y, norms, strict=True):
-        b.text(value + 0.12, position, f"{value:.1f}", va="center", fontsize=TICK)
-    b.set(xlim=(0, 8), ylim=(4.5, -0.5), yticks=y, xlabel="State norm (95th percentile)")
-    b.set_yticklabels([label for _, _, label, _, _ in groups])
-    b.tick_params(axis="y", length=0)
-    b.grid(axis="x")
-    panel(figure, a, "a", dx=-13.5)
-    panel(figure, b, "b", dx=-33.5)
-    save(figure, "fig4_ood_diag")
-
-
-# --------------------------------------------------------------------------- Fig. 5
-def grouped(axis, groups, lookup, *, width=0.2, oracle=None) -> None:
+def grouped(axis, groups, lookup, *, width=0.2) -> None:
+    """One group of four bars, in the fixed order of METHODS, per entry of `groups`."""
     for index, (method, _, color) in enumerate(METHODS):
         positions = np.arange(len(groups)) + (index - 1.5) * (width + 0.015)
-        bars(axis, positions, [lookup(group, method) for group in groups], width, color)
-    if oracle:
-        for position, group in enumerate(groups):
-            oracle_tick(axis, position, oracle(group), 2 * width + 0.06)
+        bars(axis, positions, [lookup(group, method) for group in groups], width, color, patterned=True)
     axis.set_xlim(-0.55, len(groups) - 0.45)
     axis.set_xticks(range(len(groups)))
     axis.tick_params(axis="x", length=0)
     axis.grid(axis="y")
-    thousands(axis)
 
 
-def fig5_hopper_holdout() -> None:
-    figure = plt.figure(figsize=(FULL_WIDTH, 68 * MM))
-    source = RESULTS / "E3" / "absolute.csv"
-    tau = {"direct": "48", "full_hazard": "48", "in_order_age": "48", "upper_quantile": "12"}
-    a = axes(figure, 13, 11, 91, 44)
-    grouped(a, list(STOCHASTIC), lambda scene, method: one(source, scenario=scene, method=method, tau=tau[method]),
-            oracle=lambda scene: one(source, scenario=scene, method="cadr_oracle_age")["mean"])
-    a.set(ylim=(0, 4000), yticks=range(0, 4001, 1000), ylabel="Closed-loop return")
-    a.set_xticklabels([
-        "IID\nin-support", "Markov\nswitching*", "Changepoint\n(in)", "Drifting\ndelay*", "OOD support\nshift*", "OOD\nchangepoint*",
-    ])
+def portrait(figure, task, x, y, height) -> None:
+    """A simulator render of the task standing at (x, y), `height` millimetres tall. Not to one scale."""
+    image = np.array(Image.open(ASSETS / "portraits" / f"{task}.png").convert("RGBA"))
+    rows, columns = np.nonzero(image[..., 3])
+    image = image[rows.min():rows.max() + 1, columns.min():columns.max() + 1]
+    if task != "stackcube":
+        image[image[..., 3] == 0, :3] = [int(INK_SOFT[i:i + 2], 16) for i in (1, 3, 5)]
+    width = height * image.shape[1] / image.shape[0]
+    inset = axes(figure, x - width / 2, y, width, height)
+    inset.imshow(image, interpolation="lanczos", aspect="auto")
+    inset.axis("off")
 
-    b = axes(figure, 118, 11, 41, 44)
-    stages = (("Post-Avg(48)", POST_AVG), ("Post-Avg(12)", POST_AVG_TINT), ("MAP(12)", UQ_TINT), ("UQ(12, 0.90)", UQ))
-    for position, group in enumerate(("fixed_4_8_16", "stochastic_six")):
-        for index, (stage, color) in enumerate(stages):
-            bars(b, [position + (index - 1.5) * 0.215], [one(TABLES / "ablation_pooled.csv", group=group, stage=stage)], 0.2, color)
-    b.set(xlim=(-0.55, 1.55), ylim=(0, 4000), yticks=range(0, 4001, 1000), xticks=(0, 1))
-    b.set_xticklabels(["Fixed delays\n4, 8, 16", "Six stochastic\nregimes"])
-    b.tick_params(axis="x", length=0)
-    b.grid(axis="y")
+
+# --------------------------------------------------------------------------- Fig. 3
+def fig3_cost() -> None:
+    figure = plt.figure(figsize=(FULL_WIDTH, 52 * MM))
+    guesses = read("age_hit_rate.csv")
+
+    a = axes(figure, 13, 8, 24, 35)
+    shares = [100 * np.mean([float(row[f"{rule}_hit"]) for row in guesses]) for rule in ("posterior_mode", "in_order")]
+    a.bar((0, 1), shares, width=0.7, color=(AVERAGING_TINT, OLDEST), linewidth=0, zorder=3)
+    for position, value in enumerate(shares):
+        a.text(position, 3, f"{value:.0f}%", ha="center", va="bottom", fontsize=TICK, color="white" if position else INK, zorder=7)
+    a.set(ylim=(0, 100), yticks=range(0, 101, 25), ylabel="New observations (%)")
+    a.set_xticks((0, 1), ("Most\nlikely age", "Oldest\nage"))
+    a.set_title("Finds the exact age", pad=6)
+
+    b = axes(figure, 53, 8, 41, 35)
+    rules = (("likely_long", AVERAGING_TINT), ("averaging", AVERAGING), ("oldest", OLDEST))
+    for position, (method, color) in enumerate(rules):
+        row = RESULTS["hopper_all_policies", "average", method]
+        bars(b, [position], [row], 0.7, color)
+        b.text(position, 105, f"{row['mean']:,.0f}", ha="center", va="bottom", fontsize=TICK, color="white" if method == "oldest" else INK, zorder=7)
+    b.set(ylim=(0, 3500), yticks=range(0, 3001, 1000), ylabel="Return")
+    b.set_xticks(range(3), ("Most\nlikely age", "Averaging", "Oldest\nage"))
+    b.set_title("Controls the robot", pad=6)
     thousands(b)
-    b.legend([swatch(color) for _, color in stages], [name for name, _ in stages], loc="lower right",
-             bbox_to_anchor=(1.02, 1.05), ncol=2, columnspacing=1.0, labelspacing=0.3, fontsize=TICK)
-    legend(figure, [(swatch(color), name) for _, name, color in METHODS] + [(oracle_handle(), "Oracle-Age")], 60.5, x=0.345, columnspacing=1.1)
-    panel(figure, a, "a", dx=-12.5, dy=4)
-    panel(figure, b, "b", dx=-11.5, dy=4)
-    save(figure, "fig5_hopper_holdout")
+    for axis, count in ((a, 2), (b, 3)):
+        axis.set_xlim(-0.6, count - 0.4)
+        axis.tick_params(axis="x", length=0)
+        axis.grid(axis="y")
+
+    c = axes(figure, 108, 11, 51, 34)
+    c.axvspan(-2.5, 0, color="#f3f4f6", linewidth=0, zorder=0)
+    rows = read("age_error_cost.csv")
+    for robot, color, dash, marker, label in (("hopper", INK, "-", "o", (0.16, 100)), ("walker2d", INK_SOFT, (0, (4, 2)), "s", (1.12, 60))):
+        line = sorted((row for row in rows if row["robot"] == robot), key=lambda row: int(row["age_error_steps"]))
+        x = np.array([int(row["age_error_steps"]) for row in line])
+        mean, low, high = (np.array([row[f"finished_{key}"] for row in line]) for key in ("mean", "ci95_low", "ci95_high"))
+        c.errorbar(x + (0.05 if robot == "walker2d" else 0), mean, yerr=[mean - low, high - mean], color=color, linestyle=dash, marker=marker,
+                   markersize=4.2, linewidth=1.4, elinewidth=0.7, capsize=1.5, capthick=0.7, markeredgecolor="white", markeredgewidth=0.5, zorder=4)
+    c.set(xlim=(-2.5, 2.5), ylim=(-3, 118), xticks=range(-2, 3), yticks=range(0, 101, 25), xlabel="Error of the age (steps)", ylabel="Runs finished (%)")
+    c.set_xticklabels(["\N{MINUS SIGN}2", "\N{MINUS SIGN}1", "exact", "+1", "+2"])
+    c.text(-1.25, 116, "too new", ha="center", va="top", fontsize=LABEL, fontweight="bold")
+    c.text(1.25, 116, "too old", ha="center", va="top", fontsize=LABEL, fontweight="bold")
+    c.grid(axis="y")
+    c.legend([plt.Line2D([], [], color=color, linestyle=dash, marker=marker, markersize=4.2, linewidth=1.4, markeredgecolor="white", markeredgewidth=0.5)
+              for color, dash, marker in ((INK, "-", "o"), (INK_SOFT, (0, (4, 2)), "s"))], ["Hopper", "Walker2d"],
+             loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, handlelength=2.2)
+    panel(figure, a, "a", dx=-12.5, dy=2.2)
+    panel(figure, b, "b", dx=-13, dy=2.2)
+    panel(figure, c, "c", dx=-13, dy=0.2)
+    save(figure, "fig3_cost")
 
 
-# --------------------------------------------------------------------------- Fig. 6
-AGE_USED = {"full_hazard": "posterior_mean_age", "in_order_age": "selected_age", "upper_quantile": "selected_age"}
+# --------------------------------------------------------------------------- Fig. 4
+def fig4_robots() -> None:
+    figure = plt.figure(figsize=(FULL_WIDTH, 66 * MM))
+    a = axes(figure, 13, 11, 56, 34)
+
+    def share(robot, method):
+        return {key: RESULTS[robot, "average", method][f"share_of_true_{key}"] for key in ("mean", "ci95_low", "ci95_high")}
+
+    grouped(a, list(ROBOTS), share, width=0.2)
+    a.axhline(100, color=INK, linewidth=1.3, zorder=2)
+    for group, robot in enumerate(ROBOTS):
+        for index, (method, _, color) in enumerate(METHODS):
+            a.bar(group + (index - 1.5) * 0.215, 15, width=0.2, color=color, linewidth=0, zorder=5)  # plain ground for the number
+            a.text(group + (index - 1.5) * 0.215, 3, f"{share(robot, method)['mean']:.0f}", ha="center", va="bottom", fontsize=TICK,
+                   color="white" if method in ("oldest", "old_side") else INK, zorder=7)
+    a.set(ylim=(0, 124), yticks=range(0, 101, 25), ylabel="Performance (true age = 100)")
+    a.set_xticklabels(ROBOTS.values())
+    a.spines["left"].set_bounds(0, 100)
+
+    b = axes(figure, 84, 11, 75, 44)
+    grouped(b, list(PATTERNS), lambda pattern, method: RESULTS["hopper", pattern, method])
+    for position, pattern in enumerate(PATTERNS):
+        reference_tick(b, position, RESULTS["hopper", pattern, "true"]["mean"], 0.46)
+    b.set(ylim=(0, 4000), yticks=range(0, 4001, 1000), ylabel="Return on Hopper")
+    b.set_xticklabels(PATTERNS.values())
+    thousands(b)
+    legend(figure, [*method_entries(), (reference_handle(), "True age")], 63)
+    for group, robot in enumerate(ROBOTS):
+        portrait(figure, robot, 13 + 56 * (group + 0.55) / 3, 45.5, 11)
+    panel(figure, a, "a", dx=-12.5, dy=10)
+    panel(figure, b, "b", dx=-14, dy=0)
+    save(figure, "fig4_robots")
+
+
+# --------------------------------------------------------------------------- Fig. 5
+AGE_USED = {"averaging": ("full_hazard", "posterior_mean_age"), "old_side": ("upper_quantile", "selected_age")}
 
 
 def robot(axis, path, x, height, ground, color, *, centred=False) -> None:
@@ -275,186 +203,135 @@ def robot(axis, path, x, height, ground, color, *, centred=False) -> None:
         x + (left - middle) * scale, x + (right - middle) * scale, (ground - bottom) * scale, (ground - top) * scale))
 
 
-def fig6_episode() -> None:
-    """One replayed episode, fixed by rank before any pose was seen: ages used, then the poses before the first fall."""
+def fig5_episode() -> None:
+    """One replayed run, fixed by rank before any pose was seen: ages used, then the poses before the first fall."""
     episode = json.loads((ASSETS / "assets_manifest.json").read_text(encoding="utf-8"))["qualitative"]
     steps, last = episode["shared_steps"], episode["lengths"]
-    height, row, gap, pitch = 66, 16, 2, 9.4
+    height, row, gap, pitch = 50, 17, 2, 9.4
     strip_left, strip_width, fall = 79.5, 80.5, 74.3
     figure = plt.figure(figsize=(FULL_WIDTH, height * MM))
-    for index, (method, name, color) in enumerate(METHODS[1:]):
-        bottom = 9.5 + (2 - index) * (row + gap)
-        trace = read(TABLES / "qualitative_hopper_ood_changepoint.csv", method=method)
-        step = np.array([int(line["step"]) for line in trace])
-        error = np.array([float(line[AGE_USED[method]]) - int(line["true_age"]) for line in trace])
-        a = axes(figure, 26, bottom, 48, row)
+    trace = read("qualitative_hopper_ood_changepoint.csv")
+    rules = [entry for entry in METHODS if entry[0] in AGE_USED]
+    for index, (method, name, color) in enumerate(rules):
+        code, column = AGE_USED[method]
+        bottom = 9.5 + (len(rules) - 1 - index) * (row + gap)
+        lines = [line for line in trace if line["method"] == code]
+        step = np.array([int(line["step"]) for line in lines])
+        error = np.array([float(line[column]) - int(line["true_age"]) for line in lines])
+        a = axes(figure, 27.5, bottom, 46.5, row)
         a.bar(step, error, width=1.0, color=color, linewidth=0, zorder=3)
         a.axhline(0, color=INK, linewidth=0.6, zorder=4)
         a.axvline(250, color=INK_SOFT, linewidth=0.7, linestyle=(0, (3, 2)), zorder=2)
         a.set(xlim=(230, steps[-1]), ylim=(-8.5, 8.5), xticks=(250, 350, 450, 550, 650), yticks=(-6, 0, 6))
         a.set_yticklabels(["\N{MINUS SIGN}6", "0", "+6"])
-        figure.text(0, (bottom + row / 2) / height, name, ha="left", va="center", fontsize=LABEL, fontweight="bold")
+        a.set_ylabel("Age error\n(steps)", fontsize=TICK)
+        figure.text(0, (bottom + row / 2) / height, name.replace(" (ours)", "\n(ours)"), ha="left", va="center", fontsize=LABEL, fontweight="bold")
 
         b = axes(figure, strip_left, bottom, strip_width, row)
-        for column, moment in enumerate(steps):
-            robot(b, ASSETS / "qualitative" / f"{method}_{moment:04}.png", pitch * (column + 0.5), row, episode["ground_row"], color)
-        fallen = ASSETS / "qualitative" / f"{method}_{episode['fall_steps'][method]:04}_fall.png"
+        for place, moment in enumerate(steps):
+            robot(b, ASSETS / "qualitative" / f"{code}_{moment:04}.png", pitch * (place + 0.5), row, episode["ground_row"], color)
+        fallen = ASSETS / "qualitative" / f"{code}_{episode['fall_steps'][code]:04}_fall.png"
         robot(b, fallen, fall, row, episode["ground_row"], color, centred=True)
-        b.text(fall, 9.6, f"step {last[method]}", ha="center", va="center", fontsize=LABEL)
+        b.text(fall, 9.6, f"step {last[code]}", ha="center", va="center", fontsize=LABEL)
         for left, right in ((0, pitch * len(steps)), (fall - 5.6, fall + 5.6)):
             b.plot([left, right], [0, 0], color="#9aa1ab", linewidth=0.7, zorder=1)
         b.set(xlim=(0, strip_width), ylim=(-0.06 * row, 0.94 * row), aspect="auto")
         b.axis("off")
         if index == 0:
             a.text(steps[-1], 8.2, "too old", ha="right", va="top", fontsize=TICK)
-            a.text(steps[-1], -8.2, "too young", ha="right", va="bottom", fontsize=TICK)
+            a.text(steps[-1], -8.2, "too new", ha="right", va="bottom", fontsize=TICK)
             a.text(250, 9.2, "delay jump", ha="center", va="bottom", fontsize=TICK)
-            b.text(pitch * len(steps) / 2, 16.4, "Last 60 steps before the first fall", ha="center", va="bottom", fontsize=LABEL)
-            b.text(fall, 16.4, "Fall", ha="center", va="bottom", fontsize=LABEL)
-            panel(figure, a, "a", dx=-25.8, dy=0.8)
+            b.text(pitch * len(steps) / 2, 17.4, "Last 60 steps before the averaging robot falls", ha="center", va="bottom", fontsize=LABEL)
+            b.text(fall, 17.4, "Fall", ha="center", va="bottom", fontsize=LABEL)
+            panel(figure, a, "a", dx=-27.3, dy=0.8)
             panel(figure, b, "b", dx=-2, dy=0.8)
-        if index == 1:
-            a.set_ylabel("Age error (steps)")
-        if index == 2:
-            a.set_xlabel("Control step")
-            for column, moment in enumerate(steps):
-                b.text(pitch * (column + 0.5), -2.2, f"{moment}", ha="center", va="top", fontsize=TICK)
-        else:
             a.set_xticklabels([])
+        else:
+            a.set_xlabel("Control step")
+            for place, moment in enumerate(steps):
+                b.text(pitch * (place + 0.5), -2.2, f"{moment}", ha="center", va="top", fontsize=TICK)
     figure.text((strip_left + pitch * len(steps) / 2) / 160, 2.35 / height, "Control step", ha="center", va="center", fontsize=LABEL)
-    save(figure, "fig6_episode")
+    save(figure, "fig5_episode")
+
+
+# --------------------------------------------------------------------------- Fig. 6
+def fig6_networks() -> None:
+    figure = plt.figure(figsize=(FULL_WIDTH, 53 * MM))
+    for letter, left, block, suffix, title in (("a", 13, "networks_recorded", "native", "Delays as recorded"),
+                                               ("b", 92, "networks_x4", "x4", "Delays stretched fourfold")):
+        axis = axes(figure, left, 9, 67, 32)
+        grouped(axis, list(NETWORKS), lambda name, method, b=block, s=suffix: RESULTS[b, f"{name}_{s}", method])
+        axis.set(ylim=(0, 4000), yticks=range(0, 4001, 1000))
+        axis.set_xticklabels(NETWORKS.values())
+        axis.set_title(title, pad=4)
+        thousands(axis)
+        if letter == "a":
+            axis.set_ylabel("Return on Hopper")
+        panel(figure, axis, letter, dx=-12.5 if letter == "a" else -8.5, dy=1)
+    legend(figure, method_entries(), 50.5)
+    save(figure, "fig6_networks")
 
 
 # --------------------------------------------------------------------------- Fig. 7
-TRACES = {"wifi_gateway": "WiFi\ngateway", "wifi_internet": "WiFi\ninternet", "5g_tmobile": "5G\nT-Mobile",
-          "5g_atnt": "5G\nAT&T", "5g_verizon": "5G\nVerizon"}
-SHORT = {"markov_switching": "Markov", "drifting_to_long_delay": "Drift", "ood_drifting": "Drift",
-         "ood_support_shift": "OOD\nshift", "ood_changepoint": "OOD\nchange"}
-
-
-def portrait(axis, task, *, height) -> None:
-    """A simulator render of the task to the left of the panel title, `height` millimetres tall. Not to one scale."""
-    image = np.array(Image.open(ASSETS / "portraits" / f"{task}.png").convert("RGBA"))
-    rows, columns = np.nonzero(image[..., 3])
-    image = image[rows.min():rows.max() + 1, columns.min():columns.max() + 1]
-    if task != "stackcube":
-        image[image[..., 3] == 0, :3] = [int(INK_SOFT[i:i + 2], 16) for i in (1, 3, 5)]
-    figure, width = axis.figure, height * image.shape[1] / image.shape[0]
-    title = axis.title.get_window_extent().transformed(figure.dpi_scale_trans.inverted())
-    inset = axes(figure, title.x0 / MM - 2 - width, title.y0 / MM - 0.4, width, height)
-    inset.imshow(image, interpolation="lanczos", aspect="auto")
-    inset.axis("off")
-
-
-def fig7_transfer() -> None:
-    figure = plt.figure(figsize=(FULL_WIDTH, 110 * MM))
-    traces = RESULTS / "E5" / "absolute.csv"
-
-    def trace_row(scale):
-        def lookup(trace, method):
-            row = one(traces, trace=trace, scale=scale, method=method)
-            return {**row, "mean": float(row["mean_raw_return"])}
-        return lookup
-
-    top = []
-    for left, scale, title in ((13, "native", "Hopper, measured traces"), (91.5, "x4", "Hopper, traces scaled 4\N{MULTIPLICATION SIGN}")):
-        axis = axes(figure, left, 64, 67.5, 34)
-        grouped(axis, list(TRACES), trace_row(scale))
-        axis.set(ylim=(0, 4000), yticks=range(0, 4001, 1000))
-        axis.set_xticklabels(TRACES.values())
-        axis.set_title(title, pad=4)
-        top.append(axis)
-    top[0].set_ylabel("Closed-loop return")
-
-    bottom = []
-    locomotion = RESULTS / "E4" / "absolute.csv"
-    manipulation = RESULTS / "StackCube_v2" / "main" / "absolute.csv"
-    blocks = (
-        (13, 40, "Walker2d", ("markov_switching", "drifting_to_long_delay", "ood_support_shift", "ood_changepoint"),
-         locomotion, {"task": "walker2d"}, (0, 7000), range(0, 6001, 2000)),
-        (67, 40, "HalfCheetah", ("markov_switching", "drifting_to_long_delay", "ood_support_shift", "ood_changepoint"),
-         locomotion, {"task": "halfcheetah"}, None, None),
-        (124, 35, "StackCube", ("markov_switching", "ood_drifting", "ood_changepoint"),
-         manipulation, {"task": "stackcube", "endpoint": "mean_success_occupancy"}, (0, 35), range(0, 31, 10)),
-    )
-    for left, width, title, scenes, source, where, limits, ticks in blocks:
-        axis = axes(figure, left, 9, width, 34)
-        grouped(axis, scenes, lambda scene, method, s=source, w=where: one(s, scenario=scene, method=method, **w),
-                oracle=lambda scene, s=source, w=where: one(s, scenario=scene, method="cadr_oracle_age", **w)["mean"])
-        if limits:
-            axis.set(ylim=limits, yticks=ticks)
-        axis.set_xticklabels([SHORT[scene] for scene in scenes])
-        axis.set_title(title, pad=4)
-        axis.axhline(0, color="#9aa1ab", linewidth=0.6, zorder=2)
-        bottom.append(axis)
-    bottom[0].set_ylabel("Closed-loop return")
-    bottom[2].set_ylabel("Success occupancy (pp)")
-    legend(figure, [(swatch(color), name) for _, name, color in METHODS] + [(oracle_handle(), "Oracle-Age (c\N{EN DASH}e)")], 108.2)
-    for axis, letter in zip(top + bottom, "abcde", strict=True):
-        panel(figure, axis, letter, dx=-12.5 if letter in "ac" else -8, dy=1)
-    figure.canvas.draw()  # places the titles
-    for axis, task, size in ((top[0], "hopper", 8), (bottom[0], "walker2d", 8), (bottom[1], "halfcheetah", 5.5), (bottom[2], "stackcube", 7.5)):
-        portrait(axis, task, height=size)
-    save(figure, "fig7_transfer")
-
-
-# --------------------------------------------------------------------------- Fig. 8
-def fig8_calibration() -> None:
+def fig7_ablation() -> None:
+    alpha = "\N{GREEK SMALL LETTER ALPHA}"
     figure = plt.figure(figsize=(FULL_WIDTH, 55 * MM))
-    costs = {}
-    for task in ("halfcheetah", "walker2d", "hopper"):
-        row = one(RESULTS / "E6" / "calibration" / "costs.csv", task=task, scenario="equal_weight_mean")
-        costs[task] = float(row["under_cost"]), float(row["over_cost"])
-    scenes = read(RESULTS / "StackCube_v2" / "e6" / "calibration" / "scene_costs.csv")
-    costs["stackcube"] = tuple(
-        float(np.mean([float(row["cost_pp"]) for row in scenes if row["direction"] == direction])) for direction in ("under", "over")
-    )
-    names = {"halfcheetah": "HalfCheetah", "stackcube": "StackCube", "walker2d": "Walker2d", "hopper": "Hopper"}
-    a = axes(figure, 20, 11, 42, 34)
-    for position, task in enumerate(names):
-        under, over = costs[task]
-        share = 100 * under / (under + over)
-        a.barh(position, share, height=0.58, color=INK_SOFT, linewidth=0, zorder=3)
-        a.barh(position, 100 - share - 0.8, left=share + 0.8, height=0.58, color="#d7dbe0", linewidth=0, zorder=3)
-        alpha = np.floor(20 * min(0.95, max(0.10, share / 100)) + 0.5) / 20
-        a.text(103, position, f"{alpha:.2f}", va="center", ha="left", fontsize=TICK, fontweight="bold")
-    a.text(107.5, -0.82, r"$\hat{\alpha}$", va="center", ha="center", fontsize=LABEL + 1)
-    a.axvline(50, color=INK, linewidth=0.7, linestyle=(0, (3, 2)), zorder=5)
-    a.set(xlim=(0, 100), ylim=(3.5, -0.5), yticks=range(4), xticks=(0, 50, 100), xlabel="Share of one-step cost (%)")
-    a.set_yticklabels(names.values())
+    a = axes(figure, 21, 9.5, 30, 38)
+    stages = (("averaging", "Averaging", AVERAGING), ("averaging_short", "+ shorter\nmemory", AVERAGING_TINT),
+              ("likely", "+ one age,\nmost likely", AVERAGING_TINT), ("old_side", "+ on the old\nside (ours)", OLD_SIDE))
+    for position, (method, _, color) in enumerate(stages):
+        row = RESULTS["hopper", "average", method]
+        bars(a, [position], [row], 0.62, color, horizontal=True)
+        a.text(120, position, f"{row['mean']:,.0f}", va="center", ha="left", fontsize=TICK, color="white" if method == "old_side" else INK, zorder=7)
+    a.axvline(RESULTS["hopper", "average", "true"]["mean"], color=INK, linewidth=1.3, zorder=2)
+    a.text(RESULTS["hopper", "average", "true"]["mean"], -0.6, "True age", ha="center", va="bottom", fontsize=TICK)
+    a.set(xlim=(0, 3600), ylim=(3.5, -0.5), xticks=(0, 1500, 3000), yticks=range(4), xlabel="Return")
+    a.set_yticklabels([name for _, name, _ in stages])
     a.tick_params(axis="y", length=0)
-    a.legend([swatch(INK_SOFT), swatch("#d7dbe0")], ["Underestimation", "Overestimation"], loc="lower center",
-             bbox_to_anchor=(0.38, 1.1), ncol=2, columnspacing=1.0, fontsize=TICK)
+    a.grid(axis="x")
+    thousands(a, "x")
 
-    pooled = RESULTS / "E6" / "holdout" / "pooled.csv"
-    manipulation = RESULTS / "StackCube_v2" / "e6" / "holdout" / "pooled.csv"
-    series = (("upper_quantile_090", "Fixed \N{GREEK SMALL LETTER ALPHA} = 0.90", UQ), ("upper_quantile_calibrated", r"Calibrated $\hat{\alpha}$", UQ_TINT))
-    b = axes(figure, 85, 11, 45, 34)
-    c = axes(figure, 146, 11, 13, 34)
-    for index, (method, _, color) in enumerate(series):
-        rows = [one(pooled, task=task, method=method, baseline="full_hazard_48") for task in ("halfcheetah", "walker2d", "hopper")]
-        bars(b, np.arange(3) + (index - 0.5) * 0.34, rows, 0.32, color)
-        bars(c, [(index - 0.5) * 0.34], [one(manipulation, method=method, baseline="full_hazard_24")], 0.32, color)
-    b.set(xlim=(-0.5, 2.5), ylim=(-800, 800), xticks=range(3), yticks=range(-800, 801, 400), ylabel="Return gain over Post-Avg")
-    b.set_xticklabels(["HalfCheetah", "Walker2d", "Hopper"])
-    c.set(xlim=(-0.5, 0.5), ylim=(-10, 10), xticks=(0,), yticks=range(-10, 11, 5), ylabel="Occupancy gain (pp)")
-    c.set_xticklabels(["StackCube"])
-    for axis in (b, c):
-        axis.axhline(0, color=INK, linewidth=0.7, zorder=5)
-        axis.tick_params(axis="x", length=0)
+    # One rule and one estimator: only the lean changes from left to right.
+    sweep, lines = read("lean_sweep.csv"), []
+    accuracy, control = axes(figure, 68, 30, 36, 17.5), axes(figure, 68, 9.5, 36, 17.5)
+    for tau, name, color, dash, marker in (("8", "short", "#8b939e", (0, (4, 2)), "s"), ("12", "medium", OLD_SIDE, "-", "o"),
+                                           ("48", "long", INK, (0, (1, 1.4)), "D")):
+        line = sorted((row for row in sweep if row["memory_tau"] == tau), key=lambda row: float(row["alpha"]))
+        for axis, column in ((accuracy, "exact_percent"), (control, "mean")):
+            drawn, = axis.plot([float(row["alpha"]) for row in line], [float(row[column]) for row in line], color=color, linestyle=dash, marker=marker,
+                               markersize=3.8, linewidth=1.3, markeredgecolor="white", markeredgewidth=0.5, zorder=5 if tau == "12" else 4)
+        lines.append((drawn, name))
+    accuracy.set(ylim=(45, 80), yticks=(50, 60, 70, 80), ylabel="Exact age (%)")
+    control.set(ylim=(2450, 3100), yticks=(2600, 2800, 3000), ylabel="Return", xlabel=f"Lean {alpha}")
+    for axis in (accuracy, control):
+        axis.set(xlim=(0.57, 1.03), xticks=(0.6, 0.75, 0.9, 1.0))
         axis.grid(axis="y")
-        thousands(axis)
-    legend(figure, [(swatch(color), name) for _, name, color in series], 50.8, x=0.675, columnspacing=1.0)
-    panel(figure, a, "a", dx=-19.5, dy=4)
-    panel(figure, b, "b", dx=-13, dy=4)
-    panel(figure, c, "c", dx=-10, dy=4)
-    save(figure, "fig8_calibration")
+        axis.yaxis.set_label_coords(-0.27, 0.5)
+    accuracy.set_xticklabels([])
+    control.set_xticklabels(["0.6", "0.75", "0.9", "1"])
+    thousands(control)
+    legend(figure, lines, 52.3, x=81.5 / 160, handlelength=1.9, columnspacing=0.9, fontsize=TICK)
+
+    c = axes(figure, 116, 9.5, 43, 38)
+    rows, pitch = read("computed_lean.csv"), 0.4
+    for offset, rule, color in ((-pitch / 2, "computed", OLD_SIDE_TINT), (pitch / 2, "old_side", OLD_SIDE)):
+        bars(c, np.arange(len(rows)) + offset, [{key: row[f"{rule}_gain_percent_{key}"] for key in ("mean", "ci95_low", "ci95_high")} for row in rows], 0.36, color)
+    c.set(xlim=(-0.5, len(rows) - 0.5), ylim=(0, 30), yticks=range(0, 31, 10), ylabel="Gain over averaging (%)")
+    c.set_xticks([group + offset for group in range(len(rows)) for offset in (-pitch / 2, pitch / 2)],
+                 [f"{float(value):g}" for row in rows for value in (row["computed_lean"], 0.9)])
+    c.tick_params(axis="x", length=0)
+    c.text(-0.62, -0.0757, alpha, transform=c.get_xaxis_transform(), ha="center", va="baseline", fontsize=TICK)
+    for group, row in enumerate(rows):
+        c.text(group, -0.135, ROBOTS[row["robot"]], transform=c.get_xaxis_transform(), ha="center", va="top", fontsize=TICK)
+    c.grid(axis="y")
+    legend(figure, [(swatch(OLD_SIDE_TINT), f"{alpha} from the costs"), (swatch(OLD_SIDE), f"{alpha} = 0.9")], 52.3, x=137.5 / 160, columnspacing=1.0, fontsize=TICK)
+    panel(figure, a, "a", dx=-20.5, dy=3)
+    panel(figure, accuracy, "b", dx=-13, dy=3)
+    panel(figure, c, "c", dx=-8.8, dy=3)
+    save(figure, "fig7_ablation")
 
 
-FIGURE_FUNCTIONS = {
-    "fig3": fig3_mechanisms, "fig4": fig4_ood_diag, "fig5": fig5_hopper_holdout,
-    "fig6": fig6_episode, "fig7": fig7_transfer, "fig8": fig8_calibration,
-}
+FIGURE_FUNCTIONS = {"fig3": fig3_cost, "fig4": fig4_robots, "fig5": fig5_episode, "fig6": fig6_networks, "fig7": fig7_ablation}
 
 if __name__ == "__main__":
     use_style()

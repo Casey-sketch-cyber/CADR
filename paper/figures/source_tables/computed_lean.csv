@@ -1,0 +1,4 @@
+robot,performance_with_exact_age,cost_too_new_percent,cost_too_old_percent,computed_lean,computed_gain_percent_mean,computed_gain_percent_ci95_low,computed_gain_percent_ci95_high,old_side_gain_percent_mean,old_side_gain_percent_ci95_low,old_side_gain_percent_ci95_high
+hopper,3421.7163,67.909,23.978,0.75,12.6939,6.3476,19.5665,17.1116,10.5714,24.5998
+walker2d,6053.6978,56.5522,31.4492,0.65,9.204,3.1107,15.0801,13.9655,7.5478,21.6557
+stackcube,30.1438,44.9305,43.334,0.5,10.0343,0.6004,20.2777,16.0901,5.4752,27.4052

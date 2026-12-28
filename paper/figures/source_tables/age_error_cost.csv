@@ -1,0 +1,9 @@
+robot,delay_patterns,age_error_steps,mean,ci95_low,ci95_high,percent_of_exact,finished_mean,finished_ci95_low,finished_ci95_high
+hopper,fixed_delay_2|drifting_to_long_delay,-2,986.1195,825.5073,1162.8403,27.4127,0.0,0.0,0.0
+hopper,fixed_delay_2|drifting_to_long_delay,-1,1520.3771,1386.7341,1656.8641,42.2643,2.5,0.0,7.5312
+hopper,fixed_delay_2|drifting_to_long_delay,0,3597.3088,3548.3179,3624.5634,100.0,95.0,88.75,100.0
+hopper,fixed_delay_2|drifting_to_long_delay,1,3078.838,2862.6739,3272.389,85.5873,66.25,51.25,81.25
+hopper,fixed_delay_2|drifting_to_long_delay,2,1517.1364,1358.8082,1678.1171,42.1742,1.25,0.0,5.0
+walker2d,fixed_delay_2|fixed_delay_4,-1,2630.1965,1918.1627,3423.6125,43.4478,21.25,12.5,31.25
+walker2d,fixed_delay_2|fixed_delay_4,0,6053.6978,5977.2321,6113.1325,100.0,98.75,95.0,100.0
+walker2d,fixed_delay_2|fixed_delay_4,1,4149.8602,3210.511,5003.008,68.5508,61.25,26.25,93.75
