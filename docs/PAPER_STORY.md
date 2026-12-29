@@ -107,7 +107,7 @@
 | 标题页 | 标题、作者姓名、所属机构与所在地、通讯作者和有效邮箱，有 ORCID 时列出。致谢放在标题页，资助机构写全称。已按原投稿记录列出六名作者、五个单位和两位通讯作者 Zhantu Liang、Tao Gong 的邮箱。 | [Title Page / Text][guide] |
 | 摘要与关键词 | 150–250 词，避免未定义缩写和未说明的引用，关键词 4–6 个。现稿的字数见 `paper/REVIEW_NOTES.md`。 | [Abstract / Keywords][guide] |
 | 排版与提交 | 推荐 Springer Nature 模板和 `iicol` 双栏。十进制标题层级最多三级。提交可编辑源码、样式、图件及编译好的 PDF。现稿采用 `[pdflatex,iicol,sn-mathphys-num]`。单一主文件及具体 BST 属模板选择。 | [Text][guide] · [官方模板][template] |
-| 引用 | 正文用数字方括号，文末顺序编号，仅列正文引用的已发表或已接收作品。可用 DOI 写成完整链接。预印本资格须由作者确认。 | [References][guide] |
+| 引用 | 正文用数字方括号，文末顺序编号，仅列正文引用的已发表或已接收作品。可用 DOI 写成完整链接。现稿 38 条，已无预印本；`beger2026optimal` 已录用，待刊出卷号和页码。 | [References][guide] |
 | 图表 | 表格按阿拉伯数字编号、依次引用，附表题和表下注。图件另交高质量原件。 | [Tables / Artwork / Types of Papers][guide] |
 | 声明 | 以 “Statements and Declarations” 为标题，列明适用声明，披露利益冲突及资助。现稿保留八项声明，已补资助、作者贡献和代码地址。两条原始 WiFi 轨迹不在仓库中，获取方式尚待作者确认。 | [Title Page / Competing Interests][guide] |
 | 推荐审稿人 | 准备四名具博士学位的国际专家，机构和国家互异，来自作者所在国以外，无利益冲突、近两年无合作，提供姓名、院系、单位及机构邮箱。 | [Suggested Reviewers][guide] |

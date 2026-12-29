@@ -23,7 +23,7 @@ The lead author asked for five things on 2026-12-28.
 | Measure | Previous version | This version |
 |---|---:|---:|
 | Pages, pdfLaTeX | 28 | 14 |
-| Words, main text | 6,088 | 4,425 |
+| Words, main text | 6,088 | 4,432 |
 | Numbers per 100 words, main text | 2.5 | 1.0 |
 | Highest value in a results section | 5.6 | 3.8 |
 | Mean sentence length, results sections | 16–19 | 14 |
@@ -38,7 +38,7 @@ Counts exclude floats, displayed equations, citations, declarations and appendic
 | pdfLaTeX, BibTeX, two further pdfLaTeX passes | 14 pages, no errors, no undefined citation or reference, no overfull box |
 | Abstract | 247 words (AJSE asks for 150–250), no citation, 5 keywords |
 | Floats | Fig. 1 p. 3; Figs. 2 and 3 p. 5; Algorithm 1 p. 6; Fig. 4 and Table 1 p. 7; Figs. 5 and 6 p. 9; Fig. 7 p. 10 |
-| References | 37 entries, all cited |
+| References | 38 entries, all cited, no preprint |
 
 ## 3. Claims and evidence
 
@@ -53,7 +53,7 @@ Counts exclude floats, displayed equations, citations, declarations and appendic
 
 ## 4. Bibliography
 
-The 32 entries kept from the previous version were checked then against Crossref, arXiv, DBLP, PMLR and OpenReview. Changes in this version:
+The 30 entries kept from the previous version were checked then against Crossref, arXiv, DBLP, PMLR and OpenReview. Changes in this version:
 
 | Entry | Change | Source |
 |---|---|---|
@@ -63,7 +63,8 @@ The 32 entries kept from the previous version were checked then against Crossref
 | `georges2006upper` | Was a preprint, now IFAC Proceedings Volumes 39(3), 107–112 | [DOI](https://doi.org/10.3182/20060517-3-FR-2903.00066) |
 | `wafi2024smith` | Was a preprint, now ACC 2024, 4149–4154 | [DOI](https://doi.org/10.23919/ACC60939.2024.10644470) |
 | `holm1979simple`, `ruger1978maximale`, `yates2021aoi` | Removed with the passages that used them | |
-| `mednikov2026ddc`, `younis2026minari` | arXiv DOIs added, as the journal asks for full DOI links | doi.org resolves both |
+| `behnke2004latency`, `walsh2009learning` | New, in place of the preprint `mednikov2026ddc`. Both predict the present state with a learned model, so that the controller can act as if there were no delay. | [LNCS 3020](https://doi.org/10.1007/978-3-540-25940-4_70), [AAMAS 18(1)](https://doi.org/10.1007/s10458-008-9056-7) |
+| `younis2024minari` | The archived release of Minari, in place of the preprint `younis2026minari`. Minari is where the Hopper and Walker2d data come from, so no other paper can stand in for it. The record is version 0.5.0. The experiments used 0.5.3, which has no DOI of its own. | [Zenodo](https://doi.org/10.5281/zenodo.13767625) |
 
 The descriptions of five works were checked against their text or abstract and corrected:
 
@@ -74,7 +75,7 @@ The descriptions of five works were checked against their text or abstract and c
 | `hocken1983mismatch` | A deliberate overestimate or underestimate of the dead time can improve performance, depending on the plant. The earlier text spoke of stability. |
 | `black2025rtc` | It plans for the longest delay measured recently (`d = max(Q)` in its Algorithm 1). |
 
-Two entries are still preprints: `mednikov2026ddc` and `younis2026minari`. AJSE lists only published or accepted work, so the authors have to confirm them with the editor. `smith1957closer` has no DOI and was checked through a secondary source.
+AJSE lists only published or accepted work. `beger2026optimal` is accepted and waits for its volume and pages. `behnke2004latency` was read in full. `walsh2009learning` was checked through its abstract and two later papers that describe its method ([ICLR 2021](https://arxiv.org/abs/2101.11992), [ICAPS 2024](https://arxiv.org/abs/2402.00313)). `smith1957closer` has no DOI and was checked through a secondary source.
 
 ## 5. Numbers
 
@@ -119,8 +120,7 @@ Paths are relative to `paper/figures/`.
 ## 8. For the authors before submission
 
 1. Say how readers can obtain the two WiFi traces. The repository holds only aggregate results and manifests.
-2. Decide on the two preprints in Section 4.
-3. Name four suggested reviewers: PhD, different institutions and countries, outside the authors' country, no joint work in the last two years.
-4. Add ORCIDs. Confirm that the CRediT roles and the funding still apply to this version.
-5. Check the limits of the submission system for pages and files. The guide states no page limit for research articles. The original figure files are `paper/figures/*.pdf`.
-6. After any edit, rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes and look at every page.
+2. Name four suggested reviewers: PhD, different institutions and countries, outside the authors' country, no joint work in the last two years. Do not list them in this public repository.
+3. Add the ORCIDs of the authors who have one. The guide asks for them only "if available". Confirm that the CRediT roles and the funding still apply to this version.
+4. Check the limits of the submission system for pages and files. The guide states no page limit for research articles. The original figure files are `paper/figures/*.pdf`.
+5. After any edit, rebuild with pdfLaTeX, BibTeX and two further pdfLaTeX passes and look at every page.
