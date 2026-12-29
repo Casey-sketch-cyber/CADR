@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 1 (framework): one hidden age, two ways to act on it.
+"""Figure 1: one observation of unknown age, two ways to act on it.
 
 Drawn as SVG under the FigGenie contract (1 unit = 1 pt, one <g> per spec element) and checked with its check.py.
 The bars are the real posterior in source_tables/posterior_example.csv. The robot pictures are simulator renders
@@ -28,10 +28,9 @@ ACCENT, ACCENT_TINT = "#1f55b0", "#e4ecf8"
 WRONG = "#c0392b"
 
 CAPTION = (
-    "Acting on an observation of unknown age. Delayed acknowledgements give a distribution over the feasible ages. "
-    "Averaging over ages (top) mixes the actions that the frozen policy proposes for different candidate states. Our "
-    "rule (bottom) commits to one deliberately old age k(alpha), rolls the observation forward by that many steps and "
-    "queries the same policy there. At alpha = 1 it reduces to in-order arrival.")
+    "Two ways to act on an observation of unknown age. The bars show how likely each age is. Averaging (top) predicts "
+    "the present for every possible age and mixes the actions that the policy proposes for them. Our rule (bottom) "
+    "commits to one age on the old side, predicts that many steps forward and asks the policy once.")
 
 nodes, edges, lanes, annotations, body = [], [], [], [], []
 
@@ -48,12 +47,6 @@ def text(x, y, value, size=BODY, fill=INK, bold=False, anchor="start", italic=Fa
     style = (' font-weight="bold"' if bold else "") + (' font-style="italic"' if italic else "")
     align = f' text-anchor="{anchor}"' if anchor != "start" else ""
     return f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{fill}"{style}{align}>{esc(value)}</text>'
-
-
-def quantile_age(x, y, fill, suffix="", size=TITLE):
-    """k(alpha) with italic letters, optionally followed by a word."""
-    return (f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{fill}" font-weight="bold" text-anchor="middle">'
-            f'<tspan font-style="italic">k</tspan>(<tspan font-style="italic">\u03b1</tspan>){suffix}</text>')
 
 
 def group(kind, ident, inner, **data):
@@ -122,8 +115,8 @@ def build():
     lane_x, lane_w, lane_h = 224, W - 224, 88
     tops = {"average": 3, "ours": 101}
     for order, (name, label, fill, ink) in enumerate((
-            ("average", "Average over ages", GROUND, SOFT),
-            ("ours", "Commit to one age (ours)", ACCENT_TINT, ACCENT))):
+            ("average", "Average over all ages", GROUND, SOFT),
+            ("ours", "Act on the old side (ours)", ACCENT_TINT, ACCENT))):
         top = tops[name]
         group("lane", f"lane-{name}",
               f'<rect x="{lane_x}" y="{top}" width="{lane_w}" height="{lane_h}" rx="4" fill="{fill}"/>'
@@ -150,30 +143,30 @@ def build():
                     f'fill="{ACCENT if index == chosen else BAR}"/>')
     right = px + len(rows) * (bar_w + gap) - gap
     bars.append(f'<path d="M{px - 3} {base} H{right + 3:.2f}" fill="none" stroke="{RULE}" stroke-width="0.8"/>')
-    node("posterior", "Age posterior", "chart", "".join(bars), size_hint="m")
-    note("posterior-label", "Age posterior", text((px + right) / 2, oy - 6, "Age posterior", TITLE, INK, True, "middle"), "posterior")
+    node("posterior", "How old is it?", "chart", "".join(bars), size_hint="m")
+    note("posterior-label", "How old is it?", text((px + right) / 2, oy - 6, "How old is it?", TITLE, INK, True, "middle"), "posterior")
     note("age-axis", "new, old", text(px, base + 9.5, "new", BODY, SOFT) + text(right, base + 9.5, "old", BODY, SOFT, anchor="end"), "posterior")
     centre = px + chosen * (bar_w + gap) + bar_w / 2
-    note("quantile", "k(\u03b1)", quantile_age(centre - 1, tops_of[chosen] - 5, ACCENT), "posterior")
+    note("old-side", "old side", text(centre + 1, tops_of[chosen] - 5, "old side", BODY, ACCENT, True, "middle"), "posterior")
 
     # ---------------- candidate states ----------------
-    pose_x, pose_w, pose_h, floor = lane_x + 7, 100, 56, 73
+    pose_x, pose_w, pose_h, floor = lane_x + 7, 96, 56, 73
     for name, ident, href in (("average", "candidates", "ghosts.png"), ("ours", "rollout", "rollout.png")):
         picture(ident, href, pose_x, tops[name] + floor - pose_h, pose_w, pose_h, novel="novel" if name == "ours" else "existing",
                 extra=ground(pose_x, pose_x + pose_w, tops[name] + floor))
     y_steps = tops["ours"] + floor + 8
-    note("rollout-steps", "k(\u03b1) steps", f'<path d="M{pose_x + 8} {y_steps} H{pose_x + 27}" fill="none" stroke="{ACCENT}" stroke-width="0.9"/>'
-         f'<path d="M{pose_x + 72} {y_steps} H{pose_x + 92}" fill="none" stroke="{ACCENT}" stroke-width="0.9" marker-end="url(#arrow-steps)"/>'
-         + quantile_age(pose_x + 49.5, y_steps + 2.7, ACCENT, " steps", BODY), "rollout")
+    note("rollout-steps", "predict forward", f'<path d="M{pose_x + 2} {y_steps} H{pose_x + 14}" fill="none" stroke="{ACCENT}" stroke-width="0.9"/>'
+         f'<path d="M{pose_x + 78} {y_steps} H{pose_x + 92}" fill="none" stroke="{ACCENT}" stroke-width="0.9" marker-end="url(#arrow-steps)"/>'
+         + text(pose_x + 46, y_steps + 2.7, "predict forward", BODY, ACCENT, True, "middle"), "rollout")
 
     # ---------------- one frozen policy across both lanes ----------------
-    qx, qw = lane_x + 119, 36
+    qx, qw = lane_x + 114, 48
     qy, qh = tops["average"] + 20, tops["ours"] + lane_h - 8 - (tops["average"] + 20)
     mid = qy + qh / 2
-    node("policy", "Frozen policy", "module",
+    node("policy", "Pretrained policy", "module",
          f'<rect x="{qx}" y="{qy}" width="{qw}" height="{qh}" rx="4" fill="#ffffff" stroke="{SOFT}" stroke-width="0.9"/>'
          + padlock(qx + qw / 2, mid - 15, INK)
-         + text(qx + qw / 2, mid + 4.5, "Frozen", BODY, INK, True, "middle")
+         + text(qx + qw / 2, mid + 4.5, "Pretrained", BODY, INK, True, "middle")
          + text(qx + qw / 2, mid + 14, "policy", BODY, INK, True, "middle"), train_state="frozen")
 
     # ---------------- robots after acting ----------------
@@ -206,7 +199,7 @@ def build():
     edge("ours-action", "policy", "robot-ours", f"M{leave} {y_ours} H{tip}", color=ACCENT, stroke=1.6, marker="arrow-accent")
     # the loop back through the network
     y_net = H - 6
-    label = "network with hidden delay"
+    label = "network, unknown delay"
     nx, nw = 250, width(label) + 17
     before_label = f"M{rx + rw / 2} {tops['ours'] + lane_h + 1} V{y_net} H{nx + nw:.2f}"
     edge("network", "robot-ours", "observation", f"M{nx - 3} {y_net} H{ox + side / 2} V{oy + side + 3}", dash="2.4 1.8", kind="feedback",
@@ -226,13 +219,13 @@ def build():
            f'{"".join(body)}</svg>')
     spec = {
         "meta": {
-            "id": "fig1-framework", "title": "Average over ages or commit to one upper-quantile age", "family": "ai",
+            "id": "fig1-framework", "title": "Average over all ages or act on one age on the old side", "family": "ai",
             "venue": "acl", "kind": "architecture", "figure_kind": "comparison", "column": "double", "width_pt": W,
             "max_height_pt": H, "template": "ai", "direction": "left-right", "palette": "custom", "font": FONT,
             "step_markers": "none", "language": "en", "version": 1, "caption_draft": CAPTION,
             "ai": {"kinds": ["side-by-side-contrast", "stage-pipeline"], "variant": "old-vs-new", "subfield": "rl-robotics",
                    "arrangement": "lanes", "grouping": ["tinted-regions", "whitespace"], "samples": "image",
-                   "materials": ["MuJoCo Hopper renders of the paper's own policies", "one real age posterior"]},
+                   "materials": ["MuJoCo Hopper renders of the paper's own policies", "one real age distribution"]},
             "notes": "Journal figure, 160 mm text width; venue only sets the width band. Method names and numbers stay in "
                      "the caption (author rule: the framework figure shows what is new, the text explains)."},
         "style_overrides": {"palette_roles": {"module": "#ffffff", "stroke": SOFT, "text": INK, "lane": GROUND, "accent": ACCENT}},

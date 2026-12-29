@@ -62,9 +62,9 @@ class PaperFigureDataTest(unittest.TestCase):
         self.assertEqual(last["true_age"], 2)
         for statement in (
                 "Packet {} overtakes packets {} and {}, so the new observation at step {} is two steps old".format(used, *overtaken, now),
-                f"Packet {known} is the latest one acknowledged",
+                f"Packet {known} is the newest one acknowledged",
                 f"any of packets {oldest} to {youngest}, and its age lies between 0 and $K_{now} = {last['oldest_feasible_age']}$",
-                f"In-order arrival assumes the oldest of these, packet {oldest}",
+                f"The oldest possible age belongs to packet {oldest}",
                 "as at steps {} and {}".format(*held)):
             self.assertIn(statement, caption)
 
@@ -78,24 +78,70 @@ class PaperFigureDataTest(unittest.TestCase):
                 shares = [float(row[f"{rule}_{part}"]) for part in ("hit", "under", "over")]
                 self.assertAlmostEqual(sum(shares), 1.0, places=5)
 
-    def test_pooled_ablation_is_the_mean_of_published_scenarios(self) -> None:
-        published = {(row["scenario"], row["method"], row["tau"]): float(row["mean"])
-                     for row in read(RESULTS / "E3" / "absolute.csv")}
-        ids = {"Post-Avg(48)": ("full_hazard", "48"), "Post-Avg(12)": ("full_hazard", "12"),
-               "MAP(12)": ("ack_map_hazard", "12"), "UQ(12, 0.90)": ("upper_quantile", "12"),
-               "In-Order": ("in_order_age", "48")}
-        groups = {"fixed_4_8_16": figure_data.FIXED, "stochastic_six": figure_data.STOCHASTIC}
-        for row in read(TABLES / "ablation_pooled.csv"):
-            means = [published[(scene, *ids[row["stage"]])] for scene in groups[row["group"]]]
-            self.assertAlmostEqual(float(row["mean"]), sum(means) / len(means), delta=1e-3)
+    def test_results_match_the_published_means(self) -> None:
+        published = figure_data.published_means()
+        rows = {(row["block"], row["delay_pattern"], row["method"]): row for row in read(TABLES / "results_by_pattern.csv")}
+        for block, (robot, seeds, patterns, sources) in figure_data.BLOCKS.items():
+            for method in sources:
+                means = [float(rows[block, pattern, method]["mean"]) for pattern in patterns]
+                for pattern, mean in zip(patterns, means, strict=True):
+                    if (block, pattern, method) in published:
+                        self.assertAlmostEqual(mean, published[block, pattern, method], delta=1e-3)
+                average = rows[block, "average", method]
+                self.assertAlmostEqual(float(average["mean"]), sum(means) / len(means), delta=1e-3)
+                self.assertEqual(int(average["policies"]), len(seeds))
+                if "true" in sources:
+                    share = 100 * float(average["mean"]) / float(rows[block, "average", "true"]["mean"])
+                    self.assertAlmostEqual(float(average["share_of_true_mean"]), share, delta=0.01)
+        self.assertGreater(len(set(published) & set(rows)), 200)
 
-    def test_offset_curve_matches_the_published_summary(self) -> None:
-        published = {(row["scenario"], row["offset"]): row
-                     for row in read(RESULTS / "E1" / "offset_summary" / "absolute.csv")}
-        for row in read(TABLES / "age_offset_curve.csv"):
-            if row["offset"] != "0":  # offset 0 comes from the oracle-age runs
-                for key in ("mean", "ci95_low", "ci95_high"):
-                    self.assertAlmostEqual(float(row[key]), float(published[row["scenario"], row["offset"]][key]), places=3)
+    def test_gains_follow_from_the_results(self) -> None:
+        average = {(row["block"], row["method"]): float(row["mean"]) for row in read(TABLES / "results_by_pattern.csv") if row["delay_pattern"] == "average"}
+        for row in read(TABLES / "gains.csv"):
+            ours, baseline = average[row["block"], row["method"]], average[row["block"], row["baseline"]]
+            self.assertAlmostEqual(float(row["mean"]), ours - baseline, delta=1e-3)
+            self.assertAlmostEqual(float(row["relative_percent"]), 100 * (ours / baseline - 1), delta=0.02)
+            self.assertLess(float(row["ci95_low"]), float(row["ci95_high"]))
+
+    def test_age_error_cost_matches_the_published_summaries(self) -> None:
+        published = {("hopper", row["scenario"], row["offset"]): float(row["mean"]) for row in read(RESULTS / "E1" / "offset_summary" / "absolute.csv")}
+        published.update({(row["task"], row["scenario"], row["offset"]): float(row["mean"])
+                          for row in read(RESULTS / "E6" / "calibration" / "absolute.csv") if row["task"] == "walker2d"})
+        checked = 0
+        for row in read(TABLES / "age_error_cost.csv"):
+            means = [published.get((row["robot"], pattern, row["age_error_steps"])) for pattern in row["delay_patterns"].split("|")]
+            if None not in means:  # the exact age on Hopper comes from other runs
+                self.assertAlmostEqual(float(row["mean"]), sum(means) / 2, delta=1e-3)
+                checked += 1
+        self.assertGreaterEqual(checked, 7)
+        clipped = {(row["scenario"], row["offset"]): float(row["fully_clipped_fraction"])
+                   for row in read(RESULTS / "E1" / "offset_summary" / "offset_diagnostics.csv")}
+        for (pattern, offset), share in clipped.items():  # "An age cannot be negative": only drift on the new side is affected
+            self.assertEqual(share > 0, pattern == "drifting_to_long_delay" and int(offset) < 0)
+
+    def test_computed_lean_follows_from_the_costs(self) -> None:
+        average = {(row["block"], row["method"]): float(row["mean"]) for row in read(TABLES / "results_by_pattern.csv") if row["delay_pattern"] == "average"}
+        for row in read(TABLES / "computed_lean.csv"):
+            new, old, lean = (float(row[key]) for key in ("cost_too_new_percent", "cost_too_old_percent", "computed_lean"))
+            self.assertLessEqual(abs(new / (new + old) - lean), 0.025)  # rounded to 0.05
+            block = f"second_{row['robot']}"
+            for rule in ("computed", "old_side"):
+                self.assertAlmostEqual(float(row[f"{rule}_gain_percent_mean"]), 100 * (average[block, rule] / average[block, "averaging"] - 1), delta=0.02)
+
+    def test_lean_sweep_matches_its_sources(self) -> None:
+        published: dict = {}
+        for row in read(RESULTS / "E2" / "absolute.csv"):
+            if row["scenario"] in figure_data.STOCHASTIC and row["method_id"] in ("upper_quantile", "in_order_age"):
+                published.setdefault((row["tau"], row["alpha"]), []).append(float(row["mean"]))
+        ages = read(TABLES / "age_hit_rate.csv")
+        for row in read(TABLES / "lean_sweep.csv"):
+            means = published["", ""] if row["alpha"] == "1.0" else published[row["memory_tau"], row["alpha"]]
+            self.assertAlmostEqual(float(row["mean"]), sum(means) / 6, delta=1e-3)
+            shares = [float(row[f"{part}_percent"]) for part in ("exact", "too_new", "too_old")]
+            self.assertAlmostEqual(sum(shares), 100, places=3)
+            if row["alpha"] == "1.0":  # the oldest-age rule, scored on the same replays as Fig. 3a
+                for share, part in zip(shares, ("hit", "under", "over"), strict=True):
+                    self.assertAlmostEqual(share, 100 * sum(float(item[f"in_order_{part}"]) for item in ages) / 6, places=3)
 
 
 class EpisodeFigureTest(unittest.TestCase):
@@ -110,6 +156,7 @@ class EpisodeFigureTest(unittest.TestCase):
         for row in read(TABLES / "qualitative_hopper_ood_changepoint.csv"):
             cls.trace[row["method"]].append(row)
         cls.text = (ROOT / "paper" / "manuscript.tex").read_text(encoding="utf-8")
+        cls.details = " ".join((ROOT / "docs" / "EXPERIMENT_DETAILS.md").read_text(encoding="utf-8").split())
 
     def pairs(self, column: str) -> dict:
         pairs: dict = {}
@@ -132,15 +179,19 @@ class EpisodeFigureTest(unittest.TestCase):
             archived, local = ([pair[method] for pair in self.pairs(column).values()] for column in ("archived_return", "local_return"))
             self.assertAlmostEqual(sum(archived) / 60, published[method, tau], places=6)
             gaps.append(abs(sum(local) - sum(archived)) / 60)
-        self.assertIn(f"by {min(gaps):.1f} to {max(gaps):.1f} points", self.text)
+        self.assertIn(f"by {min(gaps):.0f} to {max(gaps):.0f} points", self.details)
 
     def test_win_counts_in_the_text(self) -> None:
         pairs = self.pairs("archived_return").values()
-        in_order, averaging = (sum(pair["upper_quantile"] > pair[other] for pair in pairs) for other in ("in_order_age", "full_hazard"))
-        self.assertIn(f"returns more than in-order arrival in {in_order} and more than averaging in {averaging}", self.text)
+        oldest, averaging = (sum(pair["upper_quantile"] > pair[other] for pair in pairs) for other in ("in_order_age", "full_hazard"))
+        self.assertIn(f"in {averaging} of the 60 runs against averaging and in {oldest} against the oldest age", self.details)
 
     def test_age_statements_in_the_text(self) -> None:
-        first = min(self.episode["lengths"].values())
+        lengths = self.episode["lengths"]
+        first = min(lengths.values())
+        self.assertEqual(first, lengths["full_hazard"])
+        self.assertIn(f"The averaging robot falls at step {first}, and ours falls {lengths['upper_quantile'] - first} steps later", self.text)
+        self.assertIn(f"falls at step {lengths['in_order_age']}, {lengths['in_order_age'] - lengths['upper_quantile']} steps after ours", self.details)
         used = {"full_hazard": "posterior_mean_age", "in_order_age": "selected_age", "upper_quantile": "selected_age"}
         errors = {}
         for method, rows in self.trace.items():
@@ -153,9 +204,13 @@ class EpisodeFigureTest(unittest.TestCase):
                     errors[method][int(row["step"])] = error
                 else:
                     self.assertEqual(error, 0)
-        too_old = {method: 100 * sum(error > 0 for error in values.values()) / len(values) for method, values in errors.items()}
-        self.assertIn(f"too old an age to {too_old['upper_quantile']:.0f}\\% of the new observations, "
-                      f"against {too_old['in_order_age']:.0f}\\%", self.text)
+        self.assertIn("For the next hundred steps, it takes most new observations to be newer than they are", self.text)
+        self.assertIn("Our rule makes this mistake only once, by a single step", self.text)
+        after_jump = [error for step, error in errors["full_hazard"].items() if 250 < step <= 350]
+        self.assertGreater(sum(error < -0.5 for error in after_jump) / len(after_jump), 0.8)
+        self.assertIn("shows each robot 15 steps after its fall, and the label gives the step of the fall", self.text)
+        for method in ("full_hazard", "upper_quantile"):
+            self.assertEqual(self.episode["fall_steps"][method], lengths[method] + 15)
         self.assertEqual(round(min(errors["full_hazard"].values())), -7)
         self.assertLess(min(error for step, error in errors["full_hazard"].items() if 330 < step <= 350), -3)
         self.assertGreater(min(error for step, error in errors["full_hazard"].items() if step > 350), -2.1)

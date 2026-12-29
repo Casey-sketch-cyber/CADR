@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 2 (schematic for Section 3.1): why the age of an observation is hidden.
+"""Figure 2 (schematic for Section 3): why the age of an observation is hidden.
 
 Every number comes from source_tables/timing_example.csv, a made-up example run through the project's own delay channel
 and age rules. The robot is the StackCube render. Uses the drawing helpers of Fig. 1; build_fig2.py runs the whole chain.
@@ -18,7 +18,7 @@ sys.path.insert(0, str(FIGURES / "src" / "fig1"))
 import make_fig1 as helpers  # noqa: E402
 from make_fig1 import BODY, FONT, GROUND, INK, RULE, SOFT, STACK, TITLE, edge, node, note, picture, text  # noqa: E402
 
-IN_ORDER, HELD = "#1f9680", "#e4e7eb"
+OLDEST, HELD = "#15846a", "#e4e7eb"
 W, H = 454, 162
 STEP, FIRST = 25.5, {"a": 81, "b": 288}  # distance between control steps, first step of each panel
 TOP, BOTTOM, BOX, RADIUS = 42, 116, 13, 6.3  # row of packets, top of the server boxes, box side, packet radius
@@ -27,8 +27,8 @@ AGES, STEPS = BOTTOM + BOX + 12, BOTTOM + BOX + 27
 CAPTION = (
     "Why the age of an observation is hidden. Packets carry no time stamp; the numbers are for the reader. (a) Packet 4 "
     "overtakes packets 2 and 3, so the observation that arrives at step 6 is two steps old. (b) The server sees only that "
-    "the observation has changed. It can be any packet newer than the latest acknowledged one, and in-order arrival "
-    "assumes the oldest of these.")
+    "the observation has changed. It can be any packet newer than the latest acknowledged one. The oldest of these has the "
+    "oldest possible age.")
 
 
 def read_example():
@@ -87,7 +87,7 @@ def draw_panel(key, title, rows):
             edge(name, source, f"{key}-use-{arrival}", path(sent, x[arrival], landed), color=RULE, marker="arrow-rule")
         elif key == "b":  # any of these may be the new observation
             first = sent == oldest
-            edge(name, source, f"{key}-use-{now}", path(sent, x[now], landed), color=IN_ORDER if first else SOFT,
+            edge(name, source, f"{key}-use-{now}", path(sent, x[now], landed), color=OLDEST if first else SOFT,
                  stroke=1.4 if first else 0.8, marker="", dash="2.4 1.8")
         elif arrival <= now:
             edge(name, source, f"{key}-use-{arrival}", path(sent, x[arrival], landed), color=INK, stroke=1.6, marker="arrow-ink")
@@ -103,7 +103,7 @@ def draw_panel(key, title, rows):
         elif key == "a" and sent == last["packet_in_use"]:
             look = {"fill": INK, "stroke": INK, "ink": "#ffffff"}
         elif key == "b" and sent == oldest:
-            look = {"stroke": IN_ORDER, "ink": IN_ORDER}
+            look = {"stroke": OLDEST, "ink": OLDEST}
         node(f"{key}-packet-{sent}", str(sent), "state", packet(x[sent], sent, **look))
     ages = []
     for step, row in enumerate(rows):
@@ -148,10 +148,10 @@ def build(out):
     two_lines("overtakes", a[arrived] + 6, BOTTOM - 14, f"{new} overtakes", " and ".join(map(str, overtaken)), INK)
     two_lines("travelling", a[now] + 14, TOP + 34, "still on", "the way", SOFT)
     note("possible-age", "possible age", text(b[oldest] - 9, TOP - 13, "possible age", BODY, SOFT, anchor="end")
-         + "".join(text(b[sent], TOP - 13, str(now - sent), BODY, IN_ORDER if sent == oldest else INK, sent == oldest, "middle")
+         + "".join(text(b[sent], TOP - 13, str(now - sent), BODY, OLDEST if sent == oldest else INK, sent == oldest, "middle")
                    for sent in range(oldest, now + 1)))
     two_lines("acknowledged", b[0] + 5, BOTTOM - 14, "acknowledged", f"at step {seen}", SOFT)
-    two_lines("in-order", b[arrived] + 3, BOTTOM - 14, "in-order", "arrival", IN_ORDER)
+    two_lines("oldest", b[arrived] + 3, BOTTOM - 14, "oldest", "possible", OLDEST)
 
     defs = "".join(
         f'<marker id="{name}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="{size}" markerHeight="{size}" '
@@ -172,7 +172,7 @@ def build(out):
                    "materials": ["StackCube render of the paper's own task", "example computed with the project's delay channel"]},
             "notes": "Journal figure, 160 mm text width; venue only sets the width band. Both panels share one time axis, so "
                      "lines meet at the last step on purpose."},
-        "style_overrides": {"palette_roles": {"module": "#ffffff", "stroke": SOFT, "text": INK, "lane": GROUND, "accent": IN_ORDER}},
+        "style_overrides": {"palette_roles": {"module": "#ffffff", "stroke": SOFT, "text": INK, "lane": GROUND, "accent": OLDEST}},
         "nodes": helpers.nodes, "edges": helpers.edges, "annotations": helpers.annotations, "legend": {"mode": "none"}}
     return svg, spec
 

@@ -92,9 +92,9 @@ def main(out):
         return (*trim(load(ASSETS / "hopper_strip" / frames[FIRST + age][colour]), strip["ground_row"]), opacity)
 
     row_of_poses([pose(0, "neutral", 1)], 82, 70, out / "stale.png")
-    row_of_poses([pose(age, "neutral", 0.16 + 0.74 * p / max(share)) for age, p in enumerate(share)], 100, 56, out / "ghosts.png")
+    row_of_poses([pose(age, "neutral", 0.16 + 0.74 * p / max(share)) for age, p in enumerate(share)], 96, 56, out / "ghosts.png")
     path = [(age, 0.22 + 0.30 * age / chosen) for age in range(0, chosen, 2)]
-    row_of_poses([*(pose(age, "neutral", opacity) for age, opacity in path), pose(chosen, "ours", 1)], 100, 56, out / "rollout.png")
+    row_of_poses([*(pose(age, "neutral", opacity) for age, opacity in path), pose(chosen, "ours", 1)], 96, 56, out / "rollout.png")
 
     episode = json.loads((ASSETS / "assets_manifest.json").read_text(encoding="utf-8"))["qualitative"]
     step = episode["fall_steps"]["full_hazard"]

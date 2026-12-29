@@ -6,9 +6,27 @@ received and outstanding acknowledgements with state reconstruction along
 actions that were actually executed. Policy and dynamics parameters stay fixed
 during delayed deployment.
 
-This repository accompanies *Censored-ACK State Reconstruction for Frozen
-Offline Policies under Hidden Non-Stationary Observation Delays*.
-[Read the author manuscript (PDF, 2026-11-02)](docs/CADR.pdf).
+## Papers
+
+**Current paper:** *Err on the Old Side: Compensating Unknown Network Delays for
+Pretrained Robot Policies* ([LaTeX source](paper/manuscript.tex)). The age of an
+observation is hidden, and the two ways of being wrong about it are not equally
+bad: acting on an age that is too new costs far more than acting on one that is
+slightly too old. The controller therefore acts on a single age that the
+observation is unlikely to exceed.
+
+- [Experiment details](docs/EXPERIMENT_DETAILS.md): settings, random seeds,
+  confidence intervals, results for every delay pattern, and further tasks.
+- The rule is set by three fields of an evaluation config:
+  `"age_decision_rule": "upper_quantile"`, `"age_quantile": 0.9` and
+  `"posterior_decay_time": 12`. The code is in
+  [`upper_quantile.py`](src/dt_corl_delay/upper_quantile.py) and
+  [`delay_belief.py`](src/dt_corl_delay/delay_belief.py).
+
+**Earlier manuscript:** *Censored-ACK State Reconstruction for Frozen Offline
+Policies under Hidden Non-Stationary Observation Delays*
+([PDF, 2026-11-02](docs/CADR.pdf)). The rest of this page describes the code
+released with it.
 
 > **Revision in progress (2026-11):** see [docs/revision/README.md](docs/revision/README.md) for the post-rejection analysis, task plan and data-recovery guide. AI agents: read [GEMINI.md](GEMINI.md) / [AGENTS.md](AGENTS.md) first.
 

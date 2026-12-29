@@ -91,15 +91,26 @@
   doi     = {10.1016/j.ifacol.2024.10.296}
 }
 
-@misc{georges2006upper,
-  author        = {Georges, Jean-Philippe and Vatanski, Nikolai and Rondeau, Eric and J{\"a}ms{\"a}-Jounela, Sirkka-Liisa},
-  title         = {Use of upper bound delay estimate in stability analysis and robust control compensation in networked control systems},
-  year          = {2006},
-  howpublished  = {\href{https://arxiv.org/abs/cs/0609152}{arXiv:cs/0609152}},
-  eprint        = {cs/0609152},
+@article{georges2006upper,
+  author  = {Georges, Jean-Philippe and Vatanski, Nikolai and Rondeau, Eric and J{\"a}ms{\"a}-Jounela, Sirkka-Liisa},
+  title   = {Use of Upper Bound Delay Estimate in Stability Analysis and Robust Control Compensation in Networked Control Systems},
+  journal = {IFAC Proceedings Volumes},
+  year    = {2006},
+  volume  = {39},
+  number  = {3},
+  pages   = {107--112},
+  doi     = {10.3182/20060517-3-FR-2903.00066}
+}
+
+@inproceedings{beger2026optimal,
+  author        = {Beger, Severin and Lin, Yihui and Stanojevic, Katarina and Hirche, Sandra},
+  title         = {Optimal Delay Compensation in Networked Predictive Control},
+  booktitle     = {23rd IFAC World Congress},
+  year          = {2026},
+  note          = {To appear in IFAC-PapersOnLine. \href{https://arxiv.org/abs/2512.11492}{arXiv:2512.11492}},
+  eprint        = {2512.11492},
   archiveprefix = {arXiv},
-  primaryclass  = {cs.SY},
-  note          = {Preprint of 12th IFAC Symposium on Information Control Problems in Manufacturing (INCOM 2006)}
+  primaryclass  = {eess.SY}
 }
 
 % ============================================================================
@@ -125,8 +136,7 @@
   volume  = {24},
   number  = {17},
   pages   = {2653--2668},
-  doi     = {10.1002/rnc.3016},
-  note    = {Published online 2013}
+  doi     = {10.1002/rnc.3016}
 }
 
 @article{liang2017linear,
@@ -137,23 +147,11 @@
   volume  = {38},
   number  = {5},
   pages   = {880--892},
-  doi     = {10.1002/oca.2295},
-  note    = {Published online 2016}
-}
-
-@article{yates2021aoi,
-  author  = {Yates, Roy D. and Sun, Yin and Brown, D. Richard and Kaul, Sanjit K. and Modiano, Eytan and Ulukus, Sennur},
-  title   = {Age of Information: An Introduction and Survey},
-  journal = {IEEE Journal on Selected Areas in Communications},
-  year    = {2021},
-  volume  = {39},
-  number  = {5},
-  pages   = {1183--1210},
-  doi     = {10.1109/JSAC.2021.3065072}
+  doi     = {10.1002/oca.2295}
 }
 
 % ============================================================================
-% 4. Decision Theory, Survival/Censoring Estimation & Multiple Testing
+% 4. Decision Theory & Estimation from Censored Data
 % ============================================================================
 
 @article{gneiting2011making,
@@ -178,6 +176,27 @@
   doi     = {10.1016/j.ijforecast.2009.12.015}
 }
 
+@article{elmachtoub2022smart,
+  author  = {Elmachtoub, Adam N. and Grigas, Paul},
+  title   = {Smart ``Predict, then Optimize''},
+  journal = {Management Science},
+  year    = {2022},
+  volume  = {68},
+  number  = {1},
+  pages   = {9--26},
+  doi     = {10.1287/mnsc.2020.3922}
+}
+
+@inproceedings{lambert2020objective,
+  author    = {Lambert, Nathan and Amos, Brandon and Yadan, Omry and Calandra, Roberto},
+  title     = {Objective Mismatch in Model-based Reinforcement Learning},
+  booktitle = {Proceedings of the 2nd Conference on Learning for Dynamics and Control (L4DC)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {120},
+  pages     = {761--770},
+  year      = {2020}
+}
+
 @article{kaplan1958nonparametric,
   author  = {Kaplan, E. L. and Meier, Paul},
   title   = {Nonparametric Estimation from Incomplete Observations},
@@ -198,28 +217,6 @@
   number  = {1},
   pages   = {1--22},
   doi     = {10.1111/j.2517-6161.1977.tb01600.x}
-}
-
-@article{ruger1978maximale,
-  author  = {R{\"u}ger, B.},
-  title   = {Das maximale {Signifikanzniveau} des {Tests}: ``{Lehne} {$H_0$} ab, wenn $k$ unter $n$ gegebenen {Tests} zur {Ablehnung} f{\"u}hren''},
-  journal = {Metrika},
-  year    = {1978},
-  volume  = {25},
-  number  = {1},
-  pages   = {171--178},
-  doi     = {10.1007/BF02204362}
-}
-
-@article{holm1979simple,
-  author  = {Holm, Sture},
-  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
-  journal = {Scandinavian Journal of Statistics},
-  year    = {1979},
-  volume  = {6},
-  number  = {2},
-  pages   = {65--70},
-  url     = {https://www.jstor.org/stable/4615733}
 }
 
 % ============================================================================
@@ -306,14 +303,14 @@
   primaryclass  = {cs.LG}
 }
 
-@misc{lee2025conservative,
-  author        = {Lee, Jongsoo and Kim, Jangwon and Jeong, Jiseok and Han, Soohee},
-  title         = {Reinforcement Learning via Conservative Agent for Environments with Random Delays},
-  year          = {2025},
-  howpublished  = {\href{https://arxiv.org/abs/2507.18992}{arXiv:2507.18992}},
-  eprint        = {2507.18992},
-  archiveprefix = {arXiv},
-  primaryclass  = {cs.LG}
+@article{lee2026conservative,
+  author  = {Lee, Jongsoo and Kim, Jangwon and Jeong, Jiseok and Han, Soohee},
+  title   = {Reinforcement Learning via Conservative Agent for Environments with Random Delays},
+  journal = {Neural Networks},
+  year    = {2026},
+  volume  = {199},
+  pages   = {108645},
+  doi     = {10.1016/j.neunet.2026.108645}
 }
 
 @article{zhao2026orbit,
@@ -344,24 +341,37 @@
   primaryclass  = {cs.RO}
 }
 
-@misc{mednikov2026ddc,
-  author        = {Mednikov, Maxim and Gal, Oren},
-  title         = {Decoupled Delay Compensation: Enhancing Pre-trained {MARL} Policies via Learned Dynamics Filtering},
-  year          = {2026},
-  howpublished  = {\href{https://arxiv.org/abs/2605.26286}{arXiv:2605.26286}},
-  eprint        = {2605.26286},
-  archiveprefix = {arXiv},
-  primaryclass  = {cs.MA}
+@inproceedings{behnke2004latency,
+  author    = {Behnke, Sven and Egorova, Anna and Gloye, Alexander and Rojas, Ra{\'u}l and Simon, Mark},
+  title     = {Predicting Away Robot Control Latency},
+  booktitle = {{RoboCup} 2003: Robot Soccer World Cup {VII}},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3020},
+  pages     = {712--719},
+  year      = {2004},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  doi       = {10.1007/978-3-540-25940-4_70}
 }
 
-@misc{wafi2026smith,
-  author        = {Wafi, Moh Kamalul},
-  title         = {Deep Reinforcement Learning with {Smith}-Predictor Delay Compensation},
-  year          = {2026},
-  howpublished  = {\href{https://arxiv.org/abs/2611.00668}{arXiv:2611.00668}},
-  eprint        = {2611.00668},
-  archiveprefix = {arXiv},
-  primaryclass  = {cs.LG}
+@article{walsh2009learning,
+  author  = {Walsh, Thomas J. and Nouri, Ali and Li, Lihong and Littman, Michael L.},
+  title   = {Learning and planning in environments with delayed feedback},
+  journal = {Autonomous Agents and Multi-Agent Systems},
+  year    = {2009},
+  volume  = {18},
+  number  = {1},
+  pages   = {83--105},
+  doi     = {10.1007/s10458-008-9056-7}
+}
+
+@inproceedings{wafi2024smith,
+  author    = {Wafi, Moh Kamalul and Siami, Milad and Sznaier, Mario},
+  title     = {Investigating the Effectiveness of Reinforcement Learning in Closed-Loop Systems with Time Delays},
+  booktitle = {2024 American Control Conference (ACC)},
+  year      = {2024},
+  pages     = {4149--4154},
+  doi       = {10.23919/ACC60939.2024.10644470}
 }
 
 % ============================================================================
@@ -409,14 +419,12 @@
   primaryclass  = {cs.RO}
 }
 
-@misc{younis2026minari,
-  author        = {Younis, Omar G. and Perez-Vicente, Rodrigo and Balis, John U. and Davey, Alex and Dudley, Will and Terry, Jordan K.},
-  title         = {Minari: Infrastructure for Collaborative Reinforcement Learning Datasets},
-  year          = {2026},
-  howpublished  = {\href{https://arxiv.org/abs/2611.18644}{arXiv:2611.18644}},
-  eprint        = {2611.18644},
-  archiveprefix = {arXiv},
-  primaryclass  = {cs.LG}
+@misc{younis2024minari,
+  author       = {Younis, Omar G. and Perez-Vicente, Rodrigo and Balis, John U. and Dudley, Will and Davey, Alex and Terry, Jordan K.},
+  title        = {Minari},
+  year         = {2024},
+  howpublished = {Zenodo},
+  doi          = {10.5281/zenodo.13767625}
 }
 
 @inproceedings{chen2025pam5g,

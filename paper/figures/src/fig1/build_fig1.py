@@ -6,9 +6,7 @@
 Needs the FigGenie skill (github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) with Playwright's Chromium, numpy,
 Pillow and python-pptx.
 """
-import copy
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -26,22 +24,10 @@ def run(script, *arguments, cwd):
 
 
 def clean_deck(path):
-    """No theme shadows, no template author, and italic k and alpha as in the PDF."""
+    """No theme shadows and no template author."""
     deck = Presentation(path)
-    slide = deck.slides[0]
-    for reference in slide.element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}effectRef"):
+    for reference in deck.slides[0].element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}effectRef"):
         reference.set("idx", "0")
-    for box in slide.element.iter("{http://schemas.openxmlformats.org/presentationml/2006/main}sp"):
-        for run_ in list(box.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}r")):
-            label = run_.find("{*}t")
-            if not label.text.startswith("k(\u03b1)"):
-                continue
-            for part in re.findall("k|\u03b1|[^k\u03b1]+", label.text):
-                piece = copy.deepcopy(run_)
-                piece.find("{*}t").text = part
-                piece.find("{*}rPr").set("i", "1" if part in "k\u03b1" else "0")
-                run_.addprevious(piece)
-            run_.getparent().remove(run_)
     properties = deck.core_properties
     properties.author = properties.last_modified_by = properties.comments = ""
     deck.save(path)
